@@ -1,0 +1,5101 @@
+{
+  "cases": [
+    {
+      "id": "A-I",
+      "runId": "BV1cEJt6YEiy-r03",
+      "bv": "BV1cEJt6YEiy",
+      "beforeAt": "1:14:55",
+      "scope": "forced",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 1,
+        "ap": 6,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "起点",
+            "type": "unknown",
+            "x": 0.1,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "r",
+            "label": "右侧作战",
+            "type": "combat_normal",
+            "x": 0.2,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "f",
+            "label": "未知的诡秘",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "g",
+            "label": "右侧未知的诡秘",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "u",
+            "label": "空格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "h",
+            "label": "未知的凶戾",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "combat",
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "r",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "r",
+            "to": "f",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "f",
+            "to": "g",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "u",
+            "to": "f",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "f",
+            "to": "h",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "r",
+        "mode": "move",
+        "apAtNextSnapshot": 5
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "r",
+          "label": "右侧作战",
+          "mode": "move",
+          "score": 2.5,
+          "apAfterFirstStep": 5,
+          "endKind": "idle",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "r"
+          ],
+          "pathLabels": [
+            "起点",
+            "右侧作战"
+          ]
+        },
+        "actualLabel": "右侧作战",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "r",
+          "label": "右侧作战",
+          "mode": "move",
+          "score": 2.5,
+          "apAfterFirstStep": 5,
+          "endKind": "idle",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "r"
+          ],
+          "pathLabels": [
+            "起点",
+            "右侧作战"
+          ]
+        },
+        "playerChoiceInExploration": true,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "r",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 5,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r"
+            ],
+            "pathLabels": [
+              "起点",
+              "右侧作战"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "r",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 5,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r"
+            ],
+            "pathLabels": [
+              "起点",
+              "右侧作战"
+            ]
+          },
+          "actualLabel": "右侧作战",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "r",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 5,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r"
+            ],
+            "pathLabels": [
+              "起点",
+              "右侧作战"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "r",
+              "label": "右侧作战",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 5,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "r"
+              ],
+              "pathLabels": [
+                "起点",
+                "右侧作战"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "r",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r",
+              "s",
+              "r",
+              "s",
+              "r",
+              "s"
+            ],
+            "pathLabels": [
+              "起点",
+              "右侧作战",
+              "起点",
+              "右侧作战",
+              "起点",
+              "右侧作战",
+              "起点"
+            ]
+          },
+          "actualLabel": "右侧作战",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "r",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r",
+              "s",
+              "r",
+              "s",
+              "r",
+              "s"
+            ],
+            "pathLabels": [
+              "起点",
+              "右侧作战",
+              "起点",
+              "右侧作战",
+              "起点",
+              "右侧作战",
+              "起点"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "r",
+              "label": "右侧作战",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 5,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "r",
+                "s",
+                "r",
+                "s",
+                "r",
+                "s"
+              ],
+              "pathLabels": [
+                "起点",
+                "右侧作战",
+                "起点",
+                "右侧作战",
+                "起点",
+                "右侧作战",
+                "起点"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A-II",
+      "runId": "BV1cEJt6YEiy-r03",
+      "bv": "BV1cEJt6YEiy",
+      "beforeAt": "1:41:05",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 2,
+        "ap": 3,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "中路路口",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "shop",
+            "label": "左侧秘境行商",
+            "type": "shop_yellow",
+            "x": 0.2,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "uf",
+            "label": "商店上方未知的诡秘",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "u",
+            "label": "上侧作战",
+            "type": "combat_normal",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "x",
+            "label": "右侧中转格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "f",
+            "label": "先行一步",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.3,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "recognition-uncertain",
+            "typeStatus": "recognition-uncertain",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "ux",
+            "label": "上侧中转格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "evt",
+            "label": "右上不期而遇",
+            "type": "random_event",
+            "x": 0.5,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "d",
+            "label": "下侧中转格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "d2",
+            "label": "左下作战",
+            "type": "combat_normal",
+            "x": 0.2,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "uu",
+            "label": "上层空格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "uul",
+            "label": "左侧空格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "uur",
+            "label": "右侧空格",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "ul",
+            "label": "左端空格",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "uf",
+            "to": "u",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "u",
+            "to": "ux",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "ux",
+            "to": "evt",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "shop",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "x",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "x",
+            "to": "f",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "u",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "d",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "d",
+            "to": "d2",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "uu",
+            "to": "ux",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "ux",
+            "to": "x",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "ul",
+            "to": "uul",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "uul",
+            "to": "uu",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "uu",
+            "to": "uur",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "shop",
+        "mode": "move",
+        "apAtNextSnapshot": 2
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "shop",
+          "label": "左侧秘境行商",
+          "mode": "move",
+          "score": 13.2,
+          "apAfterFirstStep": 2,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "shop",
+            "s",
+            "u"
+          ],
+          "pathLabels": [
+            "中路路口",
+            "左侧秘境行商",
+            "中路路口",
+            "上侧作战"
+          ]
+        },
+        "actualLabel": "左侧秘境行商",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "shop",
+          "label": "左侧秘境行商",
+          "mode": "move",
+          "score": 13.2,
+          "apAfterFirstStep": 2,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "shop",
+            "s",
+            "u"
+          ],
+          "pathLabels": [
+            "中路路口",
+            "左侧秘境行商",
+            "中路路口",
+            "上侧作战"
+          ]
+        },
+        "playerChoiceInExploration": false,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "左侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "s",
+              "u"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧秘境行商",
+              "中路路口",
+              "上侧作战"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "u",
+            "label": "上侧作战",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "u",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "上侧作战",
+              "中路路口",
+              "左侧秘境行商"
+            ]
+          },
+          {
+            "rank": 3,
+            "nodeId": "d",
+            "label": "下侧中转格",
+            "mode": "move",
+            "score": 10.7,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "d",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "下侧中转格",
+              "中路路口",
+              "左侧秘境行商"
+            ]
+          },
+          {
+            "rank": 4,
+            "nodeId": "x",
+            "label": "右侧中转格",
+            "mode": "move",
+            "score": 10.7,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "x",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "右侧中转格",
+              "中路路口",
+              "左侧秘境行商"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 2 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "有 1 个 recognition-uncertain 节点：依赖收益归条件方案。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "左侧秘境行商",
+            "mode": "move",
+            "score": 10.7,
+            "apAfterFirstStep": 2,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧秘境行商"
+            ]
+          },
+          "actualLabel": "左侧秘境行商",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "左侧秘境行商",
+            "mode": "move",
+            "score": 10.7,
+            "apAfterFirstStep": 2,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧秘境行商"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "shop",
+              "label": "左侧秘境行商",
+              "mode": "move",
+              "score": 10.7,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "左侧秘境行商"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "u",
+              "label": "上侧作战",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "u"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "上侧作战"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "d",
+              "label": "下侧中转格",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "d",
+                "d2"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "下侧中转格",
+                "左下作战"
+              ]
+            },
+            {
+              "rank": 4,
+              "nodeId": "x",
+              "label": "右侧中转格",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "x"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "右侧中转格"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 2 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "有 1 个 recognition-uncertain 节点：依赖收益归条件方案。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "左侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "s",
+              "u"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧秘境行商",
+              "中路路口",
+              "上侧作战"
+            ]
+          },
+          "actualLabel": "左侧秘境行商",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "左侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "s",
+              "u"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧秘境行商",
+              "中路路口",
+              "上侧作战"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "shop",
+              "label": "左侧秘境行商",
+              "mode": "move",
+              "score": 13.2,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "shop",
+                "s",
+                "u"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "左侧秘境行商",
+                "中路路口",
+                "上侧作战"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "u",
+              "label": "上侧作战",
+              "mode": "move",
+              "score": 13.2,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "u",
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "上侧作战",
+                "中路路口",
+                "左侧秘境行商"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "d",
+              "label": "下侧中转格",
+              "mode": "move",
+              "score": 10.7,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "d",
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "下侧中转格",
+                "中路路口",
+                "左侧秘境行商"
+              ]
+            },
+            {
+              "rank": 4,
+              "nodeId": "x",
+              "label": "右侧中转格",
+              "mode": "move",
+              "score": 10.7,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "x",
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "右侧中转格",
+                "中路路口",
+                "左侧秘境行商"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 2 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "有 1 个 recognition-uncertain 节点：依赖收益归条件方案。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A-II-2",
+      "runId": "BV1cEJt6YEiy-r03",
+      "bv": "BV1cEJt6YEiy",
+      "beforeAt": "1:42:15",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 2,
+        "ap": 2,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "已访问秘境行商",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "uf",
+            "label": "上侧不期而遇",
+            "type": "random_event",
+            "x": 0.2,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "x",
+            "label": "右侧中转格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "u",
+            "label": "上侧作战",
+            "type": "combat_normal",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "xx",
+            "label": "右侧第二个中转格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "d",
+            "label": "下侧中转格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "d2",
+            "label": "左下作战",
+            "type": "combat_normal",
+            "x": 0.2,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "lf",
+            "label": "左侧未知的诡秘",
+            "type": "unknown",
+            "x": 0.1,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "uf",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "uf",
+            "to": "u",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "u",
+            "to": "x",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "x",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "uf",
+            "to": "lf",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "x",
+            "to": "xx",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "x",
+            "to": "d",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "d",
+            "to": "d2",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "uf",
+        "mode": "move",
+        "apAtNextSnapshot": 1
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "uf",
+          "label": "上侧不期而遇",
+          "mode": "move",
+          "score": 7.83,
+          "apAfterFirstStep": 1,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "uf",
+            "u"
+          ],
+          "pathLabels": [
+            "已访问秘境行商",
+            "上侧不期而遇",
+            "上侧作战"
+          ]
+        },
+        "actualLabel": "上侧不期而遇",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "uf",
+          "label": "上侧不期而遇",
+          "mode": "move",
+          "score": 7.83,
+          "apAfterFirstStep": 1,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "uf",
+            "u"
+          ],
+          "pathLabels": [
+            "已访问秘境行商",
+            "上侧不期而遇",
+            "上侧作战"
+          ]
+        },
+        "playerChoiceInExploration": true,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "uf",
+            "label": "上侧不期而遇",
+            "mode": "move",
+            "score": 7.83,
+            "apAfterFirstStep": 1,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "uf",
+              "u"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "上侧不期而遇",
+              "上侧作战"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "x",
+            "label": "右侧中转格",
+            "mode": "move",
+            "score": 2.5,
+            "apAfterFirstStep": 1,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "x",
+              "u"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "右侧中转格",
+              "上侧作战"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "uf",
+            "label": "上侧不期而遇",
+            "mode": "move",
+            "score": 5.33,
+            "apAfterFirstStep": 1,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "uf"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "上侧不期而遇"
+            ]
+          },
+          "actualLabel": "上侧不期而遇",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "uf",
+            "label": "上侧不期而遇",
+            "mode": "move",
+            "score": 5.33,
+            "apAfterFirstStep": 1,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "uf"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "上侧不期而遇"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "uf",
+              "label": "上侧不期而遇",
+              "mode": "move",
+              "score": 5.33,
+              "apAfterFirstStep": 1,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "uf"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "上侧不期而遇"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "x",
+              "label": "右侧中转格",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 1,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "x"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "右侧中转格"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "uf",
+            "label": "上侧不期而遇",
+            "mode": "move",
+            "score": 7.83,
+            "apAfterFirstStep": 1,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "uf",
+              "u"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "上侧不期而遇",
+              "上侧作战"
+            ]
+          },
+          "actualLabel": "上侧不期而遇",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "uf",
+            "label": "上侧不期而遇",
+            "mode": "move",
+            "score": 7.83,
+            "apAfterFirstStep": 1,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "uf",
+              "u"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "上侧不期而遇",
+              "上侧作战"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "uf",
+              "label": "上侧不期而遇",
+              "mode": "move",
+              "score": 7.83,
+              "apAfterFirstStep": 1,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "uf",
+                "u"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "上侧不期而遇",
+                "上侧作战"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "x",
+              "label": "右侧中转格",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 1,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "x",
+                "u"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "右侧中转格",
+                "上侧作战"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A-V",
+      "runId": "BV1cEJt6YEiy-r03",
+      "bv": "BV1cEJt6YEiy",
+      "beforeAt": "2:50:56",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 5,
+        "ap": 7,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "已访问秘境行商",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "l",
+            "label": "左侧得偿所愿",
+            "type": "wish_granted",
+            "x": 0.4,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "f",
+            "label": "左上未知的诡秘",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.1,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "r",
+            "label": "右侧曲折密道",
+            "type": "winding_path",
+            "x": 0.6,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "rx",
+            "label": "右侧空格",
+            "type": "unknown",
+            "x": 0.7,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "rb",
+            "label": "右上作战",
+            "type": "combat_normal",
+            "x": 0.8,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "stop",
+            "label": "右上边缘空格",
+            "type": "unknown",
+            "x": 0.9,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "d",
+            "label": "下侧中转格",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "event",
+            "label": "下方失与得",
+            "type": "lose_and_gain",
+            "x": 0.5,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "d2",
+            "label": "下方未知的诡秘",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.4,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "e",
+            "label": "右下不期而遇",
+            "type": "random_event",
+            "x": 0.6,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "ex",
+            "label": "右下空格",
+            "type": "unknown",
+            "x": 0.7,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "lg",
+            "label": "左侧第二排空格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "lb",
+            "label": "下方作战",
+            "type": "combat_normal",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "gv",
+            "label": "下方诡意行商",
+            "type": "shop_green",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "bf",
+            "label": "左下未知的凶戾",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.4,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "combat",
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "f",
+            "to": "l",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "l",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "r",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "r",
+            "to": "rx",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "rx",
+            "to": "rb",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "rb",
+            "to": "stop",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "d",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "d",
+            "to": "event",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "event",
+            "to": "d2",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "r",
+            "to": "e",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "e",
+            "to": "ex",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "l",
+            "to": "lg",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "lg",
+            "to": "lb",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "lb",
+            "to": "bf",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "gv",
+            "to": "lg",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "lb",
+            "to": "event",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "l",
+        "mode": "move",
+        "apAtNextSnapshot": 6
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "l",
+          "label": "左侧得偿所愿",
+          "mode": "move",
+          "score": 22.3,
+          "apAfterFirstStep": 6,
+          "endKind": "idle",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "l",
+            "lg",
+            "gv",
+            "lg",
+            "lb",
+            "event"
+          ],
+          "pathLabels": [
+            "已访问秘境行商",
+            "左侧得偿所愿",
+            "左侧第二排空格",
+            "下方诡意行商",
+            "左侧第二排空格",
+            "下方作战",
+            "下方失与得"
+          ]
+        },
+        "actualLabel": "左侧得偿所愿",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "l",
+          "label": "左侧得偿所愿",
+          "mode": "move",
+          "score": 22.3,
+          "apAfterFirstStep": 6,
+          "endKind": "idle",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "l",
+            "lg",
+            "gv",
+            "lg",
+            "lb",
+            "event"
+          ],
+          "pathLabels": [
+            "已访问秘境行商",
+            "左侧得偿所愿",
+            "左侧第二排空格",
+            "下方诡意行商",
+            "左侧第二排空格",
+            "下方作战",
+            "下方失与得"
+          ]
+        },
+        "playerChoiceInExploration": true,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧得偿所愿",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "lg",
+              "gv",
+              "lg",
+              "lb",
+              "event"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "左侧得偿所愿",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "下方作战",
+              "下方失与得"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "d",
+            "label": "下侧中转格",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "d",
+              "event",
+              "lb",
+              "lg",
+              "gv",
+              "lg",
+              "l"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "下侧中转格",
+              "下方失与得",
+              "下方作战",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "左侧得偿所愿"
+            ]
+          },
+          {
+            "rank": 3,
+            "nodeId": "r",
+            "label": "右侧曲折密道",
+            "mode": "move",
+            "score": 20.75,
+            "apAfterFirstStep": 6,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "r",
+              "s",
+              "l",
+              "lg",
+              "lb",
+              "event"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "右侧曲折密道",
+              "已访问秘境行商",
+              "左侧得偿所愿",
+              "左侧第二排空格",
+              "下方作战",
+              "下方失与得"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧得偿所愿",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "lg",
+              "gv",
+              "lg",
+              "lb",
+              "event"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "左侧得偿所愿",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "下方作战",
+              "下方失与得"
+            ]
+          },
+          "actualLabel": "左侧得偿所愿",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧得偿所愿",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "idle",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "lg",
+              "gv",
+              "lg",
+              "lb",
+              "event"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "左侧得偿所愿",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "下方作战",
+              "下方失与得"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "l",
+              "label": "左侧得偿所愿",
+              "mode": "move",
+              "score": 22.3,
+              "apAfterFirstStep": 6,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "l",
+                "lg",
+                "gv",
+                "lg",
+                "lb",
+                "event"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "左侧得偿所愿",
+                "左侧第二排空格",
+                "下方诡意行商",
+                "左侧第二排空格",
+                "下方作战",
+                "下方失与得"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "r",
+              "label": "右侧曲折密道",
+              "mode": "move",
+              "score": 20.75,
+              "apAfterFirstStep": 6,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "r",
+                "s",
+                "l",
+                "lg",
+                "lb",
+                "event"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "右侧曲折密道",
+                "已访问秘境行商",
+                "左侧得偿所愿",
+                "左侧第二排空格",
+                "下方作战",
+                "下方失与得"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "d",
+              "label": "下侧中转格",
+              "mode": "move",
+              "score": 16.5,
+              "apAfterFirstStep": 6,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "d",
+                "event",
+                "lb",
+                "lg",
+                "l"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "下侧中转格",
+                "下方失与得",
+                "下方作战",
+                "左侧第二排空格",
+                "左侧得偿所愿"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "d",
+            "label": "下侧中转格",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "d",
+              "event",
+              "lb",
+              "lg",
+              "gv",
+              "lg",
+              "l"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "下侧中转格",
+              "下方失与得",
+              "下方作战",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "左侧得偿所愿"
+            ]
+          },
+          "actualLabel": "左侧得偿所愿",
+          "playerChoiceInRanking": {
+            "rank": 2,
+            "nodeId": "l",
+            "label": "左侧得偿所愿",
+            "mode": "move",
+            "score": 22.3,
+            "apAfterFirstStep": 6,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "lg",
+              "gv",
+              "lg",
+              "lb",
+              "event",
+              "d"
+            ],
+            "pathLabels": [
+              "已访问秘境行商",
+              "左侧得偿所愿",
+              "左侧第二排空格",
+              "下方诡意行商",
+              "左侧第二排空格",
+              "下方作战",
+              "下方失与得",
+              "下侧中转格"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "d",
+              "label": "下侧中转格",
+              "mode": "move",
+              "score": 22.3,
+              "apAfterFirstStep": 6,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "d",
+                "event",
+                "lb",
+                "lg",
+                "gv",
+                "lg",
+                "l"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "下侧中转格",
+                "下方失与得",
+                "下方作战",
+                "左侧第二排空格",
+                "下方诡意行商",
+                "左侧第二排空格",
+                "左侧得偿所愿"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "l",
+              "label": "左侧得偿所愿",
+              "mode": "move",
+              "score": 22.3,
+              "apAfterFirstStep": 6,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "l",
+                "lg",
+                "gv",
+                "lg",
+                "lb",
+                "event",
+                "d"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "左侧得偿所愿",
+                "左侧第二排空格",
+                "下方诡意行商",
+                "左侧第二排空格",
+                "下方作战",
+                "下方失与得",
+                "下侧中转格"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "r",
+              "label": "右侧曲折密道",
+              "mode": "move",
+              "score": 20.75,
+              "apAfterFirstStep": 6,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "r",
+                "s",
+                "d",
+                "event",
+                "lb",
+                "lg",
+                "l"
+              ],
+              "pathLabels": [
+                "已访问秘境行商",
+                "右侧曲折密道",
+                "已访问秘境行商",
+                "下侧中转格",
+                "下方失与得",
+                "下方作战",
+                "左侧第二排空格",
+                "左侧得偿所愿"
+              ]
+            }
+          ],
+          "status": "equal-score-same-end",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B-I",
+      "runId": "BV1ksJR6VEqp-r01",
+      "bv": "BV1ksJR6VEqp",
+      "beforeAt": "0:08:35",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 1,
+        "ap": 3,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "中路路口",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "shop",
+            "label": "下侧秘境行商",
+            "type": "shop_yellow",
+            "x": 0.3,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "green",
+            "label": "已访问的诡意行商",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "left",
+            "label": "左侧急不可耐",
+            "type": "combat_normal",
+            "x": 0.2,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "exit",
+            "label": "险路尽头",
+            "type": "dangerous_end",
+            "x": 0.2,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "r",
+            "label": "右上空格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "rd",
+            "label": "右侧空格",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "rb",
+            "label": "右下作战",
+            "type": "combat_normal",
+            "x": 0.4,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "green",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "shop",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "shop",
+            "to": "exit",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "left",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "green",
+            "to": "r",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "r",
+            "to": "rd",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "rd",
+            "to": "rb",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "shop",
+        "mode": "move",
+        "apAtNextSnapshot": 2
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "shop",
+          "label": "下侧秘境行商",
+          "mode": "move",
+          "score": 13.2,
+          "apAfterFirstStep": 2,
+          "endKind": "exit",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "shop",
+            "exit"
+          ],
+          "pathLabels": [
+            "中路路口",
+            "下侧秘境行商",
+            "险路尽头"
+          ]
+        },
+        "actualLabel": "下侧秘境行商",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "shop",
+          "label": "下侧秘境行商",
+          "mode": "move",
+          "score": 13.2,
+          "apAfterFirstStep": 2,
+          "endKind": "exit",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "shop",
+            "exit"
+          ],
+          "pathLabels": [
+            "中路路口",
+            "下侧秘境行商",
+            "险路尽头"
+          ]
+        },
+        "playerChoiceInExploration": false,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "下侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "exit"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "下侧秘境行商",
+              "险路尽头"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "left",
+            "label": "左侧急不可耐",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "left",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧急不可耐",
+              "中路路口",
+              "下侧秘境行商"
+            ]
+          },
+          {
+            "rank": 3,
+            "nodeId": "green",
+            "label": "已访问的诡意行商",
+            "mode": "move",
+            "score": 10.7,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "green",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "已访问的诡意行商",
+              "中路路口",
+              "下侧秘境行商"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。",
+          "已应用 N16 估值折价（启发式，非实测）：dangerous_end"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "下侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "exit"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "下侧秘境行商",
+              "险路尽头"
+            ]
+          },
+          "actualLabel": "下侧秘境行商",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "shop",
+            "label": "下侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "exit"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "下侧秘境行商",
+              "险路尽头"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "shop",
+              "label": "下侧秘境行商",
+              "mode": "move",
+              "score": 13.2,
+              "apAfterFirstStep": 2,
+              "endKind": "exit",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "shop",
+                "exit"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "下侧秘境行商",
+                "险路尽头"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "left",
+              "label": "左侧急不可耐",
+              "mode": "move",
+              "score": 2.5,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "left"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "左侧急不可耐"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "green",
+              "label": "已访问的诡意行商",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 2,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "green"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "已访问的诡意行商"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。",
+            "已应用 N16 估值折价（启发式，非实测）：dangerous_end"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "left",
+            "label": "左侧急不可耐",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "left",
+              "s",
+              "shop"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "左侧急不可耐",
+              "中路路口",
+              "下侧秘境行商"
+            ]
+          },
+          "actualLabel": "下侧秘境行商",
+          "playerChoiceInRanking": {
+            "rank": 2,
+            "nodeId": "shop",
+            "label": "下侧秘境行商",
+            "mode": "move",
+            "score": 13.2,
+            "apAfterFirstStep": 2,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "shop",
+              "s",
+              "left"
+            ],
+            "pathLabels": [
+              "中路路口",
+              "下侧秘境行商",
+              "中路路口",
+              "左侧急不可耐"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "left",
+              "label": "左侧急不可耐",
+              "mode": "move",
+              "score": 13.2,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "left",
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "左侧急不可耐",
+                "中路路口",
+                "下侧秘境行商"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "shop",
+              "label": "下侧秘境行商",
+              "mode": "move",
+              "score": 13.2,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "shop",
+                "s",
+                "left"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "下侧秘境行商",
+                "中路路口",
+                "左侧急不可耐"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "green",
+              "label": "已访问的诡意行商",
+              "mode": "move",
+              "score": 10.7,
+              "apAfterFirstStep": 2,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "green",
+                "s",
+                "shop"
+              ],
+              "pathLabels": [
+                "中路路口",
+                "已访问的诡意行商",
+                "中路路口",
+                "下侧秘境行商"
+              ]
+            }
+          ],
+          "status": "equal-score-same-end",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。",
+            "已应用 N16 估值折价（启发式，非实测）：dangerous_end"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B-II",
+      "runId": "BV1ksJR6VEqp-r01",
+      "bv": "BV1ksJR6VEqp",
+      "beforeAt": "0:15:10",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 2,
+        "ap": 5,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "右下起点",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "l",
+            "label": "左侧木本玉米",
+            "type": "combat_normal",
+            "x": 0.4,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "q",
+            "label": "作战左侧空格",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "f",
+            "label": "羽瞰点",
+            "type": "feather_view",
+            "x": 0.2,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "u",
+            "label": "上侧作战",
+            "type": "combat_normal",
+            "x": 0.5,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "z",
+            "label": "上侧边缘空格",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "em",
+            "label": "紧急作战",
+            "type": "combat_elite",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "m",
+            "label": "未知的诡秘",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "r",
+            "label": "险路小径",
+            "type": "dangerous_path",
+            "x": 0.1,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "mid",
+            "label": "左支路空格",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "event",
+            "label": "未知的诡秘",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "rare",
+            "label": "未知的凶戾",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.2,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "combat",
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "f",
+            "to": "q",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "q",
+            "to": "l",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "l",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "u",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "u",
+            "to": "z",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "r",
+            "to": "mid",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "mid",
+            "to": "em",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "em",
+            "to": "m",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "m",
+            "to": "u",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "q",
+            "to": "em",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "em",
+            "to": "event",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "m",
+            "to": "rare",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "l",
+        "mode": "move",
+        "apAtNextSnapshot": 4
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "l",
+          "label": "左侧木本玉米",
+          "mode": "move",
+          "score": 12.8,
+          "apAfterFirstStep": 4,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "l",
+            "q",
+            "em",
+            "q",
+            "f"
+          ],
+          "pathLabels": [
+            "右下起点",
+            "左侧木本玉米",
+            "作战左侧空格",
+            "紧急作战",
+            "作战左侧空格",
+            "羽瞰点"
+          ]
+        },
+        "actualLabel": "左侧木本玉米",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "l",
+          "label": "左侧木本玉米",
+          "mode": "move",
+          "score": 12.8,
+          "apAfterFirstStep": 4,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "l",
+            "q",
+            "em",
+            "q",
+            "f"
+          ],
+          "pathLabels": [
+            "右下起点",
+            "左侧木本玉米",
+            "作战左侧空格",
+            "紧急作战",
+            "作战左侧空格",
+            "羽瞰点"
+          ]
+        },
+        "playerChoiceInExploration": true,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧木本玉米",
+            "mode": "move",
+            "score": 12.8,
+            "apAfterFirstStep": 4,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "q",
+              "em",
+              "q",
+              "f"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "紧急作战",
+              "作战左侧空格",
+              "羽瞰点"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "u",
+            "label": "上侧作战",
+            "mode": "move",
+            "score": 11.7,
+            "apAfterFirstStep": 4,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "u",
+              "s",
+              "l",
+              "q",
+              "f"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "上侧作战",
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "羽瞰点"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧木本玉米",
+            "mode": "move",
+            "score": 11.6,
+            "apAfterFirstStep": 4,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "q",
+              "em",
+              "mid",
+              "r"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "紧急作战",
+              "左支路空格",
+              "险路小径"
+            ]
+          },
+          "actualLabel": "左侧木本玉米",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧木本玉米",
+            "mode": "move",
+            "score": 11.6,
+            "apAfterFirstStep": 4,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "q",
+              "em",
+              "mid",
+              "r"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "紧急作战",
+              "左支路空格",
+              "险路小径"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "l",
+              "label": "左侧木本玉米",
+              "mode": "move",
+              "score": 11.6,
+              "apAfterFirstStep": 4,
+              "endKind": "exit",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "l",
+                "q",
+                "em",
+                "mid",
+                "r"
+              ],
+              "pathLabels": [
+                "右下起点",
+                "左侧木本玉米",
+                "作战左侧空格",
+                "紧急作战",
+                "左支路空格",
+                "险路小径"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "u",
+              "label": "上侧作战",
+              "mode": "move",
+              "score": 5.0,
+              "apAfterFirstStep": 4,
+              "endKind": "idle",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "u",
+                "s",
+                "l"
+              ],
+              "pathLabels": [
+                "右下起点",
+                "上侧作战",
+                "右下起点",
+                "左侧木本玉米"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧木本玉米",
+            "mode": "move",
+            "score": 12.8,
+            "apAfterFirstStep": 4,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "q",
+              "em",
+              "q",
+              "f"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "紧急作战",
+              "作战左侧空格",
+              "羽瞰点"
+            ]
+          },
+          "actualLabel": "左侧木本玉米",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "l",
+            "label": "左侧木本玉米",
+            "mode": "move",
+            "score": 12.8,
+            "apAfterFirstStep": 4,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "l",
+              "q",
+              "em",
+              "q",
+              "f"
+            ],
+            "pathLabels": [
+              "右下起点",
+              "左侧木本玉米",
+              "作战左侧空格",
+              "紧急作战",
+              "作战左侧空格",
+              "羽瞰点"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "l",
+              "label": "左侧木本玉米",
+              "mode": "move",
+              "score": 12.8,
+              "apAfterFirstStep": 4,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "l",
+                "q",
+                "em",
+                "q",
+                "f"
+              ],
+              "pathLabels": [
+                "右下起点",
+                "左侧木本玉米",
+                "作战左侧空格",
+                "紧急作战",
+                "作战左侧空格",
+                "羽瞰点"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "u",
+              "label": "上侧作战",
+              "mode": "move",
+              "score": 11.7,
+              "apAfterFirstStep": 4,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "u",
+                "s",
+                "l",
+                "q",
+                "f"
+              ],
+              "pathLabels": [
+                "右下起点",
+                "上侧作战",
+                "右下起点",
+                "左侧木本玉米",
+                "作战左侧空格",
+                "羽瞰点"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 3 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 3 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B-III",
+      "runId": "BV1ksJR6VEqp-r01",
+      "bv": "BV1ksJR6VEqp",
+      "beforeAt": "0:33:30",
+      "scope": "partial-item",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 3,
+        "ap": 6,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "上排路口",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "tl",
+            "label": "左侧作战",
+            "type": "combat_normal",
+            "x": 0.3,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "tr",
+            "label": "右侧作战",
+            "type": "combat_normal",
+            "x": 0.5,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "wp",
+            "label": "曲折密道",
+            "type": "winding_path",
+            "x": 0.2,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "rt",
+            "label": "右方空格",
+            "type": "unknown",
+            "x": 0.6,
+            "y": 0.1,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "vd",
+            "label": "右侧中转格",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "gold",
+            "label": "安全的角落",
+            "type": "safe_corner",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "cold",
+            "label": "曲折密道",
+            "type": "winding_path",
+            "x": 0.5,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          },
+          {
+            "id": "hidden",
+            "label": "未知的诡秘",
+            "type": "unknown",
+            "x": 0.6,
+            "y": 0.3,
+            "revealed": false,
+            "confirmed": false,
+            "existsConfirmed": true,
+            "knowledgeReason": "game-fog",
+            "typeStatus": "unknown",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": "event",
+            "unlabeledDot": false
+          },
+          {
+            "id": "boss",
+            "label": "险路恶敌",
+            "type": "boss_exit",
+            "x": 0.4,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "wp",
+            "to": "tl",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "tl",
+            "to": "s",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "tr",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "tr",
+            "to": "rt",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "tr",
+            "to": "vd",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "vd",
+            "to": "cold",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "gold",
+            "to": "cold",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "cold",
+            "to": "hidden",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "gold",
+            "to": "boss",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": [
+          {
+            "name": "该次已确认的加工品移动",
+            "uses": 1,
+            "apCost": 1,
+            "reach": {
+              "kind": "list",
+              "ids": [
+                "gold"
+              ]
+            },
+            "source": "manual"
+          }
+        ]
+      },
+      "actual": {
+        "nodeId": "gold",
+        "mode": "item",
+        "apAtNextSnapshot": 7
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "tl",
+          "label": "左侧作战",
+          "mode": "move",
+          "score": 19.52,
+          "apAfterFirstStep": 5,
+          "endKind": "exit",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "tl",
+            "wp",
+            "gold",
+            "cold",
+            "gold",
+            "boss"
+          ],
+          "pathLabels": [
+            "上排路口",
+            "左侧作战",
+            "曲折密道",
+            "安全的角落",
+            "曲折密道",
+            "安全的角落",
+            "险路恶敌"
+          ]
+        },
+        "actualLabel": "安全的角落",
+        "playerChoiceInRanking": {
+          "rank": 3,
+          "nodeId": "gold",
+          "label": "安全的角落",
+          "mode": "item",
+          "score": 15.03,
+          "apAfterFirstStep": 5,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "gold",
+            "cold",
+            "vd",
+            "tr",
+            "s",
+            "tl"
+          ],
+          "pathLabels": [
+            "上排路口",
+            "安全的角落",
+            "曲折密道",
+            "右侧中转格",
+            "右侧作战",
+            "上排路口",
+            "左侧作战"
+          ]
+        },
+        "playerChoiceInExploration": true,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "tl",
+            "label": "左侧作战",
+            "mode": "move",
+            "score": 19.52,
+            "apAfterFirstStep": 5,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "tl",
+              "wp",
+              "gold",
+              "cold",
+              "gold",
+              "boss"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "左侧作战",
+              "曲折密道",
+              "安全的角落",
+              "曲折密道",
+              "安全的角落",
+              "险路恶敌"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "tr",
+            "label": "右侧作战",
+            "mode": "move",
+            "score": 19.52,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "tr",
+              "s",
+              "tl",
+              "wp",
+              "gold",
+              "cold"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "右侧作战",
+              "上排路口",
+              "左侧作战",
+              "曲折密道",
+              "安全的角落",
+              "曲折密道"
+            ]
+          },
+          {
+            "rank": 3,
+            "nodeId": "gold",
+            "label": "安全的角落",
+            "mode": "item",
+            "score": 15.03,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "gold",
+              "cold",
+              "vd",
+              "tr",
+              "s",
+              "tl"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "安全的角落",
+              "曲折密道",
+              "右侧中转格",
+              "右侧作战",
+              "上排路口",
+              "左侧作战"
+            ]
+          }
+        ],
+        "status": "different",
+        "heuristicScoreGap": 4.49,
+        "apGapOnPlayerChoice": -2,
+        "searchTruncated": false,
+        "warnings": [
+          "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+          "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "tl",
+            "label": "左侧作战",
+            "mode": "move",
+            "score": 19.52,
+            "apAfterFirstStep": 5,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "tl",
+              "wp",
+              "gold",
+              "cold",
+              "gold",
+              "boss"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "左侧作战",
+              "曲折密道",
+              "安全的角落",
+              "曲折密道",
+              "安全的角落",
+              "险路恶敌"
+            ]
+          },
+          "actualLabel": "安全的角落",
+          "playerChoiceInRanking": {
+            "rank": 3,
+            "nodeId": "gold",
+            "label": "安全的角落",
+            "mode": "item",
+            "score": 12.03,
+            "apAfterFirstStep": 5,
+            "endKind": "exit",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "gold",
+              "cold",
+              "gold",
+              "boss"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "安全的角落",
+              "曲折密道",
+              "安全的角落",
+              "险路恶敌"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "tl",
+              "label": "左侧作战",
+              "mode": "move",
+              "score": 19.52,
+              "apAfterFirstStep": 5,
+              "endKind": "exit",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "tl",
+                "wp",
+                "gold",
+                "cold",
+                "gold",
+                "boss"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "左侧作战",
+                "曲折密道",
+                "安全的角落",
+                "曲折密道",
+                "安全的角落",
+                "险路恶敌"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "tr",
+              "label": "右侧作战",
+              "mode": "move",
+              "score": 18.02,
+              "apAfterFirstStep": 5,
+              "endKind": "exit",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "tr",
+                "s",
+                "tl",
+                "wp",
+                "gold",
+                "boss"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "右侧作战",
+                "上排路口",
+                "左侧作战",
+                "曲折密道",
+                "安全的角落",
+                "险路恶敌"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "gold",
+              "label": "安全的角落",
+              "mode": "item",
+              "score": 12.03,
+              "apAfterFirstStep": 5,
+              "endKind": "exit",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "gold",
+                "cold",
+                "gold",
+                "boss"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "安全的角落",
+                "曲折密道",
+                "安全的角落",
+                "险路恶敌"
+              ]
+            }
+          ],
+          "status": "different",
+          "heuristicScoreGap": 7.49,
+          "apGapOnPlayerChoice": -2,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "tl",
+            "label": "左侧作战",
+            "mode": "move",
+            "score": 19.52,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "tl",
+              "wp",
+              "gold",
+              "cold",
+              "vd",
+              "tr"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "左侧作战",
+              "曲折密道",
+              "安全的角落",
+              "曲折密道",
+              "右侧中转格",
+              "右侧作战"
+            ]
+          },
+          "actualLabel": "安全的角落",
+          "playerChoiceInRanking": {
+            "rank": 3,
+            "nodeId": "gold",
+            "label": "安全的角落",
+            "mode": "item",
+            "score": 15.03,
+            "apAfterFirstStep": 5,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "gold",
+              "cold",
+              "vd",
+              "tr",
+              "s",
+              "tl"
+            ],
+            "pathLabels": [
+              "上排路口",
+              "安全的角落",
+              "曲折密道",
+              "右侧中转格",
+              "右侧作战",
+              "上排路口",
+              "左侧作战"
+            ]
+          },
+          "playerChoiceInExploration": true,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "tl",
+              "label": "左侧作战",
+              "mode": "move",
+              "score": 19.52,
+              "apAfterFirstStep": 5,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "tl",
+                "wp",
+                "gold",
+                "cold",
+                "vd",
+                "tr"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "左侧作战",
+                "曲折密道",
+                "安全的角落",
+                "曲折密道",
+                "右侧中转格",
+                "右侧作战"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "tr",
+              "label": "右侧作战",
+              "mode": "move",
+              "score": 19.52,
+              "apAfterFirstStep": 5,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "tr",
+                "s",
+                "tl",
+                "wp",
+                "gold",
+                "cold"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "右侧作战",
+                "上排路口",
+                "左侧作战",
+                "曲折密道",
+                "安全的角落",
+                "曲折密道"
+              ]
+            },
+            {
+              "rank": 3,
+              "nodeId": "gold",
+              "label": "安全的角落",
+              "mode": "item",
+              "score": 15.03,
+              "apAfterFirstStep": 5,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "gold",
+                "cold",
+                "vd",
+                "tr",
+                "s",
+                "tl"
+              ],
+              "pathLabels": [
+                "上排路口",
+                "安全的角落",
+                "曲折密道",
+                "右侧中转格",
+                "右侧作战",
+                "上排路口",
+                "左侧作战"
+              ]
+            }
+          ],
+          "status": "different",
+          "heuristicScoreGap": 4.49,
+          "apGapOnPlayerChoice": -2,
+          "searchTruncated": false,
+          "warnings": [
+            "存在 1 个未确认的识别节点；未确认前结果仅供参考。",
+            "有 1 个游戏迷雾(game-fog)节点：按探索估计收益，不是确定 AP/掉落。",
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B-VI",
+      "runId": "BV1ksJR6VEqp-r01",
+      "bv": "BV1ksJR6VEqp",
+      "beforeAt": "3:51:33",
+      "scope": "branch",
+      "input": {
+        "schemaVersion": 2,
+        "layer": 6,
+        "ap": 1,
+        "difficulty": 16,
+        "squadId": "civilization",
+        "current": "s",
+        "currentConfirmed": true,
+        "goal": {
+          "requireExit": false
+        },
+        "riskMode": "aggressive",
+        "huntPolicy": {
+          "mode": "auto"
+        },
+        "nodes": [
+          {
+            "id": "s",
+            "label": "右侧当前空地",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "left",
+            "label": "左邻空地",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "fleft",
+            "label": "更左的空地",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.3,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "down",
+            "label": "下方林间空地",
+            "type": "unknown",
+            "x": 0.4,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "ll",
+            "label": "下侧空地",
+            "type": "unknown",
+            "x": 0.3,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "lf",
+            "label": "下排左侧空地",
+            "type": "unknown",
+            "x": 0.2,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "right",
+            "label": "下排最右空地",
+            "type": "unknown",
+            "x": 0.5,
+            "y": 0.4,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": true,
+            "completionStatus": "completed",
+            "unknownKind": null,
+            "unlabeledDot": true
+          },
+          {
+            "id": "boss",
+            "label": "险路恶敌",
+            "type": "boss_exit",
+            "x": 0.3,
+            "y": 0.2,
+            "revealed": true,
+            "confirmed": true,
+            "existsConfirmed": true,
+            "knowledgeReason": "confirmed",
+            "typeStatus": "confirmed",
+            "completed": false,
+            "completionStatus": "not-started",
+            "unknownKind": null,
+            "unlabeledDot": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "left",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "left",
+            "to": "fleft",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "s",
+            "to": "down",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "down",
+            "to": "ll",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "ll",
+            "to": "lf",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "down",
+            "to": "right",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "left",
+            "to": "ll",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "fleft",
+            "to": "lf",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          },
+          {
+            "from": "left",
+            "to": "boss",
+            "cells": 1,
+            "observed": true,
+            "structureStatus": "confirmed",
+            "cellsStatus": "confirmed"
+          }
+        ],
+        "movementItems": []
+      },
+      "actual": {
+        "nodeId": "down",
+        "mode": "move",
+        "apAtNextSnapshot": 0
+      },
+      "baseline": {
+        "primary": {
+          "rank": 1,
+          "nodeId": "down",
+          "label": "下方林间空地",
+          "mode": "move",
+          "score": 0.0,
+          "apAfterFirstStep": 0,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "down"
+          ],
+          "pathLabels": [
+            "右侧当前空地",
+            "下方林间空地"
+          ]
+        },
+        "actualLabel": "下方林间空地",
+        "playerChoiceInRanking": {
+          "rank": 1,
+          "nodeId": "down",
+          "label": "下方林间空地",
+          "mode": "move",
+          "score": 0.0,
+          "apAfterFirstStep": 0,
+          "endKind": "hunt",
+          "routeClass": "legal",
+          "path": [
+            "s",
+            "down"
+          ],
+          "pathLabels": [
+            "右侧当前空地",
+            "下方林间空地"
+          ]
+        },
+        "playerChoiceInExploration": false,
+        "distinctLegalFirstSteps": [
+          {
+            "rank": 1,
+            "nodeId": "down",
+            "label": "下方林间空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "down"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "下方林间空地"
+            ]
+          },
+          {
+            "rank": 2,
+            "nodeId": "left",
+            "label": "左邻空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "left"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "左邻空地"
+            ]
+          }
+        ],
+        "status": "match",
+        "heuristicScoreGap": 0.0,
+        "apGapOnPlayerChoice": 0,
+        "searchTruncated": false,
+        "warnings": [
+          "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+          "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+        ]
+      },
+      "sensitivity": {
+        "conservative/avoid": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "down",
+            "label": "下方林间空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "down"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "下方林间空地"
+            ]
+          },
+          "actualLabel": "下方林间空地",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "down",
+            "label": "下方林间空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "down"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "下方林间空地"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "down",
+              "label": "下方林间空地",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 0,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "down"
+              ],
+              "pathLabels": [
+                "右侧当前空地",
+                "下方林间空地"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "left",
+              "label": "左邻空地",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 0,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "left"
+              ],
+              "pathLabels": [
+                "右侧当前空地",
+                "左邻空地"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        },
+        "aggressive/prefer": {
+          "primary": {
+            "rank": 1,
+            "nodeId": "down",
+            "label": "下方林间空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "down"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "下方林间空地"
+            ]
+          },
+          "actualLabel": "下方林间空地",
+          "playerChoiceInRanking": {
+            "rank": 1,
+            "nodeId": "down",
+            "label": "下方林间空地",
+            "mode": "move",
+            "score": 0.0,
+            "apAfterFirstStep": 0,
+            "endKind": "hunt",
+            "routeClass": "legal",
+            "path": [
+              "s",
+              "down"
+            ],
+            "pathLabels": [
+              "右侧当前空地",
+              "下方林间空地"
+            ]
+          },
+          "playerChoiceInExploration": false,
+          "distinctLegalFirstSteps": [
+            {
+              "rank": 1,
+              "nodeId": "down",
+              "label": "下方林间空地",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 0,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "down"
+              ],
+              "pathLabels": [
+                "右侧当前空地",
+                "下方林间空地"
+              ]
+            },
+            {
+              "rank": 2,
+              "nodeId": "left",
+              "label": "左邻空地",
+              "mode": "move",
+              "score": 0.0,
+              "apAfterFirstStep": 0,
+              "endKind": "hunt",
+              "routeClass": "legal",
+              "path": [
+                "s",
+                "left"
+              ],
+              "pathLabels": [
+                "右侧当前空地",
+                "左邻空地"
+              ]
+            }
+          ],
+          "status": "match",
+          "heuristicScoreGap": 0.0,
+          "apGapOnPlayerChoice": 0,
+          "searchTruncated": false,
+          "warnings": [
+            "文明开化局外强化等级未确认：按未升级基础值（+2 AP）计算，不自动当点满。",
+            "N16：秘境行商/诡意行商刷新价格 +4（配置项，本模型未对商店价格建模）。"
+          ]
+        }
+      }
+    }
+  ]
+}

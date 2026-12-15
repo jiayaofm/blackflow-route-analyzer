@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "clientVersion": "pending",
+    "contentPack": "内容拓展·I",
+    "contentPackNote": "DLC0 为社区说法，待核验",
+    "difficulty": 16,
+    "squad": "civilization",
+    "civTier": "unknown",
+    "dpi": 96,
+    "uiScale": 1.0,
+    "mapZoom": 1.0,
+    "ruleProfile": "pending"
+  },
+  "groups": [
+    {
+      "id": "run-001-2k-calibration",
+      "split": "calibration",
+      "label": "示例占位：2K 真实截图（待采集）",
+      "images": []
+    },
+    {
+      "id": "run-001-1k-calibration",
+      "split": "calibration",
+      "label": "示例占位：1K 真实截图（待采集）",
+      "images": []
+    }
+  ]
+}

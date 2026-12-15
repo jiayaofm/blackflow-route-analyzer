@@ -1,0 +1,25 @@
+[
+  {
+    "id": "ending_1",
+    "name": "结局 1 · 黑流树海（资格未核实）",
+    "calibration": "unknown",
+    "desc": "结局 1 的达成条件没有官方/实测依据。本工具只把「成功离层」当可验证的层内目标，不会用「命中追猎」宣称结局达成；结局进度跨层单独保存。",
+    "constraints": [
+      {
+        "id": "ending1.eligibility",
+        "scope": "run",
+        "predicate": { "kind": "unknown", "note": "结局 1 达成条件未核实" },
+        "strength": "soft",
+        "source": "rulebook:ending.1.eligibility",
+        "status": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "ending_free",
+    "name": "自由探索（无结局目标）",
+    "calibration": "none",
+    "desc": "不绑定结局，也不强求离层；用于对照与调参。",
+    "constraints": []
+  }
+]

@@ -1,0 +1,20 @@
+#history-open{margin-top:5px}
+#economy summary,.econ-line summary,#history-dialog summary{color:#8edace;cursor:pointer}
+#economy>summary{font-weight:600}
+.econ-line{font-size:12px;line-height:1.65;margin:8px 0;padding:6px 8px;background:#10292a;border-radius:6px}
+.econ-line div{color:#c5d4dd;margin-top:3px}
+.econ-input{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px}
+#economy input[type=number],#history-dialog input,#history-dialog select{width:100%;min-width:0;box-sizing:border-box;padding:7px;background:#17202a;border:1px solid #3c4b57;border-radius:6px;color:#edf4f6}
+#history-dialog{background:#111920;color:#e4ecf2;width:min(800px,94vw);max-height:88vh;overflow:auto;padding:22px;border:1px solid #334d57;border-radius:14px;line-height:1.6;font-size:14px}
+#history-dialog::backdrop{background:#03090ecc}
+#history-dialog section{background:#19232c;padding:14px;border-radius:8px;margin:12px 0}
+#history-dialog .hist-fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.hist-fields label{flex:1;min-width:120px}
+#history-dialog p{margin:5px 0;color:#b8c8d6;font-size:13px}
+#history-dialog #hist-message{color:#f4cf82}
+#history-dialog table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#history-dialog td,#history-dialog th{padding:5px 8px;border-bottom:1px solid #32424f;text-align:left;white-space:nowrap}
+#history-dialog h2{margin:0;color:#9de2db}
+#hist-review{margin-top:10px}
+#hist-stats{color:#afe6d8;margin-top:10px}
+#hist-source{font-weight:bold}

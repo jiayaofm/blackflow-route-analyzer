@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑流树海路线分析器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d4a12a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261215b">
+<link rel="stylesheet" href="atlas.css?v=20261215a">
+<link rel="stylesheet" href="itinerary.css?v=20261215d">
+<link rel="stylesheet" href="history.css?v=20261213b">
+<link rel="stylesheet" href="run-state.css?v=20261215e">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✦</span>
+    <span class="brand-name">黑流树海路线分析器</span>
+    <span class="brand-ver" id="brand-ver">v0.5 · 规则核对版</span>
+  </div>
+  <div class="topbar-right">
+    <span id="status" class="status">就绪</span>
+    <span class="hint" id="hint">左键选择 / 拖动节点；右键设为当前位置；点击空白处回到加节点</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel panel-left">
+    <section class="block" id="mem-panel">
+      <div class="row-between"><h2>当前局</h2><div class="mem-actions"><button id="mem-preview" class="btn btn-small" title="手动选择导入内容">预览</button><button id="mem-read" class="btn btn-primary">读取当前局</button></div></div>
+      <p id="mem-note" class="tiny muted" role="status">本机只读 · 读取后自动规划，可撤销</p>
+      <button class="btn" id="mem-auth" hidden>单次授权读取</button>
+      <button id="item-open" disabled class="btn btn-small" aria-haspopup="dialog">藏品与零件</button>
+      <button id="history-open" class="btn btn-small" aria-haspopup="dialog">实战记录</button>
+      <div id="mem-result"></div>
+      <button class="btn btn-small" id="mem-undo" hidden>撤销导入</button>
+      <div id="mem-saved" class="tiny muted"></div>
+    </section>
+    <section class="block" id="run-panel" aria-labelledby="run-heading">
+      <div class="run-heading">
+        <h2 id="run-heading">对局状态</h2>
+        <span id="run-source"></span>
+        <button class="btn btn-small" id="adjust-run" aria-expanded="false" aria-controls="run-adjust">校正</button>
+      </div>
+      <div class="run-stats">
+        <label>行动力<input id="ap" type="number" min="0" max="30" step="1" value="5"></label>
+        <label>层数<input id="layer" type="number" min="1" max="7" step="1" value="2"></label>
+        <div>难度<strong id="run-grade"></strong></div>
+      </div>
+      <div class="run-band"><strong id="run-squad"></strong><span id="run-tier"></span></div>
+      <div id="run-effect"></div>
+      <div id="run-adjust" hidden>
+        <label class="field"><span class="field-label">分队</span><select id="squad"></select></label>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">难度</span><select id="difficulty"></select></label>
+          <label class="field" id="tier-field"><span class="field-label">分队强化</span>
+            <select id="civ-tier">
+              <option value="unknown">待核对</option>
+              <option value="0">未强化</option>
+              <option value="1">强化 Ⅰ</option>
+              <option value="2">强化 Ⅱ</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-small" id="reset-run" hidden>恢复读取值</button>
+      </div>
+      <label class="run-location"><span>当前位置</span><select id="current"></select></label>
+      <div class="row-between run-check">
+        <span id="current-state" class="tiny">待确认</span>
+        <button id="btn-confirm-current" class="btn btn-small">确认当前位置</button>
+      </div>
+      <div class="resource-box" id="combo-panel">
+        <label class="check"><input type="checkbox" id="combo-reserve" checked> 二四连打 · 前置与五层预留</label>
+        <div id="combo-hint" class="tiny muted"></div>
+        <div id="landing-row" hidden>
+          <label class="field"><span class="field-label">四结局前置或二结局入口</span>
+            <select id="ending-landing"></select>
+          </label>
+          <button type="button" class="btn btn-small" id="pin-landing" disabled>设为结局落点</button>
+        </div>
+      </div>
+      <details class="resource-box" id="plan-options">
+        <summary>规划偏好<span id="plan-brief"></span></summary>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">风险偏好</span>
+            <select id="risk-mode">
+              <option value="aggressive">收益优先</option>
+              <option value="conservative">离层优先</option>
+            </select>
+          </label>
+          <label class="field"><span class="field-label">追猎偏好</span>
+            <select id="hunt-mode">
+              <option value="auto">追猎随偏好</option>
+              <option value="prefer">优先追猎</option>
+              <option value="allow">允许追猎</option>
+              <option value="avoid">避免追猎</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span class="field-label">结局</span><select id="ending"></select></label>
+      </details>
+      <details class="resource-box">
+        <summary>资源与移动道具</summary>
+        <div class="grid-3">
+          <label class="field"><span class="field-label">源石锭</span><input id="r-originium" type="number" min="0" max="999" value="0"></label>
+          <label class="field"><span class="field-label">希望</span><input id="r-hope" type="number" min="0" max="999" value="0"></label>
+          <label class="field"><span class="field-label">生命</span><input id="r-life" type="number" min="0" max="99" value="0"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">已追猎次数</span><input id="r-hunt" type="number" min="0" max="99" value="0"></label>
+          <label class="field"><span class="field-label">加工品（名称:次数）</span><input id="r-goods" type="text" placeholder="羽毛:2, 罗盘:1"></label>
+        </div>
+        <p class="tiny muted">上方加工品为手动备注。移动规划使用下方配置和当前局已确认的移动规则。</p>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">大飞名称</span><input id="flight-name" type="text" value="结构性原理"></label>
+          <label class="field"><span class="field-label">剩余次数</span><input id="flight-uses" type="number" min="0" max="9" value="0"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">每次 AP</span><input id="flight-ap" type="number" min="0" max="5" value="1"></label>
+          <label class="field"><span class="field-label">硬预留次数</span><input id="flight-reserve" type="number" min="0" max="9" value="0"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span class="field-label">保留代价（软）</span><input id="flight-keep" type="number" min="0" max="5" step="0.25" value="0.75"></label>
+          <label class="field"><span class="field-label">高价值参考（不抵代价）</span><input id="flight-high" type="number" min="0" max="50" step="0.5" value="7"></label>
+        </div>
+        <label class="field"><span class="field-label">手动大飞可达范围</span><select id="flight-reach"><option value="">待核实</option><option value="any">全图</option><option value="list">指定节点</option></select></label>
+        <label class="field"><span class="field-label">指定节点 ID</span><input id="flight-targets" placeholder="m1,m101"></label>
+        <label class="check"><input type="checkbox" id="flight-cross"> 手填物品可跨层携带（按图鉴全名纳入预留）</label>
+        <label class="check"><input type="checkbox" id="flight-save" checked> 前三层额外提高连续使用大飞的代价</label>
+        <p class="tiny muted">二四连打单独判断全箱余量。上方硬预留次数只约束手填物品和自动读取的结构性原理，第五层仍生效。</p>
+      </details>
+      <details class="resource-box">
+        <summary>手动补充藏品</summary>
+        <div id="relic-list" class="relic-list"></div>
+      </details>
+      <button id="btn-plan" class="btn btn-primary btn-wide">规划路线（Ctrl+Enter）</button>
+      <button id="btn-undo-import" class="btn btn-wide" hidden>撤销上次导入</button>
+    </section>
+
+    <section class="block" id="selection-block">
+      <h2>选中对象</h2>
+      <div id="sel-empty" class="muted small">未选中节点或通路</div>
+      <div id="sel-node" class="sel-node" hidden>
+        <div class="row-between">
+          <strong id="sel-node-name">—</strong>
+          <span id="sel-node-id" class="mono muted small"></span>
+        </div>
+        <label class="field">
+          <span class="field-label">类型</span>
+          <select id="sel-node-type"></select>
+        </label>
+        <div id="node-markers" aria-label="节点标记"></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="n-exists"> 存在已确认</label>
+          <label class="check"><input type="checkbox" id="n-revealed"> 已揭示</label>
+          <label class="check"><input type="checkbox" id="n-completed"> 已完成</label>
+          <label class="check"><input type="checkbox" id="n-repeatable"> 可重复</label>
+          <label class="check"><input type="checkbox" id="n-ideal"> 理想源</label>
+          <label class="check"><input type="checkbox" id="n-locked"> 人工锁定</label>
+        </div>
+        <div class="row-btns">
+          <button id="btn-set-current" class="btn">设为当前位置</button>
+          <button id="btn-mark-domain" class="btn" hidden>标记实托邦范围</button>
+          <button id="btn-del-node" class="btn btn-danger">删除节点</button>
+        </div>
+        <label class="field"><span class="field-label">完成态</span>
+          <select id="n-completion">
+            <option value="unknown">未知</option>
+            <option value="not-started">未完成</option>
+            <option value="completed">已完成</option>
+            <option value="current">当前</option>
+          </select>
+        </label>
+        <p class="tiny muted" id="sel-node-meta"></p>
+      </div>
+      <div id="sel-edge" class="sel-edge" hidden>
+        <div class="row-between">
+          <strong>通路 <span id="sel-edge-pair" class="mono"></span></strong>
+        </div>
+        <label class="field">
+          <span class="field-label">格点消耗（每格 1 AP）</span>
+          <input id="edge-cells" type="number" min="1" max="9" step="1" value="1">
+        </label>
+        <label class="check"><input type="checkbox" id="edge-observed"> 已观测</label>
+    <p class="tiny muted" id="edge-status"></p>
+    <button id="btn-confirm-edge" class="btn btn-small">确认步数/结构</button>
+        <button id="btn-del-edge" class="btn btn-danger btn-wide">删除通路</button>
+      </div>
+    </section>
+
+    <section class="block" id="map-tools">
+      <h2>地图编辑</h2>
+      <div class="modes" role="group" aria-label="编辑模式">
+        <button class="mode-btn is-active" data-mode="select">选择</button>
+        <button class="mode-btn" data-mode="add">加节点</button>
+        <button class="mode-btn" data-mode="link">连边</button>
+        <button class="mode-btn" data-mode="delete">删除</button>
+      </div>
+      <label class="field">
+        <span class="field-label">新节点类型</span>
+        <select id="node-type"></select>
+      </label>
+    </section>
+
+    <details id="advanced-settings" class="block">
+      <summary>高级设置</summary>
+      <section class="vision-settings" aria-labelledby="vision-heading">
+        <h2 id="vision-heading">线上识图</h2>
+        <p id="vision-status" role="status" class="tiny">正在检查配置…</p>
+        <p id="vision-help" class="tiny muted">选择或拖入图片后会将截图发给已配置的识图服务。读取当前局无需上传。</p>
+        <button id="btn-shot" class="btn btn-wide" disabled aria-describedby="vision-status vision-help">选择或拖入截图（PNG / JPEG）</button>
+        <input id="shot-input" type="file" accept="image/png,image/jpeg" hidden>
+        <input id="qwen-input" type="file" accept="image/png,image/jpeg" hidden>
+      </section>
+      <section aria-labelledby="capture-heading">
+        <h2 id="capture-heading">本机截图</h2>
+        <div id="capture-panel" class="capture-panel">
+          <span id="capture-status" class="capture-status">捕获：未绑定</span>
+          <button id="btn-capture-bind" class="btn btn-small">选择窗口</button>
+          <label class="capture-hotkey">热键
+            <input id="hotkey-input" class="input" size="12" value="Ctrl+Shift+F8">
+            <button id="btn-hotkey-save" class="btn btn-small">应用</button>
+          </label>
+        </div>
+      </section>
+    </details>
+    <details class="block map-tools" id="file-options">
+      <summary>示例、导入与导出</summary>
+      <div class="row-btns">
+        <button id="btn-sample" class="btn">载入示例</button>
+        <button id="btn-clear" class="btn btn-danger">清空地图</button>
+      </div>
+      <div>
+        <div class="row-btns">
+          <button id="btn-export" class="btn">导出 JSON</button>
+          <button id="btn-import" class="btn">导入 JSON</button>
+        </div>
+        <input id="file-input" type="file" accept=".json,application/json" hidden>
+        <button id="btn-auto-edges" class="btn btn-wide">按坐标补推断连线</button>
+      </div>
+    </details>
+  </aside>
+
+  <section class="canvas-wrap">
+    <canvas id="atlas-sky" aria-hidden="true"></canvas>
+    <div class="atlas-bar">
+      <strong>主地图</strong>
+      <button id="atlas-hover" type="button" aria-pressed="true" title="关闭后点击节点查看详情">悬停详情</button>
+      <button id="atlas-style" type="button" aria-pressed="true" title="切换图标和原有文字网格">图标地图</button>
+      <button id="atlas-wide" type="button" aria-pressed="false" title="隐藏两侧面板，按 Esc 退出">专注地图</button>
+    </div>
+    <svg id="map" viewBox="0 0 1000 640" role="img" aria-label="地图编辑区">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="#1a212b" stroke-width="1"></path>
+        </pattern>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="1000" height="640" fill="url(#grid)"></rect>
+      <g id="layer-edges"></g>
+      <g id="layer-nodes"></g>
+    </svg>
+    <div class="canvas-foot">
+      <span id="map-summary">0 节点 / 0 通路</span>
+      <span id="timing" class="mono tiny"></span>
+    </div>
+  </section>
+
+  <section id="atlas-card" role="dialog" aria-label="节点详情" hidden>
+    <header><div id="atlas-meta"></div><h2 id="atlas-name"></h2>
+      <button type="button" id="atlas-remove">删除节点</button>
+      <button type="button" id="atlas-close" aria-label="关闭节点详情">×</button>
+    </header>
+    <div id="atlas-body"></div>
+  </section>
+  <aside class="panel panel-right">
+    <details id="fog-panel" class="block" hidden>
+      <summary id="fog-title">迷雾推算</summary>
+      <div id="fog-origin"></div>
+      <div id="fog-grid" class="fog-buttons"></div>
+      <div id="fog-choices"></div>
+      <div id="fog-status" role="status"></div>
+      <div class="row-between">
+        <button id="fog-clear" class="btn btn-small">清除假设</button>
+
+      </div>
+      <details class="fog-options">
+        <summary>起点与筛选设置</summary>
+        <label class="check"><input id="fog-hide-seen" type="checkbox" checked>排除本层已出现的类型</label>
+        <div id="fog-notice" class="tiny muted"></div>
+        <label class="field">本层起点（与当前位置分开）<select id="fog-start"></select></label>
+        <label class="check"><input id="fog-complete" type="checkbox">已核完整地图和步数，允许使用数量下限</label>
+        <div class="tiny muted">勾选已改写的节点，排除出原始数量统计。编辑地图后请重新核对假设。</div>
+        <div id="fog-skip"></div>
+      </details>
+    </details>
+    <section class="block block-result">
+      <div class="block-head">
+        <h2>路线规划</h2>
+        <span id="result-meta" class="tiny muted"></span>
+      </div>
+      <div id="domain-advice" hidden></div>
+      <div id="marker-advice" hidden></div>
+      <div id="reserve-advice" class="tiny" role="status" hidden></div>
+      <div id="concept-advice" class="tiny" hidden></div>
+      <div id="itinerary-advice" hidden></div>
+      <div id="walk-exit" hidden></div>
+      <div id="blocked" class="blocked" hidden></div>
+      <div id="primary"></div>
+      <div id="alternative"></div>
+      <div id="prereq" class="prereq" hidden></div>
+      <details id="economy" class="tiny">
+        <summary>商店估价与同分排序</summary>
+        <label class="check"><input id="econ-prefer" type="checkbox">可执行路线同分时优先首店增量</label>
+        <p class="muted">只比较首家已确认且未访问的行商。原有估价不算新增收益。下方填写到店前假设次数，仅试算，不改排序。</p>
+        <div class="econ-input">
+          <label>获得零件<input type="number" min="0" max="99" value="0" id="econ-pick"></label>
+          <label>招募干员<input type="number" min="0" max="99" value="0" id="econ-recruit"></label>
+          <label>揭示节点<input type="number" min="0" max="99" value="0" id="econ-reveal"></label>
+        </div>
+        <p class="muted">从当前局导入零件后展开路线卡中的估价明细。试算只针对已持有的自然物。</p>
+      </details>
+    </section>
+    <section class="block" id="flight-block" hidden>
+      <h2>加工品移动比较</h2>
+      <div id="flight-body" class="tiny"></div>
+    </section>
+    <section class="block">
+      <h2>TOP 3 参考路线</h2>
+      <div id="routes"></div>
+    </section>
+    <section class="block" id="exploration-block" hidden>
+      <h2>探索推荐（收益为估计，观察后重算）</h2>
+      <div id="exploration-list"></div>
+    </section>
+    <section class="block" id="conditional-block" hidden>
+      <h2>条件方案（前提未确认）</h2>
+      <div id="conditional-list"></div>
+    </section>
+    <section class="block" id="candidate-edge-block" hidden>
+      <h2>疑似无通路（未采用）</h2>
+      <div id="candidate-edge-list" class="tiny"></div>
+    </section>
+    <section class="block">
+      <h2>提示</h2>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="shot-modal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>识别候选 · 未应用前不会改动地图</span>
+      <button id="shot-close" class="btn btn-small">取消</button>
+    </div>
+    <img id="shot-preview" alt="识别结果叠加图">
+    <div class="modal-body">
+      <div class="cand-list" id="cand-list"></div>
+      <div class="cand-side">
+        <p class="small muted">1) 选择当前位置（必须手动指定）<br>2) 确认后点「应用」</p>
+        <label class="check"><input type="checkbox" id="cand-preserve"> 保留已锁定的人工节点（按坐标精确匹配，需复核）</label>
+        <p class="tiny muted" id="cand-warn"></p>
+        <button id="btn-template" class="btn">模板辅助（Top3，预览后确认）</button>
+        <p class="tiny muted" id="template-hint"></p>
+        <div class="row-btns">
+          <button id="cand-cancel" class="btn">取消</button>
+          <button id="cand-apply" class="btn btn-primary" disabled>应用候选</button>
+        </div>
+      </div>
+    </div>
+    <p class="tiny muted" id="cand-meta"></p>
+  </div>
+</div>
+
+
+<div id="qwen-modal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="qwen-source-title">线上识图候选 · 未应用前不改地图</span>
+      <button id="qwen-close" class="btn btn-small">取消</button>
+    </div>
+    <div class="qwen-preview-wrap">
+      <img id="qwen-preview" alt="Qwen 输入预览">
+      <svg id="qwen-template-overlay" class="qwen-template-overlay" viewBox="0 0 1919 1079" preserveAspectRatio="none" hidden></svg>
+      </div>
+      <div class="qwen-zoom-bar">
+        <button id="qwen-zoom-out" class="btn btn-small" title="视图缩小（只改显示，不改锚点）">－</button>
+        <span id="qwen-zoom-label" class="tiny mono" title="视图缩放，锚点始终存原图像素">100%</span>
+        <button id="qwen-zoom-in" class="btn btn-small" title="视图放大（只改显示，不改锚点）">＋</button>
+        <button id="qwen-zoom-reset" class="btn btn-small" title="恢复 100% 且不平移">复位视图</button>
+      </div>
+    <div class="modal-body">
+      <div class="cand-list" id="qwen-list"></div>
+      <div class="cand-side">
+        <p class="small muted">1) 勾选要导入的候选<br>2) 勾选“确认存在”只确认存在，不确认类型<br>3) 导入后仍不是 confirmed，不补迷雾/边</p>
+        <label class="check"><input type="checkbox" id="qwen-confirm-exists"> 我确认选中节点存在（只确认存在，不确认类型/完成态）</label>
+        <label class="check"><input type="checkbox" id="qwen-use-template" checked> 优先套用已知地图模板（结构推断，仍需复核）</label>
+        <label class="check"><input type="checkbox" id="qwen-auto-edges"> 按坐标推断连线（未确认，仅近似水平/同列）</label>
+        <div class="row-btns qwen-template-tools">
+          <label class="tiny muted">当前所在节点（模板编号，仅用于起点） <select id="qwen-current-node"><option value="">未指定</option></select></label>
+        </div>
+        <p class="tiny muted">位置=人工锚点标定；类型=识图建议（未确认）；存在=上面勾选；完成态=未知。四者分开。</p>
+        <div class="row-btns qwen-template-tools">
+          <label class="tiny muted">先确认层
+            <select id="qwen-template-layer" title="按层过滤模板；不确定可选全部层">
+              <option value="">全部层</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option>
+            </select>
+          </label>
+          <button id="qwen-template-match" class="btn btn-small">按选中节点匹配模板</button>
+          <select id="qwen-template-select" hidden></select>
+          <button id="qwen-template-clear" class="btn btn-small" hidden>清除预览</button>
+        </div>
+        <div class="row-btns qwen-template-tools">
+          <label class="tiny muted">要标定的模板节点 <select id="qwen-template-node" hidden></select></label>
+          <button id="qwen-template-calibrate" class="btn btn-small" disabled>点原图中心标定</button>
+          <button id="qwen-template-confirm" class="btn btn-small" disabled>确认使用此模板</button>
+        </div>
+        <p id="qwen-template-hint" class="tiny muted"></p>
+        <p id="qwen-template-calibrate-status" class="tiny muted"></p>
+        <pre id="qwen-template-params" class="tiny mono qwen-template-params" hidden></pre>
+        <div id="qwen-anchor-list" class="qwen-anchor-list"></div>
+        <p id="qwen-template-status" class="tiny muted"></p>
+        <p id="qwen-import-warning" class="import-warning" hidden></p>
+        <div id="qwen-recog-meta" class="tiny" hidden>
+          <p>识图值：AP <b id="qwen-recog-ap">-</b> · 层 <b id="qwen-recog-layer">-</b> · 当前位置 <b id="qwen-recog-current">-</b></p>
+          <label class="check"><input type="radio" name="qwen-recog-choice" id="qwen-recog-use" checked> 使用识别值（AP/层数/当前位置）</label>
+          <label class="check"><input type="radio" name="qwen-recog-choice" id="qwen-recog-keep"> 保留当前值（自己在表单里填）</label>
+        </div>
+        <p class="tiny muted" id="qwen-status"></p>
+        <p class="tiny muted" id="qwen-meta"></p>
+        <div class="row-btns">
+          <button id="qwen-cancel" class="btn">取消</button>
+          <button id="qwen-merge" class="btn" hidden>合并到旧图（保留旧图）</button>
+          <button id="qwen-new-map" class="btn" hidden>作为新地图导入</button>
+          <button id="qwen-apply" class="btn btn-primary" disabled>导入为未确认节点</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="template-modal" class="modal" hidden>
+  <div class="modal-card template-card">
+    <div class="modal-head">
+      <span>模板辅助 · 只确认结构，不确认类型/迷雾</span>
+      <button id="template-close" class="btn btn-small">取消</button>
+    </div>
+    <p class="tiny muted">匹配分不是概率；低分也可选，但必须人工确认。预览不改地图。</p>
+    <div class="row-btns">
+      <label class="tiny muted">层 <select id="template-layer"><option value="">全部</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label class="tiny muted">区域 <select id="template-section"><option value="">全部</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option value="recall">追忆</option></select></label>
+    </div>
+    <div class="template-preview">
+      <img id="template-image" alt="模板叠加预览">
+      <svg id="template-svg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg>
+    </div>
+    <div id="template-meta" class="tiny muted"></div>
+    <div id="template-conflicts" class="template-conflicts"></div>
+    <div id="template-pending" class="template-conflicts"></div>
+    <div id="template-list" class="template-list"></div>
+    <div class="modal-actions">
+      <button id="template-cancel" class="btn">都不匹配·取消</button>
+      <button id="template-next" class="btn">下一个</button>
+      <button id="template-more" class="btn">查看更多候选</button>
+      <button id="template-confirm" class="btn btn-primary">确认此模板</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="capture-modal" class="modal" hidden>
+      <div class="modal-card">
+        <h3>选择游戏窗口</h3>
+        <p class="hint">只列出疑似明日方舟官方 PC 客户端；不会抓取浏览器或桌面。</p>
+        <div id="capture-window-list" class="capture-window-list"></div>
+        <p id="capture-modal-msg" class="hint"></p>
+        <div class="modal-actions">
+          <button id="capture-bind-cancel" class="btn">取消</button>
+          <button id="capture-bind-confirm" class="btn btn-primary">绑定选中窗口</button>
+        </div>
+      </div>
+    </div>
+<dialog id="item-book" aria-labelledby="book-title">
+  <div class="book-bar">
+    <h2 id="book-title">藏品与零件图鉴</h2><span id="item-total" role="status"></span>
+    <button id="item-close" class="btn btn-small">关闭</button>
+  </div>
+  <div class="book-filters">
+    <div id="item-tabs" role="group" aria-label="筛选物品"></div>
+    <input type="search" id="item-search" placeholder="搜索名称、效果、编号或 ID" aria-label="搜索图鉴" autofocus>
+  </div>
+  <div id="item-cards"></div>
+  <footer>基础数值来自物品表。已导入栏显示本局快照。条件提示和估价推演不计入路线评分，变体共用基础图标。</footer>
+</dialog>
+<script src="items.js?v=20261215b"></script>
+<script src="markers.js?v=20261214c"></script>
+<script src="merge.js?v=20261214b"></script>
+<script src="calib.js"></script>
+<script src="run-state.js?v=20261215e"></script>
+<script src="memory.js?v=20261215g"></script>
+<script src="atlas.js?v=20261215f"></script>
+<script src="itinerary.js?v=20261215d"></script>
+<script src="fog.js?v=20261215f"></script>
+<dialog id="history-dialog" aria-labelledby="hist-title">
+  <div class="row-between"><h2 id="hist-title">实战库与首步记录</h2><button class="btn btn-small" id="history-close">关闭</button></div>
+  <div id="hist-stats"></div><p id="hist-replay"></p>
+  <section>
+    <b>保存当前推荐</b>
+    <p id="hist-current"></p>
+    <div class="hist-fields"><label>本局代号<input id="hist-run" maxlength="36" placeholder="例如 树海1213甲" pattern="[一-龥a-zA-Z0-9_]+"></label><button id="hist-save" class="btn btn-primary">保存推荐</button></div>
+    <p>同局沿用代号，换局请改名。只在点击后写入本机，保存地图、配置、库存和推荐，不存截图或游戏会话标识。</p>
+    <div id="hist-list" hidden>
+      <label>补录实际选择 · 待补优先，已录显示最近 50 条<select id="hist-choice"></select></label>
+      <div id="hist-review" hidden>
+        <p id="hist-suggest"></p>
+        <div class="hist-fields">
+          <label>实际落点<select id="hist-node"></select></label><label>移动方式<select id="hist-mode"></select></label>
+          <label>下一画面 AP<input id="hist-ap" type="number" min="0" max="999" placeholder="可留空"></label>
+          <button id="hist-actual" class="btn">保存实走记录</button>
+        </div>
+      </div>
+    </div>
+    <p role="status" id="hist-message"></p>
+  </section>
+  <details open><summary id="hist-source">回放样本</summary>
+    <select id="hist-kind" aria-label="选择样本"><option value="video">录像与结算 · 使用加工品与落点</option><option value="manual">我的实走 · 持有物品与落点</option></select>
+    <p id="hist-explain"></p>
+    <p>支持度为搭配占样本的比例，置信度为满足物品条件时选择该节点的比例。提升度等于置信度除以该节点的整体占比。</p>
+    <div style="overflow:auto"><table><thead><tr><th id="hist-column">使用加工品</th><th>前往节点</th><th>局数</th><th>搭配 / 条件</th><th>支持度</th><th>置信度</th><th>提升度</th></tr></thead><tbody id="hist-pairs"></tbody></table></div>
+  </details>
+</dialog>
+<script src="history.js?v=20261213b"></script>
+<script src="app.js?v=20261215g"></script>
+</body>
+</html>

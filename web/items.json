@@ -1,0 +1,3262 @@
+{
+  "schemaVersion": 1,
+  "theme": "rogue_6",
+  "source": "https://github.com/Kengxxiao/ArknightsGameData/blob/master/zh_CN/gamedata/excel/roguelike_topic_table.json",
+  "blob": "818d35c2857f454db9109397e00b5c5639e55958",
+  "items": {
+    "rogue_6_scrap_G_01": {
+      "name": "种子",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_01",
+      "rarity": "NORMAL",
+      "effect": "可在秘境行商中培育并获得奖励",
+      "sellPrice": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_02": {
+      "name": "血蕈",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_02",
+      "rarity": "NORMAL",
+      "effect": "每次作战后估价+2",
+      "sellPrice": 2,
+      "model": "估价推演"
+    },
+    "rogue_6_scrap_G_03": {
+      "name": "雾滚草",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_03",
+      "rarity": "NORMAL",
+      "effect": "每次揭示节点信息时估价+1",
+      "sellPrice": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_04": {
+      "name": "回声玉米",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_04",
+      "rarity": "RARE",
+      "effect": "每次招募干员时估价+3",
+      "sellPrice": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_05": {
+      "name": "浪花",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_05",
+      "rarity": "NORMAL",
+      "effect": "每次移动后，估价会随机变化",
+      "sellPrice": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_06": {
+      "name": "霜晶树",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_06",
+      "rarity": "RARE",
+      "effect": "每次完美作战后估价+4，非完美作战后自身损坏",
+      "sellPrice": 6,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_07": {
+      "name": "多生苔藓",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_07",
+      "rarity": "RARE",
+      "effect": "获得时立刻获得3个「枯苔藓球」，获得零件时估价+1",
+      "sellPrice": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_08": {
+      "name": "枯苔藓球",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_08",
+      "rarity": "NORMAL",
+      "effect": "估价较低的自然物",
+      "sellPrice": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_09": {
+      "name": "板藤",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_09",
+      "rarity": "SUPER_RARE",
+      "effect": "每次获得零件时估价+4",
+      "sellPrice": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_10": {
+      "name": "恋家果",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_10",
+      "rarity": "SUPER_RARE",
+      "effect": "每次移动后估价-2",
+      "sellPrice": 32,
+      "model": "估价推演"
+    },
+    "rogue_6_scrap_G_11": {
+      "name": "光彩松露",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_11",
+      "rarity": "SUPER_RARE",
+      "effect": "估价较高的自然物",
+      "sellPrice": 32,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_12": {
+      "name": "笼控器",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_12",
+      "rarity": "SUPER_RARE",
+      "effect": "在不期而遇中存在特殊作用",
+      "sellPrice": 16,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_13": {
+      "name": "薄葬草",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_13",
+      "rarity": "NORMAL",
+      "effect": "估价较低，在失与得中能交换更加稀有的自然物",
+      "sellPrice": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_14": {
+      "name": "生逝",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_14",
+      "rarity": "RARE",
+      "effect": "初始估价较低，每次移动后，消耗1源石锭，获得3估价",
+      "sellPrice": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_15": {
+      "name": "血橙",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_15",
+      "rarity": "NORMAL",
+      "effect": "进入非战斗节点时估价+2",
+      "sellPrice": 2,
+      "model": "估价推演"
+    },
+    "rogue_6_scrap_G_16": {
+      "name": "旅行绒",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_16",
+      "rarity": "SUPER_RARE",
+      "effect": "每次移动时，根据移动距离提升估价",
+      "sellPrice": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_G_17": {
+      "name": "恋心草",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_17",
+      "rarity": "RARE",
+      "effect": "每次战斗结束后估价+6，敌人进入目标点后扣除的目标生命+1",
+      "sellPrice": 4,
+      "model": "估价推演"
+    },
+    "rogue_6_scrap_G_18": {
+      "name": "无缘果",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_18",
+      "rarity": "RARE",
+      "effect": "进入诡意行商或秘境行商时估价+10，在诡意行商中卖出时刷新商品（消耗刷新次数，耗尽时无法刷新）",
+      "sellPrice": 4,
+      "model": "估价推演"
+    },
+    "rogue_6_scrap_G_19": {
+      "name": "种荚",
+      "kind": "goods",
+      "iconId": "rogue_6_scrap_G_19",
+      "rarity": "NORMAL",
+      "effect": "进入下一区域时，获得1个种子",
+      "sellPrice": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_M_01": {
+      "name": "报废轮子",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_01",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": "r-6",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_02": {
+      "name": "报废假肢",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_02",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": "r-2",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_03": {
+      "name": "标准引擎",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_03",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "sellPrice": 1,
+      "initialUses": 3,
+      "ap": 1,
+      "range": "r-2",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_04": {
+      "name": "重弹簧",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_04",
+      "rarity": "RARE",
+      "effect": "装载后能够移动至周围12格内任意节点，无需行动力，无法被携带至下一区域（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 0,
+      "range": "r-3",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_05": {
+      "name": "气垫底座",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_05",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至周围12格内任意节点（可移动2次）",
+      "sellPrice": 1,
+      "initialUses": 2,
+      "ap": 1,
+      "range": "r-3",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_06": {
+      "name": "试作外骨骼",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_06",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "sellPrice": 1,
+      "initialUses": 2,
+      "ap": 1,
+      "range": "r-7",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_07": {
+      "name": "小八界",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_07",
+      "rarity": "NORMAL",
+      "effect": "装载并使用后会被随机传送至任意非作战节点，无需行动力，无法被携带至下一区域（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 0,
+      "range": null,
+      "targets": [
+        "EVENTS",
+        "EMPTY"
+      ],
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_M_08": {
+      "name": "一次性喷气背包",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_08",
+      "rarity": "RARE",
+      "effect": "装载后能够移动至任意节点，无需行动力（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 0,
+      "range": null,
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_09": {
+      "name": "老妈妈的融雪",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_09",
+      "rarity": "RARE",
+      "effect": "装载后能够移动至任意非作战节点，且移动后希望+2（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "EVENTS",
+        "EMPTY"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_10": {
+      "name": "坎诺特的触须",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_10",
+      "rarity": "RARE",
+      "effect": "装载后能够移动至任意行商节点，且每次移动后源石锭+4（可移动2次）",
+      "sellPrice": 1,
+      "initialUses": 2,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "BATTLE_SHOP",
+        "SCRAP_SHOP"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_11": {
+      "name": "结构性原理",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_11",
+      "rarity": "SUPER_RARE",
+      "effect": "装载后能够移动至任意节点（可移动3次）",
+      "sellPrice": 1,
+      "initialUses": 3,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_12": {
+      "name": "“简易遥控器”",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_12",
+      "rarity": "SUPER_RARE",
+      "effect": "装载后能够移动至相邻8格内任意节点，无需行动力，且移动后行动力+3（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 0,
+      "range": "r-2",
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_13": {
+      "name": "紧急逃生座椅",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_13",
+      "rarity": "RARE",
+      "effect": "装载后能够移动至任意险路尽头，险路小径或险路恶敌节点（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "FINAL",
+        "BATTLE_BOSS",
+        "EVACUATE"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_14": {
+      "name": "力反馈方向盘",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_14",
+      "rarity": "SUPER_RARE",
+      "effect": "装载后能够移动至同行或同列的任意节点（可移动2次）",
+      "sellPrice": 1,
+      "initialUses": 2,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "ALL"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_15": {
+      "name": "鸣笛",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_15",
+      "rarity": "NORMAL",
+      "effect": "装载后能够移动至周围12格内的任意作战节点（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": "r-3",
+      "targets": [
+        "BATTLES"
+      ],
+      "model": "移动规划"
+    },
+    "rogue_6_scrap_M_16": {
+      "name": "坎诺特特快",
+      "kind": "move",
+      "iconId": "rogue_6_scrap_M_16",
+      "rarity": "SUPER_RARE",
+      "effect": "装载后能够移动至任意不期而遇节点，并将其转换为诡意行商（可移动1次）",
+      "sellPrice": 1,
+      "initialUses": 1,
+      "ap": 1,
+      "range": null,
+      "targets": [
+        "INCIDENT"
+      ],
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_P_01": {
+      "name": "白模鸟",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_01",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）",
+      "sellPrice": 1,
+      "targets": "BATTLES",
+      "model": "加工品藏品加权"
+    },
+    "rogue_6_scrap_P_02": {
+      "name": "白模狗",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_02",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至非作战节点时，获得1个随机收藏品（可激活1次）",
+      "sellPrice": 1,
+      "targets": "EVENTS",
+      "model": "加工品藏品加权"
+    },
+    "rogue_6_scrap_P_03": {
+      "name": "白模鱼",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_03",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至任意节点时，获得3点护盾（可激活1次）",
+      "sellPrice": 1,
+      "targets": "ALL",
+      "model": "条件提示"
+    },
+    "rogue_6_scrap_P_04": {
+      "name": "涂装黎博利",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_04",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+35",
+      "sellPrice": 1,
+      "targets": "BATTLES",
+      "model": "条件提示"
+    },
+    "rogue_6_scrap_P_05": {
+      "name": "涂装佩洛",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_05",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品",
+      "sellPrice": 1,
+      "targets": "WISH",
+      "model": "加工品藏品加权"
+    },
+    "rogue_6_scrap_P_06": {
+      "name": "涂装阿戈尔",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_06",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至失与得节点时，获得2个随机收藏品",
+      "sellPrice": 1,
+      "targets": "SACRIFICE",
+      "model": "加工品藏品加权"
+    },
+    "rogue_6_scrap_P_07": {
+      "name": "洛伦茨之眼",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_07",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至羽瞰点时，揭露全图视野（可激活1次）",
+      "sellPrice": 1,
+      "targets": "LIGHT",
+      "model": "条件提示"
+    },
+    "rogue_6_scrap_P_08": {
+      "name": "白模坎诺特",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_08",
+      "rarity": "RARE",
+      "effect": "卖出任意一件价值不低于50源石锭的自然物时，获得2个珍贵的随机收藏品（可激活1次）",
+      "sellPrice": 1,
+      "targets": 2101248,
+      "model": "仅展示"
+    },
+    "rogue_6_scrap_P_09": {
+      "name": "涂装坎诺特",
+      "kind": "passive",
+      "iconId": "rogue_6_scrap_P_09",
+      "rarity": "RARE",
+      "effect": "装载加工品移动至安全的角落时，获得1个随机加工品",
+      "sellPrice": 1,
+      "targets": "REST",
+      "model": "条件提示"
+    },
+    "rogue_6_relic_legacy_1": {
+      "name": "热水壶",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_1",
+      "rarity": "NORMAL",
+      "effect": "目标生命上限+2，希望+2",
+      "order": "014",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_2": {
+      "name": "香草沙士汽水",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_2",
+      "rarity": "NORMAL",
+      "effect": "所有自然回复技能的技力恢复+0.2/秒",
+      "order": "038",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_3": {
+      "name": "羽兽肝酱",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_3",
+      "rarity": "RARE",
+      "effect": "所有自然回复技能的技力恢复+0.35/秒",
+      "order": "039",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_4": {
+      "name": "迷梦香精",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_4",
+      "rarity": "SUPER_RARE",
+      "effect": "所有自然回复技能的技力恢复+0.5/秒",
+      "order": "040",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_5": {
+      "name": "锈蚀刀片",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_5",
+      "rarity": "NORMAL",
+      "effect": "所有敌方单位受到的物理伤害+15%",
+      "order": "041",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_6": {
+      "name": "赶车夫的长鞭",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_6",
+      "rarity": "RARE",
+      "effect": "所有敌方单位受到的物理伤害+25%",
+      "order": "042",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_7": {
+      "name": "“复仇者”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_7",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到的物理伤害+35%",
+      "order": "043",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_8": {
+      "name": "制式防暴用具",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_8",
+      "rarity": "NORMAL",
+      "effect": "所有敌方单位受到的法术伤害+20%",
+      "order": "044",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_9": {
+      "name": "皇帝的收藏",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_9",
+      "rarity": "RARE",
+      "effect": "所有敌方单位受到的法术伤害+30%",
+      "order": "045",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_10": {
+      "name": "“璀璨悲泣”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_10",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到的法术伤害+40%",
+      "order": "046",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_11": {
+      "name": "“文明的存续”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_11",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到的真实伤害+150%",
+      "order": "243",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_12": {
+      "name": "异铁小圆盾",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_12",
+      "rarity": "NORMAL",
+      "effect": "所有我方单位的防御力+15%",
+      "order": "047",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_13": {
+      "name": "军团护心镜",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_13",
+      "rarity": "RARE",
+      "effect": "所有我方单位的防御力+25%",
+      "order": "048",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_14": {
+      "name": "古旧的蒸汽甲胄",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_14",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方单位的防御力+50%",
+      "order": "049",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_15": {
+      "name": "皇帝的恩宠",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_15",
+      "rarity": "NORMAL",
+      "effect": "所有我方近战单位的攻击力+15%",
+      "order": "050",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_16": {
+      "name": "贵族刺剑",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_16",
+      "rarity": "RARE",
+      "effect": "所有我方近战单位的攻击力+25%",
+      "order": "051",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_17": {
+      "name": "老近卫军之锋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_17",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方近战单位的攻击力+35%",
+      "order": "052",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_18": {
+      "name": "显圣吊坠",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_18",
+      "rarity": "NORMAL",
+      "effect": "所有我方远程单位的攻击力+15%",
+      "order": "053",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_19": {
+      "name": "银餐叉",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_19",
+      "rarity": "RARE",
+      "effect": "所有我方远程单位的攻击力+25%",
+      "order": "054",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_20": {
+      "name": "损坏的左轮弹巢",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_20",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方远程单位的攻击力+35%",
+      "order": "055",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_21": {
+      "name": "罗德岛战术电台",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_21",
+      "rarity": "RARE",
+      "effect": "战斗后掉落招募券时，增加一个可选项",
+      "order": "189",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_22": {
+      "name": "精选兽肉罐头",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_22",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位每秒回复3点生命",
+      "order": "001",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_22_a": {
+      "name": "精选兽肉罐头-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_22_a",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位每秒回复5点生命",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_22"
+    },
+    "rogue_6_relic_legacy_22_b": {
+      "name": "精选兽肉罐头-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_22_b",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位每秒回复8点生命",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_22"
+    },
+    "rogue_6_relic_legacy_22_c": {
+      "name": "精选兽肉罐头-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_22_c",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位每秒回复10点生命",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_22"
+    },
+    "rogue_6_relic_legacy_23": {
+      "name": "凉拌海草",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_23",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击速度+1",
+      "order": "002",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_23_a": {
+      "name": "凉拌海草-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_23_a",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击速度+3",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_23"
+    },
+    "rogue_6_relic_legacy_23_b": {
+      "name": "凉拌海草-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_23_b",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击速度+5",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_23"
+    },
+    "rogue_6_relic_legacy_23_c": {
+      "name": "凉拌海草-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_23_c",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击速度+7",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_23"
+    },
+    "rogue_6_relic_legacy_24": {
+      "name": "橙味风暴",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_24",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击力+1%",
+      "order": "003",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_24_a": {
+      "name": "橙味风暴-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_24_a",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击力+3%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_24"
+    },
+    "rogue_6_relic_legacy_24_b": {
+      "name": "橙味风暴-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_24_b",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击力+5%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_24"
+    },
+    "rogue_6_relic_legacy_24_c": {
+      "name": "橙味风暴-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_24_c",
+      "rarity": "NORMAL",
+      "effect": "可携带干员+1，所有我方单位的攻击力+7%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_24"
+    },
+    "rogue_6_relic_legacy_25": {
+      "name": "尖叫樱桃",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_25",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击力+2%",
+      "order": "004",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_25_a": {
+      "name": "尖叫樱桃-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_25_a",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击力+4%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_25"
+    },
+    "rogue_6_relic_legacy_25_b": {
+      "name": "尖叫樱桃-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_25_b",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击力+6%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_25"
+    },
+    "rogue_6_relic_legacy_25_c": {
+      "name": "尖叫樱桃-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_25_c",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击力+8%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_25"
+    },
+    "rogue_6_relic_legacy_26": {
+      "name": "咖啡平原咖啡糖",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_26",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击速度+2",
+      "order": "005",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_26_a": {
+      "name": "咖啡平原咖啡糖-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_26_a",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击速度+4",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_26"
+    },
+    "rogue_6_relic_legacy_26_b": {
+      "name": "咖啡平原咖啡糖-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_26_b",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击速度+6",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_26"
+    },
+    "rogue_6_relic_legacy_26_c": {
+      "name": "咖啡平原咖啡糖-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_26_c",
+      "rarity": "RARE",
+      "effect": "可携带干员+2，所有我方单位的攻击速度+8",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_26"
+    },
+    "rogue_6_relic_legacy_27": {
+      "name": "皮特水果什锦",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_27",
+      "rarity": "SUPER_RARE",
+      "effect": "可携带干员+3，所有我方单位的攻击力、防御力和生命值+3%",
+      "order": "006",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_27_a": {
+      "name": "皮特水果什锦-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_27_a",
+      "rarity": "SUPER_RARE",
+      "effect": "可携带干员+3，所有我方单位的攻击力、防御力和生命值+4%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_27"
+    },
+    "rogue_6_relic_legacy_27_b": {
+      "name": "皮特水果什锦-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_27_b",
+      "rarity": "SUPER_RARE",
+      "effect": "可携带干员+3，所有我方单位的攻击力、防御力和生命值+5%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_27"
+    },
+    "rogue_6_relic_legacy_27_c": {
+      "name": "皮特水果什锦-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_27_c",
+      "rarity": "SUPER_RARE",
+      "effect": "可携带干员+3，所有我方单位的攻击力、防御力和生命值+7%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_27"
+    },
+    "rogue_6_relic_legacy_28": {
+      "name": "地形图",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_28",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的防御力+4%",
+      "order": "007",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_28_a": {
+      "name": "地形图-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_28_a",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的防御力+5%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_28"
+    },
+    "rogue_6_relic_legacy_28_b": {
+      "name": "地形图-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_28_b",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的防御力+6%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_28"
+    },
+    "rogue_6_relic_legacy_28_c": {
+      "name": "地形图-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_28_c",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的防御力+8%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_28"
+    },
+    "rogue_6_relic_legacy_29": {
+      "name": "神音海螺",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_29",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的生命值+4%",
+      "order": "008",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_29_a": {
+      "name": "神音海螺-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_29_a",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的生命值+5%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_29"
+    },
+    "rogue_6_relic_legacy_29_b": {
+      "name": "神音海螺-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_29_b",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的生命值+6%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_29"
+    },
+    "rogue_6_relic_legacy_29_c": {
+      "name": "神音海螺-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_29_c",
+      "rarity": "NORMAL",
+      "effect": "可同时部署人数+1，所有我方单位的生命值+8%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_29"
+    },
+    "rogue_6_relic_legacy_30": {
+      "name": "林间夜话",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_30",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的防御力+6%",
+      "order": "009",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_30_a": {
+      "name": "林间夜话-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_30_a",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的防御力+7%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_30"
+    },
+    "rogue_6_relic_legacy_30_b": {
+      "name": "林间夜话-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_30_b",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的防御力+8%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_30"
+    },
+    "rogue_6_relic_legacy_30_c": {
+      "name": "林间夜话-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_30_c",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的防御力+10%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_30"
+    },
+    "rogue_6_relic_legacy_31": {
+      "name": "教堂救济餐券",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_31",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的生命值+6%",
+      "order": "010",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_31_a": {
+      "name": "教堂救济餐券-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_31_a",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的生命值+7%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_31"
+    },
+    "rogue_6_relic_legacy_31_b": {
+      "name": "教堂救济餐券-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_31_b",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的生命值+8%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_31"
+    },
+    "rogue_6_relic_legacy_31_c": {
+      "name": "教堂救济餐券-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_31_c",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+2，所有我方单位的生命值+10%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_31"
+    },
+    "rogue_6_relic_legacy_32": {
+      "name": "特级馥郁咖啡豆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_32",
+      "rarity": "RARE",
+      "effect": "可携带干员+1，可同时部署人数+1，护盾值+1",
+      "order": "015",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_33": {
+      "name": "人偶之家",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_33",
+      "rarity": "NORMAL",
+      "effect": "初始部署费用+10",
+      "order": "056",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_34": {
+      "name": "微缩舞台模型",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_34",
+      "rarity": "RARE",
+      "effect": "初始部署费用+20",
+      "order": "057",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_35": {
+      "name": "缠梦古堡模型",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_35",
+      "rarity": "SUPER_RARE",
+      "effect": "初始部署费用+30",
+      "order": "058",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_36": {
+      "name": "漆黑的舞鞋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_36",
+      "rarity": "RARE",
+      "effect": "可以在高台部署近战位干员",
+      "order": "059",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_37": {
+      "name": "洁白的舞鞋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_37",
+      "rarity": "RARE",
+      "effect": "可以在低地部署远程位干员",
+      "order": "060",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_38": {
+      "name": "蓝色丝巾",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_38",
+      "rarity": "NORMAL",
+      "effect": "希望+2，可携带干员+1",
+      "order": "016",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_39": {
+      "name": "红色蝴蝶结",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_39",
+      "rarity": "NORMAL",
+      "effect": "希望+2，可同时部署人数+1",
+      "order": "017",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_40": {
+      "name": "独奏八音盒",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_40",
+      "rarity": "RARE",
+      "effect": "希望+4，可同时部署人数+1",
+      "order": "018",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_41": {
+      "name": "源石鸢尾花",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_41",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+6，可携带干员+2",
+      "order": "019",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_42": {
+      "name": "古怪的长笛",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_42",
+      "rarity": "RARE",
+      "effect": "希望+4，可携带干员+1",
+      "order": "020",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_43": {
+      "name": "玻璃小鸟",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_43",
+      "rarity": "RARE",
+      "effect": "希望+4，可携带干员+1",
+      "order": "021",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_44": {
+      "name": "赤金的远征",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_44",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+4，可携带干员+1，可同时部署人数+1",
+      "order": "022",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_45": {
+      "name": "古旧乐谱残章",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_45",
+      "rarity": "RARE",
+      "effect": "希望+4",
+      "order": "011",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_45_a": {
+      "name": "古旧乐谱残章-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_45_a",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击速度+4",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_45"
+    },
+    "rogue_6_relic_legacy_45_b": {
+      "name": "古旧乐谱残章-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_45_b",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击速度+5",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_45"
+    },
+    "rogue_6_relic_legacy_45_c": {
+      "name": "古旧乐谱残章-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_45_c",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击速度+6",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_45"
+    },
+    "rogue_6_relic_legacy_46": {
+      "name": "解约协议",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_46",
+      "rarity": "RARE",
+      "effect": "希望+4",
+      "order": "012",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_46_a": {
+      "name": "解约协议-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_46_a",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击力+3%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_46"
+    },
+    "rogue_6_relic_legacy_46_b": {
+      "name": "解约协议-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_46_b",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击力+5%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_46"
+    },
+    "rogue_6_relic_legacy_46_c": {
+      "name": "解约协议-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_46_c",
+      "rarity": "RARE",
+      "effect": "希望+4，所有我方单位的攻击力+7%",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_46"
+    },
+    "rogue_6_relic_legacy_47": {
+      "name": "女妖之吻",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_47",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+8",
+      "order": "013",
+      "group": 1,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_47_a": {
+      "name": "女妖之吻-α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_47_a",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+9",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_47"
+    },
+    "rogue_6_relic_legacy_47_b": {
+      "name": "女妖之吻-β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_47_b",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+10",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_47"
+    },
+    "rogue_6_relic_legacy_47_c": {
+      "name": "女妖之吻-γ",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_47_c",
+      "rarity": "SUPER_RARE",
+      "effect": "希望+12",
+      "model": "仅展示",
+      "variantOf": "rogue_6_relic_legacy_47"
+    },
+    "rogue_6_relic_legacy_48": {
+      "name": "《杜林地上环游记》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_48",
+      "rarity": "RARE",
+      "effect": "护盾值+4",
+      "order": "023",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_49": {
+      "name": "《旧高卢地名源流考》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_49",
+      "rarity": "SUPER_RARE",
+      "effect": "护盾值+6",
+      "order": "024",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_50": {
+      "name": "古地树实",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_50",
+      "rarity": "RARE",
+      "effect": "立即获得三件随机的小玩意",
+      "order": "190",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_51": {
+      "name": "“荣耀套餐”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_51",
+      "rarity": "RARE",
+      "effect": "我方单位被击倒时，对周围四格的敌人造成6秒晕眩",
+      "order": "244",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_52": {
+      "name": "几丁质刺刃",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_52",
+      "rarity": "SUPER_RARE",
+      "effect": "战斗开始时，使随机一名干员在本局内攻击力+100%，生命+100%",
+      "order": "061",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_53": {
+      "name": "药枚",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_53",
+      "rarity": "RARE",
+      "effect": "所有我方单位在部署时获得2层护盾",
+      "order": "062",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_54": {
+      "name": "凯旋号角",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_54",
+      "rarity": "RARE",
+      "effect": "敌人受到的一次性晕眩、寒冷、冻结等异常效果影响时间提高75%",
+      "order": "063",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_55": {
+      "name": "精神治疗录像带",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_55",
+      "rarity": "SUPER_RARE",
+      "effect": "敌人受到的一次性晕眩、寒冷、冻结等异常效果影响时间提高150%",
+      "order": "064",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_56": {
+      "name": "重力蔑视机关",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_56",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌人重量-2",
+      "order": "065",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_57": {
+      "name": "湖中神盾",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_57",
+      "rarity": "RARE",
+      "effect": "护盾值+1；战斗开始时如果拥有护盾值，所有我方单位的最大生命+60%",
+      "order": "066",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_58": {
+      "name": "城墙之子",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_58",
+      "rarity": "RARE",
+      "effect": "部署在蓝色目标点周围8格的干员阻挡数+2，最大生命值+50%",
+      "order": "191",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_59": {
+      "name": "至宝指环",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_59",
+      "rarity": "RARE",
+      "effect": "战斗掉落的源石锭+50%",
+      "order": "025",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_60": {
+      "name": "金酒之杯",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_60",
+      "rarity": "SUPER_RARE",
+      "effect": "每有5源石锭，所有我方单位的攻击速度+7",
+      "order": "192",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_61": {
+      "name": "绿叶菜罐头",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_61",
+      "rarity": "RARE",
+      "effect": "所有干员技能触发后1秒内攻击力+60%",
+      "order": "067",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_62": {
+      "name": "叙拉古人的愤怒",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_62",
+      "rarity": "SUPER_RARE",
+      "effect": "所有干员技能触发后1秒内攻击力+100%",
+      "order": "068",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_63": {
+      "name": "古堡的子嗣",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_63",
+      "rarity": "SUPER_RARE",
+      "effect": "所有干员在场上停留80秒后防御力+400，法术抗性+30",
+      "order": "069",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_64": {
+      "name": "钝爪-屡战",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_64",
+      "rarity": "NORMAL",
+      "effect": "所有【先锋】干员的攻击力+50%，防御力+50%",
+      "order": "143",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_65": {
+      "name": "钝爪-百战",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_65",
+      "rarity": "RARE",
+      "effect": "战斗开始60秒内，所有【先锋】攻击力+100%，防御力+100%",
+      "order": "144",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_66": {
+      "name": "折戟-锋刃",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_66",
+      "rarity": "NORMAL",
+      "effect": "所有【近卫】干员的攻击力+25%",
+      "order": "145",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_67": {
+      "name": "折戟-浴血",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_67",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【近卫】干员在攻击后获得2点技力",
+      "order": "146",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_68": {
+      "name": "铁卫-侵掠",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_68",
+      "rarity": "NORMAL",
+      "effect": "所有【重装】干员的攻击力+60%",
+      "order": "147",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_69": {
+      "name": "铁卫-整固",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_69",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【重装】干员生命值+40%，防御力+40%，法术抗性+20",
+      "order": "148",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_70": {
+      "name": "残弩-突破",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_70",
+      "rarity": "NORMAL",
+      "effect": "所有【狙击】干员的部署费用-2，生命+60%",
+      "order": "149",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_71": {
+      "name": "残弩-神速",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_71",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【狙击】干员的攻击速度+70",
+      "order": "150",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_72": {
+      "name": "断杖-突破",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_72",
+      "rarity": "NORMAL",
+      "effect": "所有【术师】干员的部署费用-3，生命+60%",
+      "order": "151",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_73": {
+      "name": "断杖-波纹",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_73",
+      "rarity": "RARE",
+      "effect": "场上每有一名【术师】干员，所有敌人受到的法术伤害+12%（最多叠加8层）",
+      "order": "152",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_74": {
+      "name": "医者-自医",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_74",
+      "rarity": "RARE",
+      "effect": "所有【医疗】干员的技力恢复+0.3/秒",
+      "order": "153",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_75": {
+      "name": "医者-妙手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_75",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【医疗】干员的攻击速度+70",
+      "order": "154",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_76": {
+      "name": "锈刃-突破",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_76",
+      "rarity": "NORMAL",
+      "effect": "所有【特种】干员的部署费用-3，生命+60%",
+      "order": "155",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_77": {
+      "name": "锈刃-可视静谧",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_77",
+      "rarity": "RARE",
+      "effect": "所有【特种】干员的再部署时间-35%",
+      "order": "156",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_78": {
+      "name": "支柱-突破",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_78",
+      "rarity": "NORMAL",
+      "effect": "所有【辅助】干员的部署费用-2，生命+60%",
+      "order": "157",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_79": {
+      "name": "支柱-援护",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_79",
+      "rarity": "RARE",
+      "effect": "所有【辅助】干员使攻击范围内的我方单位攻击力+30%",
+      "order": "158",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_80": {
+      "name": "支柱-勤奋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_80",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【辅助】干员的技力消耗-40%",
+      "order": "159",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_81": {
+      "name": "活玫瑰",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_81",
+      "rarity": "NORMAL",
+      "effect": "所有我方单位受到的治疗和生命回复效果+20%",
+      "order": "070",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_82": {
+      "name": "苍白花冠",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_82",
+      "rarity": "RARE",
+      "effect": "所有我方单位受到的治疗和生命回复效果+30%",
+      "order": "071",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_83": {
+      "name": "涌动之餐",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_83",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方单位受到的治疗和生命回复效果+40%，且受到的元素损伤-30%",
+      "order": "072",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_84": {
+      "name": "残破合影",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_84",
+      "rarity": "NORMAL",
+      "effect": "所有敌方单位的生命-5%，防御力-10%",
+      "order": "073",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_85": {
+      "name": "恐鱼干",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_85",
+      "rarity": "RARE",
+      "effect": "所有敌方单位的生命-10%，防御力-20%",
+      "order": "074",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_86": {
+      "name": "迷迭香之拥",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_86",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位的生命-15%，防御力-30%",
+      "order": "075",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_87": {
+      "name": "“黑夜呢喃”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_87",
+      "rarity": "RARE",
+      "effect": "所有敌方单位的生命-15%",
+      "order": "076",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_88": {
+      "name": "《大静谧》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_88",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位的生命-30%",
+      "order": "077",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_89": {
+      "name": "急救药箱",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_89",
+      "rarity": "RARE",
+      "effect": "所有我方单位的生命+35%",
+      "order": "078",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_90": {
+      "name": "未知仪器",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_90",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方单位的生命+50%",
+      "order": "079",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_91": {
+      "name": "演出用香水",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_91",
+      "rarity": "RARE",
+      "effect": "所有我方单位每秒回复1%的最大生命值",
+      "order": "080",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_92": {
+      "name": "维多利亚“废铁”勋章",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_92",
+      "rarity": "NORMAL",
+      "effect": "战斗获得的指挥经验+20%",
+      "order": "026",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_93": {
+      "name": "失落之钥",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_93",
+      "rarity": "RARE",
+      "effect": "战斗获得的指挥经验+30%，指挥等级到达10级时，立刻获得50源石锭",
+      "order": "027",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_94": {
+      "name": "“时光之末”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_94",
+      "rarity": "SUPER_RARE",
+      "effect": "仅一次，在非区域最终战斗和领袖战中失败时不结束探索，目标生命+1并继续下一步行动",
+      "order": "245",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_95": {
+      "name": "摩根队长佳酿",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_95",
+      "rarity": "NORMAL",
+      "effect": "初始技力+2，所有攻击和受击回复的技能每3秒回复1点技力",
+      "order": "081",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_96": {
+      "name": "生命之水",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_96",
+      "rarity": "RARE",
+      "effect": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "order": "082",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_97": {
+      "name": "皇家利口酒",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_97",
+      "rarity": "SUPER_RARE",
+      "effect": "初始技力+5，所有攻击和受击回复的技能每1.5秒回复1点技力",
+      "order": "083",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_98": {
+      "name": "高卢银行支票",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_98",
+      "rarity": "RARE",
+      "effect": "所有干员的初始技力+12",
+      "order": "084",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_99": {
+      "name": "《第二经济改革法》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_99",
+      "rarity": "SUPER_RARE",
+      "effect": "所有干员的初始技力+18",
+      "order": "085",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_100": {
+      "name": "荣耀绶带",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_100",
+      "rarity": "RARE",
+      "effect": "所有我方单位仅阻挡1名敌人时，攻击力+100%",
+      "order": "086",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_101": {
+      "name": "活木甲",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_101",
+      "rarity": "RARE",
+      "effect": "所有我方近战单位部署时获得相当于最大生命50%的屏障",
+      "order": "087",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_102": {
+      "name": "紧急活性剂",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_102",
+      "rarity": "SUPER_RARE",
+      "effect": "干员生命值越低，攻击速度越快，30%生命值时达到最大可提升攻击速度（+100）",
+      "order": "088",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_103": {
+      "name": "圆石祭坛",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_103",
+      "rarity": "RARE",
+      "effect": "战斗后有概率使所有我方单位的攻击力和防御力永久+5%（最多叠加10层）",
+      "order": "193",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_104": {
+      "name": "“阿猛”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_104",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到的元素伤害+100%",
+      "order": "089",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_105": {
+      "name": "疗养体验卡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_105",
+      "rarity": "NORMAL",
+      "effect": "所有干员部署后10秒内攻击速度+40",
+      "order": "090",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_106": {
+      "name": "疗养特供卡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_106",
+      "rarity": "RARE",
+      "effect": "所有干员部署后10秒内攻击速度+70",
+      "order": "091",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_107": {
+      "name": "特殊抑制器",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_107",
+      "rarity": "NORMAL",
+      "effect": "目标生命上限+2，回复2目标生命",
+      "order": "028",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_108": {
+      "name": "阿卡胡拉饭碗",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_108",
+      "rarity": "NORMAL",
+      "effect": "回复4目标生命，护盾值+2",
+      "order": "029",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_109": {
+      "name": "血魔的寝床",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_109",
+      "rarity": "RARE",
+      "effect": "目标生命上限+4",
+      "order": "030",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_110": {
+      "name": "长生者之证",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_110",
+      "rarity": "SUPER_RARE",
+      "effect": "目标生命上限+6",
+      "order": "031",
+      "group": 2,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_111": {
+      "name": "锈蚀的铁锤",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_111",
+      "rarity": "SUPER_RARE",
+      "effect": "在商店中购买道具所需源石锭-50%",
+      "order": "194",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_113": {
+      "name": "四叶草化石",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_113",
+      "rarity": "SUPER_RARE",
+      "effect": "我方在得偿所愿节点和战斗后掉落战利品时，增加一个可选项",
+      "order": "195",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_114": {
+      "name": "悬丝傀儡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_114",
+      "rarity": "NORMAL",
+      "effect": "敌人被晕眩、冻结、束缚时，每秒受到1000点法术伤害",
+      "order": "092",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_115": {
+      "name": "“童趣玩偶”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_115",
+      "rarity": "RARE",
+      "effect": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "order": "093",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_116": {
+      "name": "“小格兰法洛”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_116",
+      "rarity": "RARE",
+      "effect": "每次敌人进入保护目标点时，立刻对全场所有敌人造成5秒晕眩",
+      "order": "246",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_117": {
+      "name": "“碎片大厦的回忆”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_117",
+      "rarity": "SUPER_RARE",
+      "effect": "每次敌人进入保护目标点时，立刻对全场所有敌人造成5000点真实伤害",
+      "order": "247",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_118": {
+      "name": "“绽放”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_118",
+      "rarity": "SUPER_RARE",
+      "effect": "所有干员每次受到伤害时回复1点技力，每次受到元素损伤时回复1点技力",
+      "order": "094",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_119": {
+      "name": "天穹尘埃",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_119",
+      "rarity": "RARE",
+      "effect": "远程干员在手动开启技能时，使攻击范围内的所有敌人浮空5秒",
+      "order": "095",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_120": {
+      "name": "古老壁画",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_120",
+      "rarity": "RARE",
+      "effect": "敌人进入和解除浮空、失重状态时，受到1000点法术伤害，并在10秒内失去特殊能力",
+      "order": "096",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_121": {
+      "name": "万星园之辉",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_121",
+      "rarity": "SUPER_RARE",
+      "effect": "敌人进入和解除浮空、失重状态时，受到2000点法术伤害，并在10秒内受到的伤害+30%",
+      "order": "097",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_122": {
+      "name": "Scout的狙击镜",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_122",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到我方单位伤害时，距离伤害来源越远受到的伤害越高（最高100%）",
+      "order": "098",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_123": {
+      "name": "Blaze的电锯",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_123",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌方单位受到我方单位伤害时，距离伤害来源越近受到的伤害越高（最高100%）",
+      "order": "099",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_124": {
+      "name": "黑色郁金香",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_124",
+      "rarity": "SUPER_RARE",
+      "effect": "所有我方干员技能未开启时60秒内攻击力逐渐提升至最高+60%，每次技能结束时失去该加成",
+      "order": "100",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_125": {
+      "name": "《拳经三问》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_125",
+      "rarity": "RARE",
+      "effect": "干员每使用过一次技能，自身的攻击力+5%，最多叠加40层",
+      "order": "196",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_126": {
+      "name": "《光耀卡西米尔》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_126",
+      "rarity": "RARE",
+      "effect": "干员触发闪避后15秒内攻击速度+70",
+      "order": "101",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_127": {
+      "name": "《归来》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_127",
+      "rarity": "SUPER_RARE",
+      "effect": "干员触发闪避后15秒内攻击力+130%",
+      "order": "102",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_128": {
+      "name": "设计师量尺",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_128",
+      "rarity": "NORMAL",
+      "effect": "所有我方单位获得15%物理闪避",
+      "order": "103",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_129": {
+      "name": "“法术杀手”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_129",
+      "rarity": "NORMAL",
+      "effect": "所有我方单位获得15%法术闪避",
+      "order": "104",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_130": {
+      "name": "舞者手链",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_130",
+      "rarity": "NORMAL",
+      "effect": "所有我方单位获得10%物理与法术闪避",
+      "order": "105",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_131": {
+      "name": "岩角号",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_131",
+      "rarity": "RARE",
+      "effect": "所有干员周围4格每有一名干员，攻击力+20%",
+      "order": "106",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_132": {
+      "name": "人事部铜印",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_132",
+      "rarity": "NORMAL",
+      "effect": "随机临时招募1名5星干员，且直接就是已进阶的状态",
+      "order": "248",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_133": {
+      "name": "博士银印",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_133",
+      "rarity": "SUPER_RARE",
+      "effect": "随机临时招募1名6星干员，且直接就是已进阶的状态",
+      "order": "249",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_134": {
+      "name": "散轶诗简",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_134",
+      "rarity": "RARE",
+      "effect": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "order": "107",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_135": {
+      "name": "彩虹瓮",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_135",
+      "rarity": "RARE",
+      "effect": "每次敌人进入保护目标点时，使随机一名再部署中的单位当前再部署时间减为0",
+      "order": "250",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_136": {
+      "name": "佣兵的饰物",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_136",
+      "rarity": "SUPER_RARE",
+      "effect": "使随机一名干员的攻击力、防御力、最大生命值+5%，且每次完美作战结束后额外+5%（最多叠加10层）",
+      "order": "197",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_137": {
+      "name": "传芳雕版",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_137",
+      "rarity": "SUPER_RARE",
+      "effect": "干员开启弹药类技能后，每次造成伤害时，攻击力+2%（最多叠加30层）",
+      "order": "108",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_138": {
+      "name": "三尺万象",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_138",
+      "rarity": "RARE",
+      "effect": "干员开启弹药类技能时，攻击速度+100，持续15秒",
+      "order": "109",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_139": {
+      "name": "《炎国字汇》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_139",
+      "rarity": "RARE",
+      "effect": "弹药类技能每次开启后，首次剩余30%的弹药时，补充最大弹药数量30%的弹药",
+      "order": "110",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_140": {
+      "name": "《雅集》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_140",
+      "rarity": "SUPER_RARE",
+      "effect": "弹药类技能每次开启后，首次剩余30%的弹药时，补充最大弹药数量50%的弹药",
+      "order": "111",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_141": {
+      "name": "一串钱伥",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_141",
+      "rarity": "RARE",
+      "effect": "所有干员的部署费用-1，战斗开始时，打乱所有干员的部署费用",
+      "order": "251",
+      "group": 8,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_legacy_142": {
+      "name": "“剑锤”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_legacy_142",
+      "rarity": "RARE",
+      "effect": "所有干员的部署费用+3，但攻击力、防御力和生命+50%",
+      "order": "112",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_1": {
+      "name": "薄行囊",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_1",
+      "rarity": "RARE",
+      "effect": "零件箱容量+4",
+      "order": "198",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_2": {
+      "name": "悲伤的红",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_2",
+      "rarity": "RARE",
+      "effect": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "order": "199",
+      "group": 5,
+      "plannerId": "sad_red",
+      "model": "库存推算"
+    },
+    "rogue_6_relic_cargo_3": {
+      "name": "空床",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_3",
+      "rarity": "SUPER_RARE",
+      "effect": "零件箱中存在4个或更多空栏位时，所有干员部署费用-6",
+      "order": "200",
+      "group": 5,
+      "plannerId": "empty_bed",
+      "model": "库存推算"
+    },
+    "rogue_6_relic_cargo_4": {
+      "name": "迷藏",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_4",
+      "rarity": "RARE",
+      "effect": "每次进入新区域时标记一个节点，探索该节点后获得一个较为稀有的随机自然物",
+      "order": "201",
+      "group": 5,
+      "plannerId": "hide_seek",
+      "model": "条件提示"
+    },
+    "rogue_6_relic_cargo_5": {
+      "name": "复得之轮",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_5",
+      "rarity": "RARE",
+      "effect": "加工品使用次数耗尽时，获得一个随机加工品",
+      "order": "202",
+      "group": 5,
+      "plannerId": "wheel_return",
+      "model": "耗尽提示"
+    },
+    "rogue_6_relic_cargo_6": {
+      "name": "果腹",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_6",
+      "rarity": "RARE",
+      "effect": "加工品的最后一次移动不再消耗行动力",
+      "order": "203",
+      "group": 5,
+      "plannerId": "satiate",
+      "model": "行动力"
+    },
+    "rogue_6_relic_cargo_7": {
+      "name": "囊中骨",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_7",
+      "rarity": "NORMAL",
+      "effect": "立刻获得3个随机的普通加工品",
+      "order": "204",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_8": {
+      "name": "林中小手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_8",
+      "rarity": "NORMAL",
+      "effect": "立刻获得3个随机的普通自然物",
+      "order": "205",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_9": {
+      "name": "血孩子",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_9",
+      "rarity": "NORMAL",
+      "effect": "获得自然物「枯苔藓球」，直到零件箱被填满",
+      "order": "206",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_10": {
+      "name": "同行者",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_10",
+      "rarity": "RARE",
+      "effect": "应急助力节点中招募所需源石锭-50%，应急干员的生命值、攻击力和防御力+40%",
+      "order": "207",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_11": {
+      "name": "厄运火杆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_11",
+      "rarity": "RARE",
+      "effect": "与“居民”作战时，敌人生命-40%，且作战胜利后所有干员的攻击速度永久+10",
+      "order": "208",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_12": {
+      "name": "猎印",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_12",
+      "rarity": "RARE",
+      "effect": "猎犬proto的攻击力-50%；每拥有1层【探测先锋】，我方法术抗性+10",
+      "order": "209",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_13": {
+      "name": "源私钥",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_13",
+      "rarity": "SUPER_RARE",
+      "effect": "立刻获得99源石锭，在部分事件中能发挥特殊的作用",
+      "order": "210",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_14": {
+      "name": "黑流树海笔记",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_14",
+      "rarity": "RARE",
+      "effect": "每探索一种新节点叠加1层，每层使作战后获得收藏品的概率提升",
+      "order": "211",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_15": {
+      "name": "装饰性佯谬",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_15",
+      "rarity": "NORMAL",
+      "effect": "丢弃零件时，获得等于其价值50%的源石锭",
+      "order": "212",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_16": {
+      "name": "“鸡尾酒针”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_16",
+      "rarity": "RARE",
+      "effect": "每触发一次追猎，我方所有干员攻速+20",
+      "order": "213",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_17": {
+      "name": "羽蛇翁",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_17",
+      "rarity": "SUPER_RARE",
+      "effect": "地面干员生命上限+20%，且单次受到的伤害不会超过最大生命值的60%",
+      "order": "214",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_18": {
+      "name": "鸭力板",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_18",
+      "rarity": "RARE",
+      "effect": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "order": "215",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_19": {
+      "name": "树海贵宾套餐",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_19",
+      "rarity": "SUPER_RARE",
+      "effect": "零件仓库每有5点估值，干员生命上限+3%（最多+150%）",
+      "order": "216",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_20": {
+      "name": "《去踏足》",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_20",
+      "rarity": "RARE",
+      "effect": "若本区域节点的视野全部揭露，立刻获得一定数量的源石锭",
+      "order": "217",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_21": {
+      "name": "可疑的集点卡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_21",
+      "rarity": "RARE",
+      "effect": "每去过一种类型的非战斗节点，战斗掉落的源石锭+10%",
+      "order": "218",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_cargo_22": {
+      "name": "似曾相识棋盒",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_cargo_22",
+      "rarity": "RARE",
+      "effect": "可同时部署人数+1，进入下一区域时，获得一定数量的应急干员",
+      "order": "219",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_1": {
+      "name": "红日冠冕",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_1",
+      "rarity": "SUPER_RARE",
+      "effect": "高台干员对每个敌人首次造成的伤害提升至300%",
+      "order": "113",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_2": {
+      "name": "黑夜披肩",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_2",
+      "rarity": "SUPER_RARE",
+      "effect": "地面干员对每个敌人首次造成的伤害提升至300%",
+      "order": "114",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_3": {
+      "name": "伪翅",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_3",
+      "rarity": "RARE",
+      "effect": "我方干员击倒敌人时，获得3秒迷彩",
+      "order": "115",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_4": {
+      "name": "“撕咬的渴望”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_4",
+      "rarity": "RARE",
+      "effect": "我方干员击倒敌人时，攻击速度+100，持续2秒",
+      "order": "116",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_5": {
+      "name": "异香角",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_5",
+      "rarity": "RARE",
+      "effect": "我方干员击倒敌人时，获得2点技力",
+      "order": "117",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_6": {
+      "name": "渴血钳兽",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_6",
+      "rarity": "RARE",
+      "effect": "我方干员击倒敌人时，回复10%最大生命",
+      "order": "118",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_7": {
+      "name": "“庇护”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_7",
+      "rarity": "RARE",
+      "effect": "高台干员部署时立刻获得最大生命100%的屏障",
+      "order": "119",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_8": {
+      "name": "种植者保单",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_8",
+      "rarity": "RARE",
+      "effect": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障",
+      "order": "120",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_9": {
+      "name": "战术背心",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_9",
+      "rarity": "SUPER_RARE",
+      "effect": "我方干员拥有屏障时，造成的伤害提升至140%",
+      "order": "121",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_10": {
+      "name": "赐福新生",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_10",
+      "rarity": "SUPER_RARE",
+      "effect": "首个干员部署时获得最大生命300%的屏障，且拥有屏障时攻击额外造成攻击力50%的法术伤害",
+      "order": "122",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_11": {
+      "name": "他缚",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_11",
+      "rarity": "SUPER_RARE",
+      "effect": "所有干员部署费用-50%，部署后损失70%的当前生命（退场前仅生效一次）",
+      "order": "123",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_12": {
+      "name": "染血辞典",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_12",
+      "rarity": "RARE",
+      "effect": "所有干员生命值低于10%时，仅一次立刻获得最大生命100%的屏障",
+      "order": "124",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_13": {
+      "name": "液体化肥",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_13",
+      "rarity": "RARE",
+      "effect": "我方干员攻击时流失50点生命（至少保留1点），获得100屏障（此效果获得的屏障最大为100%生命上限）",
+      "order": "125",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_14": {
+      "name": "热辣可可",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_14",
+      "rarity": "SUPER_RARE",
+      "effect": "干员生命值越低，攻击力越高，30%生命值时达到最大可提升攻击力（+150%）",
+      "order": "126",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_15": {
+      "name": "止痛片",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_15",
+      "rarity": "RARE",
+      "effect": "干员生命值越低，技力恢复速度越快，30%生命值时达到最大恢复速度（+2/s）",
+      "order": "127",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_16": {
+      "name": "窜天源石虫",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_16",
+      "rarity": "NORMAL",
+      "effect": "干员起飞时，对攻击范围内所有敌人造成相当于自身攻击力400%的物理伤害",
+      "order": "128",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_17": {
+      "name": "贴地炸",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_17",
+      "rarity": "NORMAL",
+      "effect": "干员降落时，对攻击范围内所有敌人造成相当于自身攻击力200%的物理伤害和2秒晕眩",
+      "order": "129",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_18": {
+      "name": "翱翼",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_18",
+      "rarity": "NORMAL",
+      "effect": "我方每有1个起飞的单位，所有起飞的单位攻击力+25%",
+      "order": "130",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_19": {
+      "name": "虬蜕",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_19",
+      "rarity": "NORMAL",
+      "effect": "我方每有1个未起飞的单位，所有单位的防御力+10%",
+      "order": "131",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_20": {
+      "name": "天师锦囊",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_20",
+      "rarity": "RARE",
+      "effect": "首次部署炎国干员时，在其位置召唤一只【炎佑】",
+      "order": "132",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_21": {
+      "name": "冰中火",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_21",
+      "rarity": "RARE",
+      "effect": "敌人受到的元素损伤和元素伤害+75%",
+      "order": "133",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_22": {
+      "name": "河谷祭祈",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_22",
+      "rarity": "SUPER_RARE",
+      "effect": "我方凋亡、灼燃、神经和侵蚀损伤的爆发效果增强",
+      "order": "134",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_23": {
+      "name": "猎犬病特效药",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_23",
+      "rarity": "SUPER_RARE",
+      "effect": "我方狂躁元素爆发后不再受到持续伤害，且期间攻击速度额外+50",
+      "order": "135",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_24": {
+      "name": "特种作战防暴盾",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_24",
+      "rarity": "RARE",
+      "effect": "被阻挡的敌人造成的伤害-30%",
+      "order": "136",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_25": {
+      "name": "猎犬咖啡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_25",
+      "rarity": "RARE",
+      "effect": "我方单位的生命和攻击力+30%，敌人出现时有3%概率生命+100%",
+      "order": "137",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_26": {
+      "name": "竞技场贵宾券",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_26",
+      "rarity": "SUPER_RARE",
+      "effect": "精英敌人的生命+10%，战斗获得的源石锭和指挥经验+40%",
+      "order": "138",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_27": {
+      "name": "黄金平原",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_27",
+      "rarity": "RARE",
+      "effect": "我方干员技能结束时获得2点技力",
+      "order": "139",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_28": {
+      "name": "第一法则",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_28",
+      "rarity": "SUPER_RARE",
+      "effect": "我方干员技能结束时获得4点技力",
+      "order": "140",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_29": {
+      "name": "特勤任务影像",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_29",
+      "rarity": "SUPER_RARE",
+      "effect": "我方单位的生命、攻击力、防御力+40%，指挥经验+20%",
+      "order": "141",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_fight_30": {
+      "name": "探测先锋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_fight_30",
+      "rarity": "RARE",
+      "effect": "完成“追猎”作战后叠加1层并使下个区域初始行动力-1，每层使“猎犬proto”的生命和攻击力+20%",
+      "order": "142",
+      "group": 3,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_1": {
+      "name": "开拓之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_1",
+      "rarity": "SUPER_RARE",
+      "effect": "尖兵、冲锋手、策士的部署费用-6，技力需求-50%；拥有钝爪-先机时，开启技能会给其他场上干员回复2点技力",
+      "order": "167",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_2": {
+      "name": "诛戮之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_2",
+      "rarity": "SUPER_RARE",
+      "effect": "武者、无畏者、术战者对周围四格敌人造成的伤害提升至200%；拥有折戟-避锋时，击倒敌人后下次再部署时间和部署费用-50%",
+      "order": "168",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_3": {
+      "name": "坚御之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_3",
+      "rarity": "SUPER_RARE",
+      "effect": "铁卫、哨戒铁卫、不屈者部署时和技能结束后攻击力和最大生命+100%，加成在60秒内递减；拥有铁卫-轻行时，生命高于50%时阻挡数+3",
+      "order": "169",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_4": {
+      "name": "慑空之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_4",
+      "rarity": "SUPER_RARE",
+      "effect": "炮手、散射手、裂空炮手开启技能时攻击力+150%，持续5秒；拥有残弩-神准时，每3秒获得3点技力",
+      "order": "170",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_5": {
+      "name": "波纹之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_5",
+      "rarity": "SUPER_RARE",
+      "effect": "轰击术师、链术师、驭械术师每对一个单位造成伤害就回复2点技力值，拥有断杖-同调时，造成伤害后3秒内攻击力+20%（最高+100%）",
+      "order": "171",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_6": {
+      "name": "护愈之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_6",
+      "rarity": "SUPER_RARE",
+      "effect": "疗养师、行医、护佑者攻击范围内的我方干员免疫异常状态，拥有医者-地缘策略时，溢出的治疗量可以转化成等量的屏障（最大为100%生命上限）",
+      "order": "172",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_hand_7": {
+      "name": "剿袭之手",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_hand_7",
+      "rarity": "SUPER_RARE",
+      "effect": "敌人进入秘术师、神射手、猎手的攻击范围内时，受到一次攻击力300%的法术或物理伤害和50%的法术或物理脆弱（持续3秒）",
+      "order": "173",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_1": {
+      "name": "钝爪-先机",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_1",
+      "rarity": "SUPER_RARE",
+      "effect": "先锋干员开启技能时，立刻获得3点部署费用",
+      "order": "160",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_2": {
+      "name": "折戟-避锋",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_2",
+      "rarity": "RARE",
+      "effect": "近卫干员受到攻击范围外敌人的攻击时，有75%概率闪避",
+      "order": "161",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_3": {
+      "name": "铁卫-轻行",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_3",
+      "rarity": "RARE",
+      "effect": "重装干员首次部署费用-75%",
+      "order": "162",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_4": {
+      "name": "残弩-神准",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_4",
+      "rarity": "RARE",
+      "effect": "狙击干员攻击面前直线上的敌人时，攻击力提升至140%",
+      "order": "163",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_5": {
+      "name": "断杖-同调",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_5",
+      "rarity": "SUPER_RARE",
+      "effect": "场上每有一名术师干员，术师干员技能结束时获得3点技力",
+      "order": "164",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_6": {
+      "name": "医者-地缘策略",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_6",
+      "rarity": "NORMAL",
+      "effect": "医疗干员攻击范围内的地面干员阻挡数+1，可叠加",
+      "order": "165",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_book_7": {
+      "name": "锈刃-研磨",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_book_7",
+      "rarity": "SUPER_RARE",
+      "effect": "所有【特种】干员的攻击速度+50，攻击力+50%",
+      "order": "166",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_1": {
+      "name": "钝爪-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_1",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【先锋】干员（不消耗希望），并使其：每次开启技能后攻击力+10%（最多+60%）",
+      "order": "174",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_2": {
+      "name": "断杖-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_2",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "order": "175",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_3": {
+      "name": "折戟-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_3",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【近卫】干员（不消耗希望），并使其：首次被击倒时回复100%生命",
+      "order": "176",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_4": {
+      "name": "铁卫-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_4",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【重装】干员（不消耗希望），并使其：受到攻击时回复2技力",
+      "order": "177",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_5": {
+      "name": "残弩-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_5",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【狙击】干员（不消耗希望），并使其：攻击时无视目标50%的防御",
+      "order": "178",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_6": {
+      "name": "医者-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_6",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【医疗】干员（不消耗希望），并使其：治疗时使目标获得2技力",
+      "order": "179",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_7": {
+      "name": "锈刃-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_7",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【特种】干员（不消耗希望），并使其：再部署时间-50%",
+      "order": "180",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_8": {
+      "name": "支柱-新典训",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_8",
+      "rarity": "NORMAL",
+      "effect": "立即进阶一个【辅助】干员（不消耗希望），并使其：攻击范围内的敌人防御力和法术抗性-40%",
+      "order": "181",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_9": {
+      "name": "疗养礼品卡",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_9",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员攻击速度+50",
+      "order": "182",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_10": {
+      "name": "指中狼",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_10",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员无法开启技能，但攻击力+100%，攻击速度+50",
+      "order": "183",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_11": {
+      "name": "“老妈的鼓励”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_11",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员首次部署时攻击力+50%",
+      "order": "184",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_12": {
+      "name": "发泡胶",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_12",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员攻击速度-50，攻击力+120%",
+      "order": "185",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_13": {
+      "name": "零食盒",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_13",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员的技能会自动开启，技力需求-20%",
+      "order": "186",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_14": {
+      "name": "静谧扩香石",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_14",
+      "rarity": "RARE",
+      "effect": "下一个招募或进阶的干员攻击范围内的所有干员每3秒获得1点技力",
+      "order": "187",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_assign_15": {
+      "name": "幸运饼干",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_assign_15",
+      "rarity": "RARE",
+      "effect": "获得此收藏品时，使随机2名干员的技力回复速度+0.8/秒",
+      "order": "188",
+      "group": 4,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_1": {
+      "name": "基础物联终端",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_1",
+      "rarity": "SUPER_RARE",
+      "effect": "探索2个诡意行商或秘境行商后，获得【高级物联终端】",
+      "order": "220",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_2": {
+      "name": "高级物联终端",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_2",
+      "rarity": "SUPER_RARE",
+      "effect": "干员部署后与攻击范围内一名干员用高级物联终端连接，敌人触碰高级物联终端时停顿，每0.5秒受到所有相连的干员攻击力之和50%的法术伤害",
+      "order": "221",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_3": {
+      "name": "植浆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_3",
+      "rarity": "SUPER_RARE",
+      "effect": "完成1场【追猎】作战后，获得【犬植浆】",
+      "order": "222",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_4": {
+      "name": "犬植浆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_4",
+      "rarity": "SUPER_RARE",
+      "effect": "干员攻击范围内的其他干员获得迷彩，攻击力+10%（可叠加）",
+      "order": "223",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_5": {
+      "name": "追忆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_5",
+      "rarity": "SUPER_RARE",
+      "effect": "进入下一区域时，变为重新进入本区域，之后该收藏品失效",
+      "order": "224",
+      "group": 5,
+      "plannerId": "reminiscence",
+      "model": "离层提示"
+    },
+    "rogue_6_relic_artifact_6": {
+      "name": "垂降劫掠装置",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_6",
+      "rarity": "SUPER_RARE",
+      "effect": "我方干员的再部署时间-50%，部署时对随机1名敌人及周围8格的敌人造成攻击力1000%的物理伤害",
+      "order": "225",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_artifact_7": {
+      "name": "仇名录",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_artifact_7",
+      "rarity": "SUPER_RARE",
+      "effect": "我方干员的攻击力+2%，每击倒一名敌人永久额外+0.2%（最高+200%）",
+      "order": "226",
+      "group": 5,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_1": {
+      "name": "沙盘α",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_1",
+      "rarity": "SUPER_RARE",
+      "effect": "我方单位部署费用+2，让探索开启不同的方向，同时持有【沙盘β】可以揭示源阶方的所在位置",
+      "order": "233",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_2": {
+      "name": "沙盘β",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_2",
+      "rarity": "SUPER_RARE",
+      "effect": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "order": "234",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_3": {
+      "name": "怦然信标",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_3",
+      "rarity": "SUPER_RARE",
+      "effect": "所有敌人的生命+20%，我方单位的生命-40%，让探索开启不同的方向",
+      "order": "235",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_4": {
+      "name": "击坠“神明”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_4",
+      "rarity": "SUPER_RARE",
+      "effect": "可以在特殊节点中，使“玻利瓦尔，症结之核”首次释放“灾厄之口”时不摧毁“危朽”",
+      "order": "236",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_5": {
+      "name": "湮没“光明”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_5",
+      "rarity": "SUPER_RARE",
+      "effect": "可以在特殊节点中，使“玻利瓦尔，症结之核”的“灾厄之口”伤害降低",
+      "order": "237",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_6": {
+      "name": "焚毁“文明”",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_6",
+      "rarity": "SUPER_RARE",
+      "effect": "可以在特殊节点中，使“玻利瓦尔，症结之核”的“灾厄之口”无法封锁待部署区",
+      "order": "238",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_7": {
+      "name": "谒日之祈",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_7",
+      "rarity": "SUPER_RARE",
+      "effect": "区域III血色空脉及后续区域中出现熄日余径，探险者会出现在熄日余径的战斗中，血色空脉中的险路恶敌变得更加艰难",
+      "order": "239",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_8": {
+      "name": "祭日之契",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_8",
+      "rarity": "SUPER_RARE",
+      "effect": "不再出现熄日余径，所有干员再部署时间+50%，使用加工品移动后使其损毁；让探索开启不同的方向",
+      "order": "240",
+      "group": 7,
+      "plannerId": "sun_pact",
+      "model": "次数限制"
+    },
+    "rogue_6_relic_final_9": {
+      "name": "破碎噩兆",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_9",
+      "rarity": "SUPER_RARE",
+      "effect": "探险者重新出现在熄日余径的战斗中",
+      "order": "241",
+      "group": 7,
+      "model": "仅展示"
+    },
+    "rogue_6_relic_final_10": {
+      "name": "生命蓝图",
+      "kind": "relic",
+      "iconId": "rogue_6_relic_final_10",
+      "rarity": "SUPER_RARE",
+      "effect": "敌方单位攻击、移速+30%，最大生命值+50%，精英和领袖敌人登场30秒内受到的物理和法术伤害-50%，盲目者所见中的险路恶敌出现额外敌人",
+      "order": "242",
+      "group": 7,
+      "model": "仅展示"
+    }
+  }
+}

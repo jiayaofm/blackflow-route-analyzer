@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "sourcePage": {
+    "id": "prts-blackflow",
+    "url": "https://prts.wiki/w/%E6%B2%89%E6%B2%A6%E8%80%85%E7%9A%84%E9%BB%91%E6%B5%81%E6%A0%91%E6%B5%B7",
+    "snapshotDate": "2026-11-25",
+    "clientVersion": "pending",
+    "contentPack": "内容拓展·I（社区称 DLC0，名称冲突，pending）",
+    "note": "页面快照日期 ≠ 客户端版本；PRTS 为二手参考，最终以用户客户端实测为准。"
+  },
+  "rules": [
+    {
+      "id": "map.fog.two-kinds",
+      "scope": "layer",
+      "statement": "节点初始未知，分为「未知的凶戾（战斗）」与「未知的诡秘（事件）」两类。",
+      "source": { "page": "prts-blackflow", "section": "地图" },
+      "conditions": "节点未揭示",
+      "stateChanges": ["node.revealed=false", "node.unknownKind=combat|event"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "map.observe.adjacent-only",
+      "scope": "layer",
+      "statement": "只有当前可徒步抵达的节点会被观测；路径上有未完成节点时，更远节点不可观测。",
+      "source": { "page": "prts-blackflow", "section": "地图" },
+      "conditions": "存在未完成节点",
+      "stateChanges": ["node.revealed"],
+      "status": "verified",
+      "confidence": "medium",
+      "note": "本工具把「不可观测」保留为 game_unknown，不会当成识别失败。"
+    },
+    {
+      "id": "move.walk.cells",
+      "scope": "step",
+      "statement": "基础移动「徒步跋涉」：沿路径连通移动，路途中每经过 1 个格点消耗 1 点行动力。",
+      "source": { "page": "prts-blackflow", "section": "行动力 / 徒步跋涉" },
+      "conditions": "未装载加工品或载具",
+      "stateChanges": ["ap -= edge.cells"],
+      "status": "verified",
+      "confidence": "medium",
+      "note": "模型中每条通路带 cells，多格累加；默认 1。"
+    },
+    {
+      "id": "move.no-skip-unfinished",
+      "scope": "step",
+      "statement": "不能越过未完成的节点。",
+      "source": { "page": "prts-blackflow", "section": "行动力 / 徒步跋涉" },
+      "conditions": "目标节点之前存在未完成节点",
+      "stateChanges": ["非法动作"],
+      "status": "verified",
+      "confidence": "medium",
+      "note": "模型用「只能移动到相邻节点」表达，不提供跳过节点的动作。"
+    },
+    {
+      "id": "goods.movement.unsupported",
+      "scope": "step",
+      "statement": "加工品/载具可限制移动方式、1 点甚至 0 点行动力直达且可越过未完成节点，有使用次数。",
+      "source": { "page": "prts-blackflow", "section": "加工品" },
+      "conditions": "装载加工品",
+      "stateChanges": ["ap -= 0|1", "goods.uses -= 1"],
+      "status": "unsupported",
+      "confidence": "medium",
+      "note": "计入人工配置的次数、AP 和可达范围。加工品/载具的完整实机移动规则和事件消耗仍待建模。"
+    },
+    {
+      "id": "node.complete.clearing",
+      "scope": "step",
+      "statement": "大多数节点完成后变为【林间空地】；之后可以经过，但不再产生首通收益。",
+      "source": { "page": "prts-blackflow", "section": "节点" },
+      "conditions": "节点首次完成",
+      "stateChanges": ["node.completed=true"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "node.repeatable.enter-cost",
+      "scope": "step",
+      "statement": "部分节点标「可重复」；原地再入也要消耗 1 点行动力。",
+      "source": { "page": "prts-blackflow", "section": "节点" },
+      "conditions": "节点 repeatable",
+      "stateChanges": ["ap -= 1", "重复收益按 repeatValue 计算"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "exit.dangerous_end",
+      "scope": "layer",
+      "statement": "险路尽头：安全出口，可取留存招募券、获得 1 个加工品，剩余行动力转为希望后进入下一层。",
+      "source": { "page": "prts-blackflow", "section": "出口" },
+      "conditions": "进入险路尽头",
+      "stateChanges": ["exited=true", "ap 结算", "加工品 +1"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "exit.dangerous_path",
+      "scope": "layer",
+      "statement": "险路小径：安全出口，获得较稀有加工品并携带剩余行动力进入下一层。",
+      "source": { "page": "prts-blackflow", "section": "出口" },
+      "conditions": "进入险路小径",
+      "stateChanges": ["exited=true", "ap 携带到下一层"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "exit.boss",
+      "scope": "layer",
+      "statement": "险路恶敌：Boss 出口，出现时不再提供其它安全出口；击败后剩余行动力转希望并进入下一层。",
+      "source": { "page": "prts-blackflow", "section": "出口" },
+      "conditions": "进入险路恶敌",
+      "stateChanges": ["exited=true", "战斗胜率未建模"],
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "settlement.order",
+      "scope": "step",
+      "statement": "结算顺序推导：AP 扣除 → 节点奖励/效果 → 离层 → 追猎判定。",
+      "source": { "page": "prts-blackflow", "section": "行动力 / 出口 / 追猎" },
+      "conditions": "最后 1 AP 进入出口或触发 AP 返还的节点",
+      "stateChanges": ["hunt 判定使用结算后的 AP"],
+      "status": "pending",
+      "confidence": "low",
+      "note": "规则原文没有逐字写顺序；本工具按「已离层不再追猎」推导，待客户端实测确认。"
+    },
+    {
+      "id": "hunt.after-ap-zero",
+      "scope": "layer",
+      "statement": "行动力耗尽仍未从出口离开本层 → 触发【追猎】；追猎是节点外事件，节点判定类效果不作用。",
+      "source": { "page": "prts-blackflow", "section": "追猎" },
+      "conditions": "ap == 0 且 exited == false",
+      "stateChanges": ["huntCount += 1", "通常只掉 1 张招募券"],
+      "status": "verified",
+      "confidence": "medium",
+      "note": "追猎不是地图节点；旧数据 hunt_boss 已标 legacy_ambiguous。"
+    },
+    {
+      "id": "hunt.medal.probe-vanguard",
+      "scope": "run",
+      "statement": "追猎后获得「探测先锋」奖章：下一层初始行动力 -1，并记录追猎次数。",
+      "source": { "page": "prts-blackflow", "section": "追猎" },
+      "conditions": "追猎发生",
+      "stateChanges": ["nextLayer.ap -= 1", "huntCount += 1"],
+      "status": "verified",
+      "confidence": "medium",
+      "note": "跨层效果：本层规划只记录 huntCount，不自动扣下一层 AP。"
+    },
+    {
+      "id": "difficulty.16.dangerous_end",
+      "scope": "layer",
+      "statement": "<保密等级·16+> 难度下，险路尽头不再获得加工品。",
+      "source": { "page": "prts-blackflow", "section": "出口 / 难度例外" },
+      "conditions": "difficulty == 16 且出口为险路尽头",
+      "stateChanges": ["加工品 +0"],
+      "status": "pending",
+      "confidence": "low",
+      "note": "PRTS 有写，但客户端版本未核实；估值里对应 -2.0 的启发式折价，非实测。"
+    },
+    {
+      "id": "difficulty.16.shop-price",
+      "scope": "layer",
+      "statement": "<保密等级·16+> 下，秘境行商与诡意行商刷新价格 +4。",
+      "source": { "page": "prts-blackflow", "section": "难度例外" },
+      "conditions": "difficulty == 16 且节点为商店",
+      "stateChanges": ["商店价格 +4（未建模）"],
+      "status": "pending",
+      "confidence": "low",
+      "note": "本工具没有商店经济模型，只在提示里标出，不折算成分数。"
+    },
+    {
+      "id": "squad.civilization.ideal-source",
+      "scope": "layer",
+      "statement": "文明开化：消除实托邦中的理想源后，获得 2 点行动力和 1 个随机收藏品（①→2 个，②→4 个）。①/② 是收藏品数量档位，不改变行动力。① 不受实托邦·方针影响；② 通过追猎进入下一区域时触发实托邦概率增加。",
+      "source": { "page": "prts-blackflow", "section": "分队 / 文明开化" },
+      "conditions": "首次清除理想源节点",
+      "stateChanges": ["ap += 2（固定）", "collectibles += 1 / 2 / 4（按强化档位）"],
+      "status": "pending",
+      "confidence": "low",
+      "note": "AP 固定 +2；①2/②4 是收藏品数量档位。来源为 PRTS 分队表，客户端行为待实测；同一理想源只返还一次（completed 后不再触发）。"
+    },
+    {
+      "id": "ending.1.eligibility",
+      "scope": "run",
+      "statement": "结局 1 的达成条件未核实；不能用「命中追猎」宣称达成。",
+      "source": { "page": "prts-blackflow", "section": "结局" },
+      "conditions": "未知",
+      "stateChanges": ["endingProgress（跨层保存）"],
+      "status": "pending",
+      "confidence": "low"
+    },
+    {
+      "id": "content-pack",
+      "scope": "run",
+      "statement": "「DLC0」为社区说法；N16 属内容拓展·I，两者关系待核。",
+      "source": { "page": "prts-blackflow", "section": "版本" },
+      "conditions": "客户端版本",
+      "stateChanges": [],
+      "status": "pending",
+      "confidence": "low"
+    }
+  ]
+}

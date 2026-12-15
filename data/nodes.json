@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "note": "这里只放机制（类型/类别/出口种类/难度相关的规则参数），不放评分数值；评分数值在 data/valuations.json。",
+  "types": [
+    { "id": "combat_normal", "name": "普通作战", "category": "combat", "color": "#8a93a6", "repeatable": false, "desc": "常规战斗节点。" },
+    { "id": "forest_empty", "colorMatch": false, "name": "林间空地", "category": "utility", "color": "#546473", "repeatable": false, "desc": "空白格点，经过时没有节点收益。" },
+    { "id": "expedition", "colorMatch": false, "name": "先行一步", "category": "event", "color": "#89a6b4", "repeatable": false, "desc": "识别类型，未单独计入收益。" },
+    { "id": "combat_elite", "name": "紧急作战", "category": "combat", "color": "#d0714a", "repeatable": false, "desc": "高风险战斗。" },
+    { "id": "resident", "name": "居民据点", "category": "economy", "color": "#c9a25e", "repeatable": false, "desc": "经济与补给。" },
+    { "id": "ideal_source", "name": "实托邦理想源", "category": "economy", "color": "#6fa8c8", "repeatable": false, "idealSource": true, "desc": "消除后触发实托邦效果；文明开化会返还行动力（每处仅一次）。" },
+    { "id": "narrow_meet", "name": "狭路相逢", "category": "combat", "color": "#b06a8a", "repeatable": false, "desc": "中档战斗事件。" },
+    { "id": "lose_and_gain", "name": "失与得", "category": "event", "color": "#9b7fd4", "repeatable": false, "desc": "以代价换资源。" },
+    { "id": "lost_wonderland", "name": "误入奇境", "category": "event", "color": "#7fc9a8", "repeatable": false, "desc": "高方差事件。" },
+    { "id": "wish_granted", "name": "得偿所愿", "category": "event", "color": "#8fb7e0", "repeatable": false, "desc": "稳定正向事件。" },
+    { "id": "random_event", "name": "不期而遇", "category": "event", "color": "#a08fd8", "repeatable": false, "desc": "随机事件。" },
+    { "id": "shop_green", "name": "诡意行商", "category": "economy", "color": "#4f9e72", "repeatable": false, "shop": { "basePriceDelta": 0, "n16PriceDelta": 4 }, "desc": "绿商店，主要出售藏品。N16 刷新价格 +4（配置项，未校准）。" },
+    { "id": "shop_yellow", "name": "秘境行商", "category": "economy", "color": "#d4a12a", "repeatable": false, "shop": { "basePriceDelta": 0, "n16PriceDelta": 4 }, "desc": "黄商店，出售加工品等物品。N16 刷新价格 +4（配置项，未校准）。" },
+    { "id": "safe_corner", "name": "安全的角落", "category": "utility", "color": "#5f9ea0", "repeatable": false, "desc": "休整点。" },
+    { "id": "emergency_help", "name": "应急助力", "category": "utility", "color": "#6f9ac9", "repeatable": false, "desc": "应急补给。" },
+    { "id": "feather_view", "name": "羽瞰点", "category": "utility", "color": "#7db6b1", "repeatable": false, "desc": "揭示周边地图。" },
+    { "id": "winding_path", "name": "曲折密道", "category": "utility", "color": "#8a8f6f", "repeatable": false, "desc": "绕路/机动节点。" },
+    { "id": "destiny_point", "name": "命运所指", "category": "special", "color": "#b48bd0", "repeatable": false, "desc": "剧情/命运分支；与结局的关系未核实。" },
+    { "id": "tree_hole", "name": "树洞", "category": "special", "color": "#5d8a4a", "repeatable": false, "desc": "树海特有点位。" },
+    {
+      "id": "dangerous_end",
+      "name": "险路尽头",
+      "category": "exit",
+      "exitKind": "safe",
+      "color": "#a8453f",
+      "repeatable": false,
+      "exitReward": { "processedGood": 1, "byDifficulty": { "16": { "processedGood": 0 } } },
+      "desc": "安全出口：留存招募券 + 1 加工品，剩余行动力转希望。N16 不给加工品（配置项，pending）。"
+    },
+    {
+      "id": "dangerous_path",
+      "name": "险路小径",
+      "category": "exit",
+      "exitKind": "safe",
+      "color": "#a0613f",
+      "repeatable": false,
+      "exitReward": { "processedGood": 1, "processedGoodRare": true },
+      "desc": "安全出口：较稀有加工品，携带剩余行动力进入下一层。"
+    },
+    {
+      "id": "boss_exit",
+      "name": "险路恶敌",
+      "category": "exit",
+      "exitKind": "boss",
+      "color": "#c94f5c",
+      "repeatable": false,
+      "exitReward": { "processedGood": 0 },
+      "desc": "Boss 出口：出现时不再提供其它安全出口；击败后离层。战斗胜率未建模。"
+    },
+    {
+      "id": "hunt_boss",
+      "name": "关底追猎（旧类型·语义歧义）",
+      "category": "legacy",
+      "legacy_ambiguous": true,
+      "selectable": false,
+      "color": "#5b4a4a",
+      "repeatable": false,
+      "desc": "旧数据把「出口 Boss」与「追猎」混在一起；追猎已确认是节点外事件，本类型不再参与规划，请重标。"
+    },
+    {
+      "id": "unknown",
+      "name": "未知",
+      "category": "unknown",
+      "color": "#4a5162",
+      "repeatable": false,
+      "desc": "未揭示节点；用 revealed + unknownKind（凶戾/诡秘）表达。"
+    },
+    {
+      "id": "unknown_fierce",
+      "name": "未知的凶戾",
+      "category": "unknown",
+      "color": "#a35a5a",
+      "repeatable": false,
+      "desc": "未揭示的战斗类节点（可能是紧急作战/居民据点）；不自动确认具体类型。"
+    },
+    {
+      "id": "unknown_sly",
+      "name": "未知的诡秘",
+      "category": "unknown",
+      "color": "#5a7aa3",
+      "repeatable": false,
+      "desc": "未揭示的非战斗类节点（事件）；不自动确认具体类型。"
+    }
+  ],
+  "difficulty": {
+    "schemaVersion": 2,
+    "default": 16,
+    "levels": [
+      { "id": 0, "name": "普通难度" },
+      { "id": 12, "name": "N12 · 保密等级 12+", "notes": ["实托邦影响范围 3 格", "N16 专属规则不应用"] },
+      { "id": 16, "name": "<保密等级·16+>", "notes": ["险路尽头不再获得加工品", "秘境行商/诡意行商刷新价格 +4（配置项）"] }
+    ]
+  }
+}

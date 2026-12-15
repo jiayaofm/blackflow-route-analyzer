@@ -1,0 +1,1721 @@
+{
+ "source": "黑流树海未知节点推算报告（含四张规则表）附录一至四，2026-10-21 至 10-27",
+ "crossCheck": "https://www.lubiao.wiki/mechanisms/node-distances/rogue_6",
+ "layers": {
+  "1": {
+   "size": [
+    11,
+    13
+   ],
+   "types": {
+    "shop_green": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": null,
+     "layerPercent": null
+    },
+    "shop_yellow": {
+     "steps": [
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": null
+    },
+    "forest_empty": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      4
+     ],
+     "layerPercent": null
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      3
+     ],
+     "layerPercent": null
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": null
+    },
+    "random_event": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": null
+    },
+    "wish_granted": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": null
+    },
+    "dangerous_path": {
+     "steps": [
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": null
+    },
+    "dangerous_end": {
+     "steps": [
+      5
+     ],
+     "quantity": null,
+     "layerPercent": null
+    }
+   }
+  },
+  "2": {
+   "size": [
+    16,
+    20
+   ],
+   "types": {
+    "shop_green": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 43.75,
+     "online": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "shop_yellow": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 100.0
+    },
+    "forest_empty": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      7
+     ],
+     "layerPercent": 100.0,
+     "online": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      6
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 75.0
+    },
+    "resident": {
+     "steps": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 29.08
+    },
+    "safe_corner": {
+     "steps": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 31.25
+    },
+    "random_event": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      4
+     ],
+     "layerPercent": 96.88
+    },
+    "wish_granted": {
+     "steps": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 78.13
+    },
+    "lose_and_gain": {
+     "steps": [
+      3,
+      4,
+      5
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 46.88
+    },
+    "expedition": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 87.5
+    },
+    "emergency_help": {
+     "steps": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 40.63
+    },
+    "feather_view": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 96.88
+    },
+    "dangerous_path": {
+     "steps": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 9.38
+    },
+    "dangerous_end": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": null,
+     "layerPercent": 100.0
+    }
+   }
+  },
+  "3": {
+   "size": [
+    26,
+    32
+   ],
+   "types": {
+    "lost_wonderland": {
+     "steps": [
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 41.56
+    },
+    "narrow_meet": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 92.27
+    },
+    "shop_green": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 99.12
+    },
+    "shop_yellow": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 98.98,
+     "online": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "forest_empty": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      5,
+      12
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      1,
+      6
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      0,
+      3
+     ],
+     "layerPercent": 99.46
+    },
+    "boss_exit": {
+     "steps": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": null,
+     "layerPercent": 100.0
+    },
+    "safe_corner": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 83.66,
+     "online": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "random_event": {
+     "steps": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      1,
+      5
+     ],
+     "layerPercent": 100.0
+    },
+    "wish_granted": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      1,
+      4
+     ],
+     "layerPercent": 100.0
+    },
+    "lose_and_gain": {
+     "steps": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 94.58
+    },
+    "expedition": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 90.24
+    },
+    "emergency_help": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 95.46
+    },
+    "winding_path": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 85.36
+    },
+    "feather_view": {
+     "steps": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 98.37
+    }
+   }
+  },
+  "4": {
+   "size": [
+    29,
+    36
+   ],
+   "types": {
+    "lost_wonderland": {
+     "steps": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 77.88
+    },
+    "narrow_meet": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 99.27
+    },
+    "shop_green": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      1,
+      3
+     ],
+     "layerPercent": 100.0
+    },
+    "shop_yellow": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      1,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "forest_empty": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      4,
+      13
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      2,
+      5
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      4
+     ],
+     "layerPercent": 99.82,
+     "online": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    "resident": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 92.43
+    },
+    "safe_corner": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 97.07
+    },
+    "random_event": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      1,
+      4
+     ],
+     "layerPercent": 100.0
+    },
+    "wish_granted": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      4
+     ],
+     "layerPercent": 99.82
+    },
+    "lose_and_gain": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 77.33
+    },
+    "expedition": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 95.06
+    },
+    "emergency_help": {
+     "steps": [
+      2,
+      3
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 42.78
+    },
+    "winding_path": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 87.39
+    },
+    "feather_view": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 99.45
+    },
+    "dangerous_path": {
+     "steps": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 53.75
+    },
+    "dangerous_end": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": null,
+     "layerPercent": 100.0,
+     "online": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ]
+    }
+   }
+  },
+  "4R": {
+   "size": [
+    29,
+    36
+   ],
+   "types": {
+    "lost_wonderland": {
+     "steps": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 84.21
+    },
+    "narrow_meet": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0,
+     "online": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    "shop_green": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "shop_yellow": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "forest_empty": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      5,
+      13
+     ],
+     "layerPercent": 100.0,
+     "online": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      5
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      3
+     ],
+     "layerPercent": 100.0
+    },
+    "resident": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 78.3,
+     "online": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "safe_corner": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "random_event": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      4
+     ],
+     "layerPercent": 100.0
+    },
+    "wish_granted": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      3
+     ],
+     "layerPercent": 100.0,
+     "online": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "lose_and_gain": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 65.79
+    },
+    "expedition": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 89.47
+    },
+    "emergency_help": {
+     "steps": [
+      2,
+      3
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 31.58
+    },
+    "winding_path": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 92.11
+    },
+    "feather_view": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "dangerous_path": {
+     "steps": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 52.63,
+     "online": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ]
+    },
+    "dangerous_end": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "quantity": null,
+     "layerPercent": 100.0,
+     "online": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ]
+    }
+   }
+  },
+  "5": {
+   "size": [
+    37,
+    44
+   ],
+   "types": {
+    "lost_wonderland": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 99.72
+    },
+    "narrow_meet": {
+     "steps": [
+      2,
+      3,
+      4
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 84.15
+    },
+    "shop_green": {
+     "steps": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      1,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "shop_yellow": {
+     "steps": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      1,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "forest_empty": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      10,
+      17
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_normal": {
+     "steps": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      3,
+      7
+     ],
+     "layerPercent": 100.0
+    },
+    "combat_elite": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      2,
+      5
+     ],
+     "layerPercent": 100.0
+    },
+    "boss_exit": {
+     "steps": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": null,
+     "layerPercent": 100.0,
+     "online": [
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+     ]
+    },
+    "resident": {
+     "steps": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 98.39
+    },
+    "safe_corner": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 100.0
+    },
+    "random_event": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      2,
+      7
+     ],
+     "layerPercent": 100.0
+    },
+    "wish_granted": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      1,
+      6
+     ],
+     "layerPercent": 100.0
+    },
+    "lose_and_gain": {
+     "steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 99.94
+    },
+    "destiny_point": {
+     "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      0,
+      3
+     ],
+     "layerPercent": null
+    },
+    "emergency_help": {
+     "steps": [
+      3,
+      4,
+      5
+     ],
+     "quantity": [
+      0,
+      1
+     ],
+     "layerPercent": 80.1
+    },
+    "winding_path": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "quantity": [
+      0,
+      2
+     ],
+     "layerPercent": 95.57
+    },
+    "feather_view": {
+     "steps": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": [
+      1,
+      1
+     ],
+     "layerPercent": 100.0
+    }
+   }
+  }
+ }
+}

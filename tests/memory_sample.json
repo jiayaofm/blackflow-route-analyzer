@@ -1,0 +1,322 @@
+{
+  "grade": 16,
+  "theme": "rogue_6",
+  "map": {
+    "status": "ok",
+    "value": {
+      "zone": 1000,
+      "zoneId": "zone_1",
+      "ap": 6,
+      "cursor": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "key": 1,
+          "xy": [
+            0,
+            1
+          ],
+          "lines": [
+            [
+              1,
+              1
+            ]
+          ],
+          "shown": true,
+          "state": 2,
+          "type": 268435456,
+          "sub": 0
+        },
+        {
+          "key": 100,
+          "xy": [
+            1,
+            0
+          ],
+          "lines": [
+            [
+              2,
+              0
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 101,
+          "xy": [
+            1,
+            1
+          ],
+          "lines": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": 1,
+          "sub": 0
+        },
+        {
+          "key": 102,
+          "xy": [
+            1,
+            2
+          ],
+          "lines": [
+            [
+              2,
+              2
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 200,
+          "xy": [
+            2,
+            0
+          ],
+          "lines": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "shown": true,
+          "state": 2,
+          "type": 268435456,
+          "sub": 0
+        },
+        {
+          "key": 201,
+          "xy": [
+            2,
+            1
+          ],
+          "lines": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 202,
+          "xy": [
+            2,
+            2
+          ],
+          "lines": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 300,
+          "xy": [
+            3,
+            0
+          ],
+          "lines": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "shown": true,
+          "state": 2,
+          "type": 268435456,
+          "sub": 0
+        },
+        {
+          "key": 301,
+          "xy": [
+            3,
+            1
+          ],
+          "lines": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 302,
+          "xy": [
+            3,
+            2
+          ],
+          "lines": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "shown": true,
+          "state": 2,
+          "type": 268435456,
+          "sub": 0
+        },
+        {
+          "key": 400,
+          "xy": [
+            4,
+            0
+          ],
+          "lines": [
+            [
+              3,
+              0
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": null,
+          "sub": null
+        },
+        {
+          "key": 402,
+          "xy": [
+            4,
+            2
+          ],
+          "lines": [
+            [
+              3,
+              2
+            ]
+          ],
+          "shown": true,
+          "state": 0,
+          "type": 8388608,
+          "sub": 0
+        }
+      ],
+      "stateCount": 12,
+      "keyExamples": [
+        "1",
+        "100",
+        "101"
+      ]
+    }
+  },
+  "goods": {
+    "status": "ok",
+    "value": {
+      "walking": true,
+      "active": null,
+      "items": [
+        {
+          "key": "s_1",
+          "id": "rogue_6_scrap_G_01",
+          "value": 2,
+          "useCnt": 0,
+          "equipped": false
+        },
+        {
+          "key": "s_2",
+          "id": "rogue_6_scrap_G_01",
+          "value": 2,
+          "useCnt": 0,
+          "equipped": false
+        }
+      ],
+      "limit": 10
+    }
+  },
+  "relics": {
+    "status": "ok",
+    "value": [
+      {
+        "key": "r_0",
+        "id": "rogue_6_band_25",
+        "count": 1,
+        "layer": 0,
+        "used": false
+      }
+    ]
+  },
+  "status": "ok",
+  "sampledAt": "2026-12-12T13:22:23+08:00"
+}

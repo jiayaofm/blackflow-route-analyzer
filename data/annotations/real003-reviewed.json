@@ -1,0 +1,514 @@
+{
+ "schemaVersion": 2,
+ "sampleId": "real003-1919-map",
+ "file": "docs/screenshots/real-map-user-1919x1079.png",
+ "width": 1919,
+ "height": 1079,
+ "source": "user-hotkey-frame",
+ "annotationStatus": "agent-reviewed-pending-human",
+ "notGroundTruth": true,
+ "reviewMethod": "agent-assisted-visual-review",
+ "reviewedAt": "2026-11-27",
+ "version": "content-expansion-1",
+ "layer": 2,
+ "layerEvidence": "截图标题 (II)",
+ "region": "unknown",
+ "grid": {
+  "xColumns": [
+   650,
+   810,
+   960,
+   1110,
+   1260
+  ],
+  "yRows": [
+   290,
+   440,
+   595,
+   745
+  ]
+ },
+ "nodes": [
+  {
+   "id": "m-650-290",
+   "x": 650,
+   "y": 290,
+   "xNorm": 0.3387,
+   "yNorm": 0.2688,
+   "type": "combat_elite",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "紧急作战"
+  },
+  {
+   "id": "m-810-290",
+   "x": 810,
+   "y": 290,
+   "xNorm": 0.4221,
+   "yNorm": 0.2688,
+   "type": "shop_yellow",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "诡意行商"
+  },
+  {
+   "id": "m-960-290",
+   "x": 960,
+   "y": 290,
+   "xNorm": 0.5003,
+   "yNorm": 0.2688,
+   "type": "safe_corner",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "安全的角落"
+  },
+  {
+   "id": "m-1110-290",
+   "x": 1110,
+   "y": 290,
+   "xNorm": 0.5784,
+   "yNorm": 0.2688,
+   "type": "unknown",
+   "typeStatus": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "未知的诡秘"
+  },
+  {
+   "id": "m-1260-290",
+   "x": 1260,
+   "y": 290,
+   "xNorm": 0.6566,
+   "yNorm": 0.2688,
+   "type": "combat_normal",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "作战"
+  },
+  {
+   "id": "m-650-440",
+   "x": 650,
+   "y": 440,
+   "xNorm": 0.3387,
+   "yNorm": 0.4078,
+   "type": "dangerous_end",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "险路尽头"
+  },
+  {
+   "id": "m-810-440",
+   "x": 810,
+   "y": 440,
+   "xNorm": 0.4221,
+   "yNorm": 0.4078,
+   "type": "feather_view",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "羽默点"
+  },
+  {
+   "id": "m-960-440",
+   "x": 960,
+   "y": 440,
+   "xNorm": 0.5003,
+   "yNorm": 0.4078,
+   "type": "narrow_meet",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "不期而遇"
+  },
+  {
+   "id": "m-1110-440",
+   "x": 1110,
+   "y": 440,
+   "xNorm": 0.5784,
+   "yNorm": 0.4078,
+   "type": "combat_normal",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "作战"
+  },
+  {
+   "id": "m-1260-440",
+   "x": 1260,
+   "y": 440,
+   "xNorm": 0.6566,
+   "yNorm": 0.4078,
+   "type": "unknown",
+   "typeStatus": "unknown",
+   "visibility": "visible",
+   "occluded": true,
+   "smallCircleGrid": true,
+   "current": true,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "当前位置小圆格点",
+   "occlusionNote": "人物亮块约(1228,439)在左侧，当前小圆可见"
+  },
+  {
+   "id": "m-650-595",
+   "x": 650,
+   "y": 595,
+   "xNorm": 0.3387,
+   "yNorm": 0.5514,
+   "type": "unknown",
+   "typeStatus": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": true,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "小圆格点"
+  },
+  {
+   "id": "m-960-595",
+   "x": 960,
+   "y": 595,
+   "xNorm": 0.5003,
+   "yNorm": 0.5514,
+   "type": "shop_green",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "秘境行商"
+  },
+  {
+   "id": "m-1110-595",
+   "x": 1110,
+   "y": 595,
+   "xNorm": 0.5784,
+   "yNorm": 0.5514,
+   "type": "unknown",
+   "typeStatus": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": true,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "小圆格点"
+  },
+  {
+   "id": "m-1260-595",
+   "x": 1260,
+   "y": 595,
+   "xNorm": 0.6566,
+   "yNorm": 0.5514,
+   "type": "combat_normal",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "作战"
+  },
+  {
+   "id": "m-810-745",
+   "x": 810,
+   "y": 745,
+   "xNorm": 0.4221,
+   "yNorm": 0.6905,
+   "type": "dangerous_end",
+   "typeStatus": "game-known",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "险路尽头"
+  },
+  {
+   "id": "m-960-745",
+   "x": 960,
+   "y": 745,
+   "xNorm": 0.5003,
+   "yNorm": 0.6905,
+   "type": "unknown",
+   "typeStatus": "game-unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "current": false,
+   "status": "game-unknown",
+   "source": "agent-visual-review",
+   "label": "未知的诡秘"
+  },
+  {
+   "id": "m-1260-745",
+   "x": 1260,
+   "y": 745,
+   "xNorm": 0.6566,
+   "yNorm": 0.6905,
+   "type": "unknown",
+   "typeStatus": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": true,
+   "current": false,
+   "status": "needs-human-review",
+   "source": "agent-visual-review",
+   "label": "小圆格点"
+  }
+ ],
+ "edges": [
+  {
+   "from": "m-650-290",
+   "to": "m-810-290",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-810-290",
+   "to": "m-960-290",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-960-290",
+   "to": "m-1110-290",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-1110-290",
+   "to": "m-1260-290",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-650-440",
+   "to": "m-810-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-810-440",
+   "to": "m-960-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-960-440",
+   "to": "m-1110-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-1110-440",
+   "to": "m-1260-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-650-290",
+   "to": "m-650-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-1260-440",
+   "to": "m-1260-595",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-1260-595",
+   "to": "m-1260-745",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-960-440",
+   "to": "m-960-595",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-650-595",
+   "to": "m-650-440",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-810-745",
+   "to": "m-960-745",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  },
+  {
+   "from": "m-960-745",
+   "to": "m-960-595",
+   "cells": 1,
+   "cellsStatus": "confirmed",
+   "observed": true,
+   "source": "agent-visual-review",
+   "status": "needs-human-review"
+  }
+ ],
+ "current": {
+  "nodeId": "m-1260-440",
+  "x": 1260,
+  "y": 440,
+  "kind": "small-circle-grid",
+  "status": "needs-human-review",
+  "note": "人物约(1228,439)在左侧；当前小圆可见，不是人物亮块"
+ },
+ "ap": {
+  "value": 5,
+  "status": "needs-human-review"
+ },
+ "layerBadge": {
+  "value": "II",
+  "status": "needs-human-review"
+ },
+ "smallCircleGrid": [
+  [
+   1260,
+   440
+  ],
+  [
+   650,
+   595
+  ],
+  [
+   1110,
+   595
+  ],
+  [
+   1260,
+   745
+  ]
+ ],
+ "unknownMarkers": [
+  {
+   "x": 1110,
+   "y": 290,
+   "kind": "未知的诡秘",
+   "status": "game-unknown"
+  },
+  {
+   "x": 960,
+   "y": 745,
+   "kind": "未知的诡秘",
+   "status": "game-unknown"
+  }
+ ],
+ "occlusions": [
+  {
+   "x": 1228,
+   "y": 439,
+   "kind": "character-effect",
+   "distanceToCurrentPx": 32
+  }
+ ],
+ "excluded": [
+  {
+   "kind": "mouse-pointer",
+   "x": 800,
+   "y": 650,
+   "status": "excluded"
+  }
+ ],
+ "notes": [
+  "AI/agent 根据截图初标，未经真人逐点复核；未抽检前只作 calibration，不作 frozen/真值",
+  "不得用预测自动修改本文件；edges/cells 均待人工确认"
+ ],
+ "humanVerified": false,
+ "annotator": "worker-agent",
+ "smallCircleGridStatus": "needs-human-review"
+}

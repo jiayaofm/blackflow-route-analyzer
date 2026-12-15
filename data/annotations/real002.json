@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "sampleId": "real-002-floor3-ending4-normal-fog",
+  "file": "real002.png",
+  "annotationStatus": "unannotated-pending-human",
+  "notGroundTruth": true,
+  "nodes": [],
+  "edges": [],
+  "current": null,
+  "notes": [
+    "本增量未逐点人工标注；不生成伪 GT；只能作负例/待标样本"
+  ]
+}

@@ -1,0 +1,1847 @@
+{
+ "schemaVersion": 2,
+ "sampleId": "c1-ii28-agent-reviewed-20261129",
+ "provenance": {
+  "kind": "agent-reviewed-calibration",
+  "notUserConfirmed": true,
+  "notGroundTruth": true,
+  "reviewer": "agent-visual-review",
+  "reviewedAt": "2026-11-29T20:30:00+08:00",
+  "sourceImage": "docs/screenshots/real-map-user-1919x1079.png",
+  "typeCorrection": "t12/t2/t7/t14/t16 corrected against original screenshot; t6 corrected to dangerous_end reviewed but not confirmed; visible types agent-reviewed, not user-confirmed",
+  "confirmedRule": "only explicit user confirmed/locked => confirmed=true; agent review => reviewed, not confirmed"
+ },
+ "state": {
+  "schemaVersion": 2,
+  "layer": 2,
+  "ap": 5,
+  "difficulty": 16,
+  "riskMode": "aggressive",
+  "huntPolicy": {
+   "mode": "auto"
+  },
+  "squadId": "civilization",
+  "endingId": "ending_1",
+  "relicIds": [],
+  "goal": {
+   "requireExit": true,
+   "exitKind": "any"
+  },
+  "current": "t15",
+  "currentConfirmed": true,
+  "resource": {
+   "originium": 0,
+   "hope": 0,
+   "life": 0,
+   "huntCount": 0,
+   "collectibles": 0,
+   "goods": []
+  },
+  "nextLayerApDelta": 0,
+  "civilization": {
+   "tier": "unknown",
+   "unlocked": true
+  },
+  "observation": {
+   "frameId": "shot-1795938180218",
+   "capturedAt": "2026-11-29T07:43:04.742Z",
+   "source": "screenshot",
+   "original": {
+    "width": 1919,
+    "height": 1079
+   },
+   "roi": {
+    "x": 0,
+    "y": 0,
+    "w": 1919,
+    "h": 1079
+   },
+   "scale": 1.999,
+   "similarity": 0.3876470588235294,
+   "similarityNote": "相似度是匹配得分，不是概率",
+   "registration": {
+    "reliable": true,
+    "matched": 17,
+    "maxOffset": 0,
+    "renamed": [],
+    "duplicateRawIds": [],
+    "templateId": "II:2.8",
+    "templatePairs": 17,
+    "currentReprojection": 0.007602,
+    "pendingScreenshotNodes": 0,
+    "pendingScreenshotEdges": 0
+   }
+  },
+  "constraints": [],
+  "endingProgress": {},
+  "exited": false,
+  "revision": 108,
+  "nodes": [
+   {
+    "id": "t1",
+    "x": 0.3337,
+    "y": 0.2744,
+    "type": "combat_elite",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n1",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t2",
+    "x": 0.3337,
+    "y": 0.4151,
+    "type": "dangerous_end",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n4",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t3",
+    "x": 0.3337,
+    "y": 0.5558,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "small-circle-grid",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": true,
+    "status": "needs-review",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": false,
+    "typeStatus": "unknown",
+    "completionStatus": "unknown",
+    "observedId": "g1",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   },
+   {
+    "id": "t4",
+    "x": 0.4156,
+    "y": 0.2744,
+    "type": "shop_yellow",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "grid-inferred-icon",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "g2",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t5",
+    "x": 0.4156,
+    "y": 0.4151,
+    "type": "feather_view",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "small-circle-grid",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": true,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "g3",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t6",
+    "x": 0.4156,
+    "y": 0.6965,
+    "type": "dangerous_end",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "grid-roi-icon",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "g4",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t7",
+    "x": 0.4975,
+    "y": 0.2744,
+    "type": "safe_corner",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n2",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t8",
+    "x": 0.4975,
+    "y": 0.4151,
+    "type": "narrow_meet",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "grid-inferred-icon",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "g5",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t9",
+    "x": 0.4975,
+    "y": 0.5558,
+    "type": "shop_green",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n6",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t10",
+    "x": 0.4975,
+    "y": 0.6965,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "grid-inferred-icon",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": false,
+    "status": "needs-review",
+    "knowledgeReason": "game-fog",
+    "existsConfirmed": true,
+    "typeStatus": "unknown",
+    "completionStatus": "unknown",
+    "observedId": "g6",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   },
+   {
+    "id": "t11",
+    "x": 0.5794,
+    "y": 0.2744,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "grid-roi-icon",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": false,
+    "status": "needs-review",
+    "knowledgeReason": "game-fog",
+    "existsConfirmed": true,
+    "typeStatus": "unknown",
+    "completionStatus": "unknown",
+    "observedId": "g7",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   },
+   {
+    "id": "t12",
+    "x": 0.5794,
+    "y": 0.4151,
+    "type": "combat_normal",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n5",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t13",
+    "x": 0.5794,
+    "y": 0.5558,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "small-circle-grid",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": true,
+    "status": "needs-review",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": false,
+    "typeStatus": "unknown",
+    "completionStatus": "unknown",
+    "observedId": "g8",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   },
+   {
+    "id": "t14",
+    "x": 0.6613,
+    "y": 0.2744,
+    "type": "combat_normal",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n3",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t15",
+    "x": 0.6613,
+    "y": 0.4151,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": true,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "small-circle-grid",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": true,
+    "status": "needs-review",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "unknown",
+    "completionStatus": "completed",
+    "observedId": "g9",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   },
+   {
+    "id": "t16",
+    "x": 0.6613,
+    "y": 0.5558,
+    "type": "combat_normal",
+    "revealed": true,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "glow",
+    "similarity": 1,
+    "inferred": false,
+    "smallCircleGrid": false,
+    "status": "agent-reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": true,
+    "typeStatus": "reviewed",
+    "completionStatus": "unknown",
+    "observedId": "n7",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": true
+   },
+   {
+    "id": "t17",
+    "x": 0.6613,
+    "y": 0.6965,
+    "type": "unknown",
+    "revealed": false,
+    "unknownKind": null,
+    "completed": false,
+    "repeatable": false,
+    "idealSource": false,
+    "confirmed": false,
+    "locked": false,
+    "source": "small-circle-grid",
+    "similarity": 1,
+    "inferred": true,
+    "smallCircleGrid": true,
+    "status": "needs-review",
+    "knowledgeReason": "recognition-uncertain",
+    "existsConfirmed": false,
+    "typeStatus": "unknown",
+    "completionStatus": "unknown",
+    "observedId": "g10",
+    "templateId": "II:2.8",
+    "pendingResolution": false,
+    "reviewed": false
+   }
+  ],
+  "edges": [
+   {
+    "from": "t1",
+    "to": "t4",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t2",
+    "to": "t3",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t2",
+    "to": "t5",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t4",
+    "to": "t5",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t4",
+    "to": "t7",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t10",
+    "to": "t6",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t7",
+    "to": "t8",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t11",
+    "to": "t7",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t8",
+    "to": "t9",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t12",
+    "to": "t8",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t10",
+    "to": "t9",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t11",
+    "to": "t12",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t11",
+    "to": "t14",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t12",
+    "to": "t15",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t13",
+    "to": "t16",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t14",
+    "to": "t15",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t15",
+    "to": "t16",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   },
+   {
+    "from": "t16",
+    "to": "t17",
+    "cells": 1,
+    "observed": true,
+    "source": "agent-visual-review",
+    "structureStatus": "agent-reviewed",
+    "cellsStatus": "agent-reviewed",
+    "frameId": "shot-1795938180218",
+    "templateId": "II:2.8",
+    "templateVersion": "II",
+    "confirmationSource": "agent-visual-review"
+   }
+  ],
+  "pendingNodes": [],
+  "pendingEdges": []
+ },
+ "edgeReview": [
+  {
+   "from": "t1",
+   "to": "t4",
+   "fromPx": [
+    650,
+    290
+   ],
+   "toPx": [
+    810,
+    290
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=160px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t2",
+   "to": "t3",
+   "fromPx": [
+    650,
+    440
+   ],
+   "toPx": [
+    650,
+    595
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=155px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t2",
+   "to": "t5",
+   "fromPx": [
+    650,
+    440
+   ],
+   "toPx": [
+    810,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=160px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t4",
+   "to": "t5",
+   "fromPx": [
+    810,
+    290
+   ],
+   "toPx": [
+    810,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "template+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t4",
+   "to": "t7",
+   "fromPx": [
+    810,
+    290
+   ],
+   "toPx": [
+    960,
+    290
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t10",
+   "to": "t6",
+   "fromPx": [
+    960,
+    745
+   ],
+   "toPx": [
+    810,
+    745
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t7",
+   "to": "t8",
+   "fromPx": [
+    960,
+    290
+   ],
+   "toPx": [
+    960,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "template+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t11",
+   "to": "t7",
+   "fromPx": [
+    1110,
+    290
+   ],
+   "toPx": [
+    960,
+    290
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t8",
+   "to": "t9",
+   "fromPx": [
+    960,
+    440
+   ],
+   "toPx": [
+    960,
+    595
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=155px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t12",
+   "to": "t8",
+   "fromPx": [
+    1110,
+    440
+   ],
+   "toPx": [
+    960,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t10",
+   "to": "t9",
+   "fromPx": [
+    960,
+    745
+   ],
+   "toPx": [
+    960,
+    595
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t11",
+   "to": "t12",
+   "fromPx": [
+    1110,
+    290
+   ],
+   "toPx": [
+    1110,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "template+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t11",
+   "to": "t14",
+   "fromPx": [
+    1110,
+    290
+   ],
+   "toPx": [
+    1260,
+    290
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t12",
+   "to": "t15",
+   "fromPx": [
+    1110,
+    440
+   ],
+   "toPx": [
+    1260,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t13",
+   "to": "t16",
+   "fromPx": [
+    1110,
+    595
+   ],
+   "toPx": [
+    1260,
+    595
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "水平相邻：dx=150px, dy=0px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "template+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t14",
+   "to": "t15",
+   "fromPx": [
+    1260,
+    290
+   ],
+   "toPx": [
+    1260,
+    440
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "template+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t15",
+   "to": "t16",
+   "fromPx": [
+    1260,
+    440
+   ],
+   "toPx": [
+    1260,
+    595
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=155px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  },
+  {
+   "from": "t16",
+   "to": "t17",
+   "fromPx": [
+    1260,
+    595
+   ],
+   "toPx": [
+    1260,
+    745
+   ],
+   "visible": true,
+   "crossCell": false,
+   "cells": 1,
+   "cellsBasis": "垂直相邻：dx=0px, dy=150px；端点间无中间节点；1 格，按原始像素网格核验",
+   "source": "agent-draft+agent-visual-review",
+   "status": "agent-reviewed",
+   "confirmationSource": "agent-visual-review",
+   "userConfirmed": false
+  }
+ ],
+ "excludedEdges": [
+  {
+   "from": "m-810-440",
+   "to": "m-960-440",
+   "visible": false,
+   "crossCell": false,
+   "cells": null,
+   "cellsBasis": null,
+   "source": "agent-draft-conflict",
+   "status": "excluded-conflict",
+   "reason": "本帧未见连线；移出正向标注，保留冲突记录，不作可走边",
+   "userConfirmed": false
+  },
+  {
+   "from": "m-650-290",
+   "to": "m-650-440",
+   "visible": false,
+   "crossCell": false,
+   "cells": null,
+   "cellsBasis": null,
+   "source": "agent-draft-conflict",
+   "status": "excluded-conflict",
+   "reason": "本帧未见连线；移出正向标注，保留冲突记录，不作可走边",
+   "userConfirmed": false
+  }
+ ],
+ "controlPath": {
+  "nodes": [
+   "t15",
+   "t12",
+   "t8",
+   "t9",
+   "t10",
+   "t6"
+  ],
+  "edgeCount": 5,
+  "apStart": 5,
+  "apAfter": 0,
+  "note": "只作控制；不预支随机事件 AP，不假定中途事件可通行/完成；终点 t6=险路尽头 reviewed，但 confirmed=false",
+  "edges": [
+   [
+    "t15",
+    "t12"
+   ],
+   [
+    "t12",
+    "t8"
+   ],
+   [
+    "t8",
+    "t9"
+   ],
+   [
+    "t9",
+    "t10"
+   ],
+   [
+    "t10",
+    "t6"
+   ]
+  ],
+  "apSteps": [
+   5,
+   4,
+   3,
+   2,
+   1,
+   0
+  ],
+  "blockers": [
+   "5 条控制边仅 agent-reviewed，未 user-confirmed",
+   "t12/t8/t9/t10/t6 类型/完成态未确认",
+   "t6 模板 terminal 但类型/出口未确认；AP0 到达时按现有规则是 hunt，不是已确认离层",
+   "不预支随机事件 AP；不假定途中事件可通行/完成"
+  ],
+  "huntConditional": true,
+  "endKindIfUserConfirmsT6Exit": "exit",
+  "boundaryNote": "unconfirmedT6 => hunt/exited=false/huntWillTrigger=true；仅 confirmedT6 => exit/exited=true/huntWillTrigger=false",
+  "exitConditional": true,
+  "endKindIfUnconfirmedT6": "hunt",
+  "branchNote": "unconfirmedT6 => hunt/exited=false/huntWillTrigger=true; confirmedT6 => exit/exited=true/huntWillTrigger=false"
+ },
+ "registration": {
+  "transform": {
+   "scale": 6.52902,
+   "scaleX": null,
+   "scaleY": null,
+   "tx": 636.9161,
+   "ty": 284.9639,
+   "unit": "px/grid"
+  },
+  "residualMeanPx": 10.871,
+  "residualMaxPx": 24.937,
+  "currentResidualPx": 8.203,
+  "currentThresholdPx": 37.954,
+  "currentClass": "start"
+ },
+ "nodeReview": [
+  {
+   "id": "t1",
+   "pixel": [
+    650,
+    290
+   ],
+   "originalLabel": "紧急作战",
+   "fixtureType": "combat_elite",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t2",
+   "pixel": [
+    650,
+    440
+   ],
+   "originalLabel": "险路尽头",
+   "fixtureType": "dangerous_end",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t3",
+   "pixel": [
+    650,
+    595
+   ],
+   "originalLabel": "小圆格点（完成态未知）",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t4",
+   "pixel": [
+    810,
+    290
+   ],
+   "originalLabel": "诡意行商",
+   "fixtureType": "shop_yellow",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t5",
+   "pixel": [
+    810,
+    440
+   ],
+   "originalLabel": "羽瞰点",
+   "fixtureType": "feather_view",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t6",
+   "pixel": [
+    810,
+    745
+   ],
+   "originalLabel": "险路尽头",
+   "fixtureType": "dangerous_end",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t7",
+   "pixel": [
+    960,
+    290
+   ],
+   "originalLabel": "安全的角落",
+   "fixtureType": "safe_corner",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t8",
+   "pixel": [
+    960,
+    440
+   ],
+   "originalLabel": "不期而遇",
+   "fixtureType": "narrow_meet",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t9",
+   "pixel": [
+    960,
+    595
+   ],
+   "originalLabel": "秘境行商",
+   "fixtureType": "shop_green",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t10",
+   "pixel": [
+    960,
+    745
+   ],
+   "originalLabel": "未知的诡秘（game-fog 占位）",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "game-fog",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t11",
+   "pixel": [
+    1110,
+    290
+   ],
+   "originalLabel": "未知的诡秘（game-fog 占位）",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "game-fog",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t12",
+   "pixel": [
+    1110,
+    440
+   ],
+   "originalLabel": "作战",
+   "fixtureType": "combat_normal",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t13",
+   "pixel": [
+    1110,
+    595
+   ],
+   "originalLabel": "小圆格点（完成态未知）",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t14",
+   "pixel": [
+    1260,
+    290
+   ],
+   "originalLabel": "作战",
+   "fixtureType": "combat_normal",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t15",
+   "pixel": [
+    1260,
+    440
+   ],
+   "originalLabel": "current",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "completed"
+  },
+  {
+   "id": "t16",
+   "pixel": [
+    1260,
+    595
+   ],
+   "originalLabel": "作战",
+   "fixtureType": "combat_normal",
+   "fixtureTypeStatus": "reviewed",
+   "confirmed": false,
+   "reviewed": true,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  },
+  {
+   "id": "t17",
+   "pixel": [
+    1260,
+    745
+   ],
+   "originalLabel": "小圆格点（完成态未知）",
+   "fixtureType": "unknown",
+   "fixtureTypeStatus": "unknown",
+   "confirmed": false,
+   "reviewed": false,
+   "knowledgeReason": "recognition-uncertain",
+   "completionStatus": "unknown"
+  }
+ ],
+ "detectorState": {
+  "note": "自动检测输出，不冒充 reviewed/confirmed",
+  "nodes": [
+   {
+    "id": "t1",
+    "x": 0.3337,
+    "y": 0.2744,
+    "type": "combat_elite",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t2",
+    "x": 0.3337,
+    "y": 0.4151,
+    "type": "dangerous_end",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t3",
+    "x": 0.3337,
+    "y": 0.5558,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t4",
+    "x": 0.4156,
+    "y": 0.2744,
+    "type": "shop_yellow",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t5",
+    "x": 0.4156,
+    "y": 0.4151,
+    "type": "feather_view",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t6",
+    "x": 0.4156,
+    "y": 0.6965,
+    "type": "dangerous_end",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t7",
+    "x": 0.4975,
+    "y": 0.2744,
+    "type": "safe_corner",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t8",
+    "x": 0.4975,
+    "y": 0.4151,
+    "type": "narrow_meet",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t9",
+    "x": 0.4975,
+    "y": 0.5558,
+    "type": "shop_green",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t10",
+    "x": 0.4975,
+    "y": 0.6965,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "game-fog",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t11",
+    "x": 0.5794,
+    "y": 0.2744,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "game-fog",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t12",
+    "x": 0.5794,
+    "y": 0.4151,
+    "type": "combat_normal",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t13",
+    "x": 0.5794,
+    "y": 0.5558,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t14",
+    "x": 0.6613,
+    "y": 0.2744,
+    "type": "combat_normal",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t15",
+    "x": 0.6613,
+    "y": 0.4151,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "completed"
+   },
+   {
+    "id": "t16",
+    "x": 0.6613,
+    "y": 0.5558,
+    "type": "combat_normal",
+    "confirmed": false,
+    "typeStatus": "reviewed",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   },
+   {
+    "id": "t17",
+    "x": 0.6613,
+    "y": 0.6965,
+    "type": "unknown",
+    "confirmed": false,
+    "typeStatus": "unknown",
+    "knowledgeReason": "recognition-uncertain",
+    "completionStatus": "unknown"
+   }
+  ]
+ },
+ "reviewedAnnotations": {
+  "reviewer": "agent-visual-review",
+  "userConfirmed": false,
+  "labelSource": "original screenshot",
+  "nodes": [
+   {
+    "id": "t1",
+    "pixel": [
+     650,
+     290
+    ],
+    "originalLabel": "紧急作战",
+    "fixtureType": "combat_elite",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t2",
+    "pixel": [
+     650,
+     440
+    ],
+    "originalLabel": "险路尽头",
+    "fixtureType": "dangerous_end",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t3",
+    "pixel": [
+     650,
+     595
+    ],
+    "originalLabel": "小圆格点（完成态未知）",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   },
+   {
+    "id": "t4",
+    "pixel": [
+     810,
+     290
+    ],
+    "originalLabel": "诡意行商",
+    "fixtureType": "shop_yellow",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t5",
+    "pixel": [
+     810,
+     440
+    ],
+    "originalLabel": "羽瞰点",
+    "fixtureType": "feather_view",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t6",
+    "pixel": [
+     810,
+     745
+    ],
+    "originalLabel": "险路尽头",
+    "fixtureType": "dangerous_end",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t7",
+    "pixel": [
+     960,
+     290
+    ],
+    "originalLabel": "安全的角落",
+    "fixtureType": "safe_corner",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t8",
+    "pixel": [
+     960,
+     440
+    ],
+    "originalLabel": "不期而遇",
+    "fixtureType": "narrow_meet",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t9",
+    "pixel": [
+     960,
+     595
+    ],
+    "originalLabel": "秘境行商",
+    "fixtureType": "shop_green",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t10",
+    "pixel": [
+     960,
+     745
+    ],
+    "originalLabel": "未知的诡秘（game-fog 占位）",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   },
+   {
+    "id": "t11",
+    "pixel": [
+     1110,
+     290
+    ],
+    "originalLabel": "未知的诡秘（game-fog 占位）",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   },
+   {
+    "id": "t12",
+    "pixel": [
+     1110,
+     440
+    ],
+    "originalLabel": "作战",
+    "fixtureType": "combat_normal",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t13",
+    "pixel": [
+     1110,
+     595
+    ],
+    "originalLabel": "小圆格点（完成态未知）",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   },
+   {
+    "id": "t14",
+    "pixel": [
+     1260,
+     290
+    ],
+    "originalLabel": "作战",
+    "fixtureType": "combat_normal",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t15",
+    "pixel": [
+     1260,
+     440
+    ],
+    "originalLabel": "current",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   },
+   {
+    "id": "t16",
+    "pixel": [
+     1260,
+     595
+    ],
+    "originalLabel": "作战",
+    "fixtureType": "combat_normal",
+    "fixtureTypeStatus": "reviewed",
+    "confirmed": false,
+    "reviewed": true
+   },
+   {
+    "id": "t17",
+    "pixel": [
+     1260,
+     745
+    ],
+    "originalLabel": "小圆格点（完成态未知）",
+    "fixtureType": "unknown",
+    "fixtureTypeStatus": "unknown",
+    "confirmed": false,
+    "reviewed": false
+   }
+  ]
+ }
+}

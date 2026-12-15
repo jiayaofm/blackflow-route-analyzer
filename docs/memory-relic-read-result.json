@@ -1,0 +1,46 @@
+{
+  "relics": [
+    {
+      "key": "r_0",
+      "id": "rogue_6_band_25",
+      "count": 1,
+      "layer": 0,
+      "used": false
+    },
+    {
+      "key": "r_5",
+      "id": "rogue_6_relic_assign_4",
+      "count": 1,
+      "layer": 0,
+      "used": false
+    },
+    {
+      "key": "r_7",
+      "id": "rogue_6_relic_final_2",
+      "count": 1,
+      "layer": 0,
+      "used": false
+    },
+    {
+      "key": "r_8",
+      "id": "rogue_6_relic_legacy_4",
+      "count": 1,
+      "layer": 0,
+      "used": false
+    },
+    {
+      "key": "r_9",
+      "id": "rogue_6_relic_final_7",
+      "count": 1,
+      "layer": 0,
+      "used": false
+    },
+    {
+      "key": "r_10",
+      "id": "rogue_6_relic_fight_30",
+      "count": 1,
+      "layer": 1,
+      "used": false
+    }
+  ]
+}

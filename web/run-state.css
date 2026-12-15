@@ -1,0 +1,49 @@
+/* 左栏按使用频率排列，保留快捷更改行动力和楼层的入口。 */
+.panel-left .block { padding: 12px 14px; }
+.panel-left [hidden], #selection-block:has(#sel-empty:not([hidden])),
+#map-tools:has([data-mode="add"]:not(.is-active)) > label,
+#run-panel .run-check:has(#btn-confirm-current[hidden]), #run-effect:empty { display:none; }
+#mem-panel .row-between { flex-wrap:wrap; gap:3px; }
+#mem-note { margin: 3px 0; color:var(--text-dim); }
+#mem-panel #mem-undo { float:right; margin:0 0 3px 6px; padding:2px 6px; font-size:11px; }
+#mem-panel { display:flow-root; }
+.panel-left:has(#mem-undo:not([hidden])) #btn-undo-import { display:none; }
+#file-options summary { cursor:pointer; font-size:12px; color:var(--text-dim); }
+#run-panel #btn-plan { margin-top:7px; }
+#mem-saved summary { cursor:pointer; color:#adc1d4; font-size:12px; }
+#run-panel { border-left:2px solid #55cec0; background:linear-gradient(#17242d, var(--panel) 58%); }
+.run-heading, .run-band, .run-location { display:flex; gap:8px; align-items:center; }
+#run-panel h2 { margin:0; }
+#run-source, #plan-brief { margin-left:auto; font-size:11px; color:var(--text-dim); }
+#run-source.synced, #run-panel h2 { color:#83ded5; }
+#adjust-run { padding:2px 9px; font-size:12px; }
+.run-stats { display:grid; grid-template-columns:repeat(3,1fr); margin:11px 0; padding:7px 0;
+  background:#101821; border:1px solid #263741; border-radius:7px; }
+.run-stats > * { min-width:0; text-align:center; font-size:11.5px; color:#a1b3c7; }
+.run-stats > * + * { border-left:1px solid #2b3844; }
+#run-panel .run-stats input, #run-grade { display:block; margin:auto; text-align:center; padding:0;
+  background:transparent; width:84%; height:27px; border:1px solid transparent; border-radius:4px;
+  color:var(--text); font:600 20px/25px system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+#run-panel .run-stats input:hover, #run-panel .run-stats input:focus { border-color:#53817e; background:#17242d; }
+.run-stats input::-webkit-inner-spin-button { appearance:none; }
+#run-panel .run-stats #ap { color:#79e6d2; }
+#run-grade { color:#f2d295; }
+.run-band { font-size:14px; }
+#run-tier { font-size:11.5px; font-weight:600; color:#78ded2; background:#1b383b; border-radius:4px; padding:1px 7px; }
+#run-effect { font-size:12px; color:#b7c8da; margin-top:4px; }
+#run-adjust { margin:8px 0; background:#131a22; padding:9px; border:1px solid var(--line); border-radius:6px; }
+.run-location { margin:10px 0 6px; color:#afc1d1; font-size:12px; white-space:nowrap; }
+.run-location select { min-width:0; padding:5px 6px; font-size:12px; text-overflow:ellipsis; }
+.run-check { margin:4px 0; color:#dfbc7c; }
+#combo-panel { background:#122329; border-color:#253f45; }
+#combo-panel .check { margin:0; color:#c4e5e1; }
+#combo-hint { margin-top:4px; color:#9bb2bc; line-height:1.55; }
+#run-panel details.resource-box { margin:0; padding:8px 1px; background:none; border:0; border-top:1px solid var(--line); border-radius:0; }
+#run-panel .resource-box summary { color:#c7d3df; font-size:12.5px; }
+#plan-brief { float:right; line-height:19px; }
+#map-tools h2 { margin-bottom:6px; }
+#map-tools .modes { display:flex; gap:4px; margin:0; }
+#map-tools .mode-btn { flex:1; padding:6px 2px; white-space:nowrap; }
+#map-tools .field { margin-top:8px; }
+#run-panel #relic-list { margin-top:7px; }
+#run-panel details[open] select { min-width:0; }

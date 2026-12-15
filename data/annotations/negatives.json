@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "samples": [
+  {
+   "id": "neg-shop",
+   "file": "docs/screenshots/p2-capture-shop-2560x1440.png",
+   "label": "shop",
+   "expected": "screen-not-map"
+  },
+  {
+   "id": "neg-hunt",
+   "file": "docs/screenshots/p2-capture-before-hunt-1680x1200.png",
+   "label": "hunt-ui",
+   "expected": "screen-not-map"
+  }
+ ]
+}

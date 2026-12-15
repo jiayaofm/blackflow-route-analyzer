@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "heuristic_unvalidated",
+  "itinerary": {
+    "shop_yellow": 4.0, "resident": 3.5, "shop_green": 2.0, "sideVisit": 6.0,
+    "note": "五层二四连打整段试算。优先早逛秘境行商、补打居民据点、沿途行商和右岛一次侧路探索。"
+  },
+  "movementConcept": {
+    "pointsPerCollectible": 1.5,
+    "note": "加工品抵达已确认的新节点时，按匹配的概念体件数估分。同名叠加仍需实测，分值不增加实际库存。"
+  },
+  "disclaimer": "本文件所有数值都是启发性占位，未用真实对局校准；只用于排序比较，不是期望收益、不是胜率，也不代表社区统计。",
+  "units": {
+    "typeValue": "相对排序分（不是游戏内货币）",
+    "layerScale": "倍率",
+    "bias": "相对排序加分",
+    "risk": "相对排序扣分"
+  },
+  "provenance": {
+    "tapTap": "社区个人排序帖，非统计，仅用于确定大致高低；NGA 源 403，未核验",
+    "placeholder": "本仓库自行取值，等待真实对局样本校准"
+  },
+  "types": {
+    "combat_normal": { "baseValue": 5.0, "risk": 2.0, "layerScale": { "early": 0.9, "mid": 1.0, "late": 1.25 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "combat_elite": { "baseValue": 9.0, "risk": 4.5, "layerScale": { "early": 0.9, "mid": 1.05, "late": 1.3 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "resident": { "baseValue": 7.5, "risk": 1.0, "layerScale": { "early": 1.1, "mid": 1.05, "late": 1.0 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "ideal_source": { "baseValue": 8.5, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.05, "late": 1.1 }, "basis": "placeholder", "samples": 0, "calibrated": false, "note": "文明开化的 AP 返还另算，不在本分里" },
+    "narrow_meet": { "baseValue": 7.0, "risk": 3.0, "layerScale": { "early": 0.95, "mid": 1.05, "late": 1.1 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "lose_and_gain": { "baseValue": 8.0, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.05, "late": 1.05 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "lost_wonderland": { "baseValue": 8.5, "risk": 2.5, "layerScale": { "early": 1.0, "mid": 1.1, "late": 1.1 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "wish_granted": { "baseValue": 7.0, "risk": 1.5, "layerScale": { "early": 1.0, "mid": 1.0, "late": 1.05 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "random_event": { "baseValue": 6.5, "risk": 1.5, "layerScale": { "early": 1.05, "mid": 1.0, "late": 0.95 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "shop_green": { "baseValue": 7.0, "risk": 0.5, "layerScale": { "early": 1.15, "mid": 1.05, "late": 0.9 }, "basis": "personal-ranking", "samples": 0, "calibrated": false, "note": "N16 刷新价格 +4，本模型不对价格建模" },
+    "shop_yellow": { "baseValue": 9.0, "risk": 1.0, "layerScale": { "early": 1.3, "mid": 1.1, "late": 0.85 }, "basis": "personal-ranking", "samples": 0, "calibrated": false, "note": "N16 刷新价格 +4，本模型不对价格建模" },
+    "safe_corner": { "baseValue": 5.5, "risk": 0.5, "layerScale": { "early": 1.1, "mid": 1.05, "late": 1.0 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
+    "emergency_help": { "baseValue": 6.0, "risk": 1.0, "layerScale": { "early": 1.1, "mid": 1.05, "late": 0.95 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "feather_view": { "baseValue": 6.0, "risk": 0.5, "layerScale": { "early": 1.2, "mid": 1.0, "late": 0.9 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "winding_path": { "baseValue": 5.0, "risk": 1.0, "layerScale": { "early": 1.0, "mid": 1.1, "late": 1.05 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "destiny_point": { "baseValue": 6.5, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.05, "late": 1.1 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "tree_hole": { "baseValue": 7.5, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.1, "late": 1.15 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "dangerous_end": {
+      "baseValue": 5.0, "risk": 0.5, "layerScale": { "early": 1.0, "mid": 1.0, "late": 1.0 },
+      "basis": "placeholder", "samples": 0, "calibrated": false,
+      "difficultyDeltas": { "16": -2.0 },
+      "note": "N16 少一个加工品 → 假设 -2.0，属启发式折价，非实测"
+    },
+    "dangerous_path": { "baseValue": 6.0, "risk": 0.5, "layerScale": { "early": 1.0, "mid": 1.0, "late": 1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "boss_exit": { "baseValue": 8.0, "risk": 5.0, "layerScale": { "early": 1.0, "mid": 1.0, "late": 1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false, "note": "战斗胜率未建模，risk 只是排序扣分" },
+    "hunt_boss": { "baseValue": 0.0, "risk": 0.0, "layerScale": { "early": 0.0, "mid": 0.0, "late": 0.0 }, "basis": "deprecated", "samples": 0, "calibrated": false, "note": "旧类型，不参与评分" },
+    "unknown": { "baseValue": 0.0, "risk": 0.0, "layerScale": { "early": 1.0, "mid": 1.0, "late": 1.0 }, "basis": "deprecated", "samples": 0, "calibrated": false, "note": "由 unknown 先验计算" }
+  },
+  "squads": {
+    "commander": { "biases": { "boss_exit": 2.0, "combat_elite": 1.0, "narrow_meet": 0.5, "shop_yellow": -0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "logistics": { "biases": { "shop_green": 2.0, "shop_yellow": 1.5, "safe_corner": 1.0, "emergency_help": 0.5, "combat_elite": -1.0, "boss_exit": -1.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "origin_study": { "biases": { "lost_wonderland": 2.0, "tree_hole": 1.5, "ideal_source": 1.0, "destiny_point": 0.5, "shop_green": -0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "pioneer": { "biases": { "resident": 1.5, "winding_path": 1.5, "feather_view": 1.0, "combat_elite": -0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "multilateral_trade": { "biases": { "shop_yellow": 2.5, "shop_green": 1.5, "resident": 1.0, "combat_normal": -1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "geological_survey": { "biases": { "dangerous_path": 1.5, "tree_hole": 1.0, "unknown": 1.0, "random_event": 0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "civilization": { "biases": {}, "basis": "rules-only", "samples": 0, "calibrated": false, "note": "文明开化没有固定 bias；效果以状态转移事件实现（AP 返还），见 data/squads.json 与 rulebook" }
+  },
+  "relics": {
+    "sad_red": { "effects": { "combat_elite": 1.0, "combat_normal": 0.5, "narrow_meet": 0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "hide_seek": { "effects": { "safe_corner": 0.5, "random_event": 1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "satiate": { "effects": { "combat_normal": 0.5, "resident": 0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "wheel_return": { "effects": { "shop_green": 1.0, "shop_yellow": 1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "reminiscence": { "effects": { "lost_wonderland": 1.0, "wish_granted": 0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "vine": { "effects": { "tree_hole": 2.0, "winding_path": 1.0 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "corn": { "effects": { "resident": 0.5, "shop_green": 0.5 }, "basis": "placeholder", "samples": 0, "calibrated": false }
+  },
+  "endings": {
+    "ending_1": { "weights": {}, "basis": "pending", "samples": 0, "calibrated": false, "note": "结局条件未核实，不加任何权重" },
+    "ending_free": { "weights": {}, "basis": "n/a", "samples": 0, "calibrated": false }
+  },
+  "unknown": {
+    "status": "heuristic_unvalidated",
+    "basis": "PRTS 只说了迷雾分两类，没有给类型频率；下面的混合比例是本仓库的启发式先验",
+    "classes": {
+      "combat": {
+        "label": "未知的凶戾（战斗）",
+        "mix": { "combat_normal": 0.55, "narrow_meet": 0.30, "combat_elite": 0.15 }
+      },
+      "event": {
+        "label": "未知的诡秘（事件）",
+        "mix": { "random_event": 0.22, "wish_granted": 0.18, "lose_and_gain": 0.16, "lost_wonderland": 0.16, "shop_green": 0.14, "emergency_help": 0.14 }
+      }
+    },
+    "unclassifiedMix": { "combat": 0.5, "event": 0.5 },
+    "fallbackEvFactor": 0.6,
+    "fallbackNote": "没有分类先验时，按「节点数（不是去重类型）」计算地图已揭示节点均值 × fallbackEvFactor；这是退化路径，不是校准值。"
+  },
+  "risk": {
+    "hunt": {
+      "recruitTickets": 1,
+      "basis": "prts",
+      "note": "通常追猎只掉 1 张招募券；无指挥经验/源石锭/收藏品。本模型不把它折算成分数，只在结果里提示。",
+      "assumptionRange": "0–1 张招募券的启发式区间；其余代价未建模"
+    },
+    "conservativePreference": "conservative 只是把离层排前的偏好，不是合法性约束"
+  }
+}

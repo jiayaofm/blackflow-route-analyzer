@@ -1,0 +1,270 @@
+{
+ "schemaVersion": 1,
+ "sampleId": "real003-1919-map",
+ "file": "docs/screenshots/real-map-user-1919x1079.png",
+ "width": 1919,
+ "height": 1079,
+ "source": "user-hotkey-frame",
+ "annotationStatus": "draft-needs-point-review",
+ "notGroundTruth": true,
+ "version": "content-expansion-1",
+ "layer": "unknown",
+ "region": "unknown",
+ "grid": {
+  "xColumns": [
+   650,
+   810,
+   960,
+   1110,
+   1260
+  ],
+  "yRows": [
+   290,
+   440,
+   595,
+   745
+  ],
+  "note": "lead initial candidates; not verified as truth"
+ },
+ "nodes": [
+  {
+   "x": 650,
+   "y": 290,
+   "id": "r3-01",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 810,
+   "y": 290,
+   "id": "r3-02",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 960,
+   "y": 290,
+   "id": "r3-03",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1110,
+   "y": 290,
+   "id": "r3-04",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1260,
+   "y": 290,
+   "id": "r3-05",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 650,
+   "y": 440,
+   "id": "r3-06",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 810,
+   "y": 440,
+   "id": "r3-07",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 960,
+   "y": 440,
+   "id": "r3-08",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1110,
+   "y": 440,
+   "id": "r3-09",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1260,
+   "y": 440,
+   "id": "r3-10",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 650,
+   "y": 595,
+   "id": "r3-11",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 960,
+   "y": 595,
+   "id": "r3-12",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1110,
+   "y": 595,
+   "id": "r3-13",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1260,
+   "y": 595,
+   "id": "r3-14",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 810,
+   "y": 745,
+   "id": "r3-15",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 960,
+   "y": 745,
+   "id": "r3-16",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  },
+  {
+   "x": 1260,
+   "y": 745,
+   "id": "r3-17",
+   "type": "unknown",
+   "visibility": "visible",
+   "occluded": false,
+   "smallCircleGrid": false,
+   "status": "needs-review",
+   "source": "human-visual-draft",
+   "confidence": "draft"
+  }
+ ],
+ "edges": [],
+ "edgeCells": [],
+ "current": {
+  "x": 1260,
+  "y": 440,
+  "kind": "small-circle-grid",
+  "status": "needs-review",
+  "note": "不是偏左人物亮块"
+ },
+ "ap": {
+  "value": 5,
+  "status": "needs-review"
+ },
+ "layerBadge": {
+  "value": "unknown",
+  "status": "unknown"
+ },
+ "excluded": [
+  {
+   "kind": "mouse-pointer",
+   "x": 800,
+   "y": 650,
+   "status": "excluded"
+  },
+  {
+   "kind": "character-or-effect",
+   "x": 1228,
+   "y": 439,
+   "status": "excluded"
+  }
+ ],
+ "notes": [
+  "人工初标候选，待逐点复核；禁止当 frozen 真值",
+  "edges/cells 未标注，禁止由识别结果生成"
+ ]
+}

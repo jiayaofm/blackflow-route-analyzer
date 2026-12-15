@@ -1,0 +1,135 @@
+[
+  {
+    "id": "civilization",
+    "name": "文明开化分队",
+    "bandLevels": ["rogue_6_band_15", "rogue_6_band_16", "rogue_6_band_25"],
+    "desc": "主用分队：消除实托邦理想源后返还行动力；没有固定 bias，效果以状态转移事件实现。",
+    "primary": true,
+    "huntPolicy": {
+      "advice": "prefer",
+      "note": "分队默认建议追猎；用户可覆盖为 avoid/allow/prefer，游戏规则不因分队禁止追猎。",
+      "priority": ["boss_exit", "ideal_source", "combat_elite"]
+    },
+    "effects": {
+      "idealSourceDestroyed": {
+        "trigger": "首次清除理想源节点（node.completed 之前）",
+        "apRefund": 2,
+        "collectiblesByTier": { "unknown": 1, "0": 1, "1": 2, "2": 4 },
+        "oncePerNode": true,
+        "source": "rulebook:squad.civilization.ideal-source",
+        "status": "pending",
+        "note": "PRTS 分队表：消除理想源后获得 2 点行动力和随机收藏品；①→2 个、②→4 个，①/② 只改收藏品数量，不改 AP。unknown 按未升级的 1 个收藏品计算。"
+      },
+      "huntEntryNextArea": {
+        "trigger": "通过追猎进入下一区域",
+        "tier2Effect": "触发实托邦的概率增加",
+        "modeled": false,
+        "source": "rulebook:squad.civilization.ideal-source",
+        "status": "pending",
+        "note": "跨区域概率效果不在本层规划内；只在路线结束为追猎时标注事件，不改分数。"
+      }
+    }
+  },
+  {
+    "id": "commander",
+    "name": "指挥分队",
+    "bandLevels": ["rogue_6_band_1", "rogue_6_band_2"],
+    "desc": "稳定输出、容错高（暂停扩展，仅保留默认建议）。",
+    "huntPolicy": { "advice": "prefer", "note": "默认建议，可被用户覆盖。", "priority": ["boss_exit", "combat_elite", "narrow_meet"] }
+  },
+  {
+    "id": "logistics",
+    "name": "后勤分队",
+    "bandLevels": ["rogue_6_band_4", "rogue_6_band_5"],
+    "desc": "资源运营型（暂停扩展）。",
+    "huntPolicy": { "advice": "avoid", "note": "默认建议，可被用户覆盖。", "priority": ["shop_green", "shop_yellow", "safe_corner"] }
+  },
+  {
+    "id": "origin_study",
+    "name": "本源研修",
+    "bandLevels": ["rogue_6_band_14"],
+    "desc": "偏好事件与奇境（暂停扩展）。",
+    "huntPolicy": { "advice": "prefer", "note": "默认建议，可被用户覆盖。", "priority": ["lost_wonderland", "ideal_source", "tree_hole"] }
+  },
+  {
+    "id": "pioneer",
+    "name": "开拓者",
+    "bandLevels": ["rogue_6_band_17", "rogue_6_band_18", "rogue_6_band_26"],
+    "desc": "机动与揭示优势（暂停扩展）。",
+    "huntPolicy": { "advice": "avoid", "note": "默认建议，可被用户覆盖。", "priority": ["feather_view", "winding_path", "resident"] }
+  },
+  {
+    "id": "multilateral_trade",
+    "name": "多边贸易",
+    "bandLevels": ["rogue_6_band_19", "rogue_6_band_20", "rogue_6_band_27"],
+    "desc": "纯经济流（暂停扩展）。",
+    "huntPolicy": { "advice": "avoid", "note": "默认建议，可被用户覆盖。", "priority": ["shop_yellow", "shop_green", "resident"] }
+  },
+  {
+    "id": "geological_survey",
+    "name": "地质调查",
+    "bandLevels": ["rogue_6_band_21"],
+    "desc": "高风险偏好（暂停扩展）。",
+    "huntPolicy": { "advice": "allow", "note": "默认建议，可被用户覆盖。", "priority": ["dangerous_path", "tree_hole", "boss_exit"] }
+  },
+  {
+    "id": "band_3",
+    "name": "特勤分队",
+    "bandLevels": ["rogue_6_band_3", "rogue_6_band_22"],
+    "modeled": false
+  },
+  {
+    "id": "band_6",
+    "name": "矛头分队",
+    "bandLevels": ["rogue_6_band_6", "rogue_6_band_7"],
+    "modeled": false
+  },
+  {
+    "id": "band_8",
+    "name": "突击战术分队",
+    "bandLevels": ["rogue_6_band_8"],
+    "modeled": false
+  },
+  {
+    "id": "band_9",
+    "name": "堡垒战术分队",
+    "bandLevels": ["rogue_6_band_9"],
+    "modeled": false
+  },
+  {
+    "id": "band_10",
+    "name": "远程战术分队",
+    "bandLevels": ["rogue_6_band_10"],
+    "modeled": false
+  },
+  {
+    "id": "band_11",
+    "name": "破坏战术分队",
+    "bandLevels": ["rogue_6_band_11"],
+    "modeled": false
+  },
+  {
+    "id": "band_12",
+    "name": "高台突破分队",
+    "bandLevels": ["rogue_6_band_12"],
+    "modeled": false
+  },
+  {
+    "id": "band_13",
+    "name": "地面突破分队",
+    "bandLevels": ["rogue_6_band_13"],
+    "modeled": false
+  },
+  {
+    "id": "band_23",
+    "name": "团结阵线分队",
+    "bandLevels": ["rogue_6_band_23"],
+    "modeled": false
+  },
+  {
+    "id": "band_24",
+    "name": "踏足遍历分队",
+    "bandLevels": ["rogue_6_band_24"],
+    "modeled": false
+  }
+]
