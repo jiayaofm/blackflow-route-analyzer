@@ -136,7 +136,16 @@ def distances(start, links):
     return d
 
 
-def solve(layer, fog, known, steps, complete=False, pins=None):
+def roamer_state(node):
+    """Manual corrections override the read value. Missing is not a negative."""
+    for source in ("manualMarkers", "markerRead"):
+        flags = node.get(source)
+        if isinstance(flags, dict) and type(flags.get("roamer")) is bool:
+            return flags["roamer"]
+    return None
+
+
+def solve(layer, fog, known, steps, complete=False, pins=None, *, no_roamers=False):
     rules = LAYERS[layer]["types"]
     tally = Counter(known)
     rows, limits, domains = {}, {}, {}
@@ -153,9 +162,16 @@ def solve(layer, fog, known, steps, complete=False, pins=None):
         pool = [t for t in rules if t!="forest_empty" and
                 (family not in ("event","combat") or (t in COMBAT)==(family=="combat"))]
         short = {t for t in pool if distance is None or distance in rules[t]["steps"] or distance in rules[t].get("online",[])}
+        row = rows[key] = dict(distance=distance)
+        # A floor observation is stronger than the historical quantity table.
+        # Remove the base before flow, so even a relaxed quota cannot restore it.
+        if no_roamers and "resident" in pool:
+            if "resident" in short:
+                row["residentNote"]="本层没有流窜“居民”，已排除居民据点。"
+            pool.remove("resident")
+            short.discard("resident")
         domains[key] = short
-        rows[key] = dict(distance=distance, base=len(pool), pool=sorted(pool,key=order),
-                         byDistance=sorted(short,key=order))
+        row.update(base=len(pool),pool=sorted(pool,key=order),byDistance=sorted(short,key=order))
     extra, valid = minimum_overflow(domains, limits)
     if valid is None:
         empty = next((k for k,v in domains.items() if not v), None)
@@ -243,10 +259,18 @@ def infer(data):
         # awaits review. Only the display filter uses it, never the hard quotas.
         seen = {n["type"] for n in raw if n.get("revealed") is True
                 and n.get("type") in LAYERS[layer]["types"]}
-    pins = data.get("pins") or {}
-    if seen:
-        pins = {key:t for key,t in pins.items() if t not in seen}
-    result=solve(layer,fog,known,d if whole else {},exact,pins)
+    # Disconnected islands can have full marker coverage without a route to
+    # the start. Do not infer absence from a cropped map or one unmarked cell.
+    count=data.get("memoryNodeCount")
+    coverage=bool(template or whole)
+    if count is not None:
+        coverage=(type(count) is int and count==len(raw) and count>0 and
+                  all(n.get("source")=="memory" for n in raw))
+    no_roamers=("resident" in LAYERS[layer]["types"] and coverage
+                and all(roamer_state(n) is False for n in raw))
+    pins = {key:t for key,t in (data.get("pins") or {}).items()
+            if t not in seen and not (no_roamers and t=="resident")}
+    result=solve(layer,fog,known,d if whole else {},exact,pins,no_roamers=no_roamers)
     # Player observation about the two branches of I/1.3. Preserve the user's
     # display filter and the solver's domains. Neither a quota nor a reveal.
     if (template and template == ("1.3", start) and whole and result["feasible"]):

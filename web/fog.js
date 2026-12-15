@@ -51,6 +51,7 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
     const n=state.map.nodes.find(n=>n.id===focused);
     choices.append(el('b',focused+' · '+typeName(n.type)+(row.distance!=null?' · 距起点 '+row.distance+' 步':'')));
     if(row.merchantHint)choices.append(el('div',row.merchantHint,'tiny muted'));
+    if(row.residentNote)choices.append(el('div',row.residentNote,'tiny muted'));
     if(row.onlySeen || (data.quotaNote && row.hiddenRepeats) || (row.merchantHint && hideSeen.checked)) {
       if(row.onlySeen)choices.append(el('div','暂无新类型，符合条件的类型都已出现。','tiny muted'));
       else if(data.quotaNote && row.hiddenRepeats)choices.append(el('div','已隐藏本层出现过的候选。','tiny muted'));
@@ -100,8 +101,9 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
     for(const [id,type] of pins) if(seen.has(type)) pins.delete(id);
     const body={hideSeen:hideSeen.checked,layer:m.layer,difficulty:m.difficulty,zoneId:m.memoryZoneId,
       start:start.value || (m.nodes.some(n=>n.id===m.memoryStart && !isFog(n)) ? m.memoryStart : ''),complete:complete.checked,excluded:[...excluded],pins:Object.fromEntries(pins),
-      nodes:m.nodes.map(({id,type,gridXY,confirmed,source,revealed,existsConfirmed,unknownKind,knowledgeReason})=>
-        ({id,type,gridXY,confirmed,source,revealed,existsConfirmed,unknownKind,knowledgeReason})),
+      memoryNodeCount:m.memoryNodeCount,
+      nodes:m.nodes.map(({id,type,gridXY,confirmed,source,revealed,existsConfirmed,unknownKind,knowledgeReason,markerRead,manualMarkers})=>
+        ({id,type,gridXY,confirmed,source,revealed,existsConfirmed,unknownKind,knowledgeReason,markerRead,manualMarkers})),
       edges:m.edges.map(({from,to,cells,observed,structureStatus,cellsStatus,cellsKnown})=>
         ({from,to,cells,observed,structureStatus,cellsStatus,cellsKnown}))};
     try {
@@ -118,6 +120,10 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
           row.candidates=(row.candidates || []).filter(t=>!seen.has(t));
           row.onlySeen=result.feasible && !row.candidates.length;
         }
+      }
+      // Clearing the last roaming marker can invalidate a previously valid base.
+      for(const [id,type] of pins) {
+        if(type==='resident' && result.rows?.[id] && !result.rows[id].pool.includes(type))pins.delete(id);
       }
       snapshot=result;
       paint();
@@ -179,6 +185,11 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
   complete.onchange=update;
   $('fog-clear').onclick=()=>{pins.clear();update();};
   return {invalidate,
+    refreshRoamers(){
+      if(panel.hidden || (snapshot?.types && !snapshot.types.resident))return;
+      clearTimeout(timer);
+      update();
+    },
     pinned:id=>pins.get(id),
     toggle(id,t){
       if (!snapshot?.rows?.[id]?.pool.includes(t)) return;

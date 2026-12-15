@@ -64,6 +64,7 @@ let browser;
  await sync('second');
  const occupied=['m103','m201','m300'];
  await badge('m103','roamer').waitFor();
+ assert.equal((await state()).memoryNodeCount,17);
  assert.deepEqual(await p.locator('#layer-nodes .atlas-badge[data-marker=roamer]').evaluateAll(
    list=>list.map(b=>b.closest('[data-id]').dataset.id).sort()),occupied);
  assert.match(await p.locator('#mem-result').textContent(),/流窜“居民” 3 · 藏果地（16 格待核）/);

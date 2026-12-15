@@ -350,6 +350,7 @@
             next.nodes = map.nodes.map(n => ({...n, y:flip.checked ? 1-n.y : n.y}));
           }
           if (useMap.checked) {
+            next.memoryNodeCount = map.nodes.length;
             const prior = next.endingMarks;
             next.endingMarks = map.endingMarks || null;
             if (next.endingMarks?.target || prior?.pact !== next.endingMarks?.pact ||

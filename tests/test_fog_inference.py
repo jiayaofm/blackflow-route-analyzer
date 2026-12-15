@@ -22,7 +22,78 @@ def sample():
     return m
 
 
+def floor21():
+    """Recreate the six-step fierce cell on the second-floor screenshot."""
+    raw=json.loads((ROOT/"tests/memory_roamers.json").read_bytes())
+    m=map_candidate(raw,16)
+    for n in m["nodes"]:
+        key=n["id"]
+        kind=("combat_normal" if key in {"m1","m100"} else
+              "unknown_fierce" if key=="m303" else
+              "unknown_sly" if key in {"m3","m103","m201","m202","m301","m400","m401"} else
+              "dangerous_end" if key=="m203" else "forest_empty")
+        hidden=kind.startswith("unknown")
+        n.update(type=kind,unknownKind=None,confirmed=not hidden,revealed=not hidden,
+                 knowledgeReason="game-fog" if hidden else "confirmed",markerRead={"roamer":False})
+    for e in m["edges"]:
+        e.update(observed=True,cellsKnown=True,cells=1,structureStatus="confirmed",cellsStatus="confirmed")
+    return m
+
+
 class FogTests(unittest.TestCase):
+    def test_no_roamers_eliminates_resident_before_dedup_and_pins(self):
+        m=floor21()
+        original=copy.deepcopy(m)
+        r=infer(m)
+        self.assertEqual((r["template"],r["start"],r["rows"]["m303"]["distance"]),("2.1","m0",6))
+        self.assertEqual(r["rows"]["m303"]["candidates"],["combat_elite"])
+        for pins in ({},{"m303":"resident"}):
+            result=infer(dict(m,hideSeen=False,pins=pins))
+            self.assertTrue(result["feasible"])
+            row=result["rows"]["m303"]
+            self.assertCountEqual(row["candidates"],["combat_normal","combat_elite"])
+            for field in ("pool","byDistance","candidates"):
+                self.assertNotIn("resident",row[field])
+            self.assertIn("居民据点",row["residentNote"])
+            self.assertNotIn("residentNote",result["rows"]["m3"])
+        self.assertEqual(m,original)
+
+    def test_roamer_presence_unknown_and_manual_overrides(self):
+        m=floor21()
+        other=next(n for n in m["nodes"] if n["id"]=="m302")
+        def options():
+            return infer(m)["rows"]["m303"]["candidates"]
+        for read in (None,{},{"fruit":False},{"roamer":None},{"roamer":0},{"roamer":True}):
+            other["markerRead"]=read
+            self.assertIn("resident",options())
+        other["manualMarkers"]={"roamer":False}
+        self.assertNotIn("resident",options())
+        other["markerRead"]={"roamer":False}
+        other["manualMarkers"]={"roamer":True}
+        self.assertIn("resident",options())
+        other["manualMarkers"]={"fruit":True}
+        self.assertNotIn("resident",options())
+
+    def test_roamer_coverage_is_independent_of_distances(self):
+        m=floor21()
+        truncated=dict(m,memoryNodeCount=len(m["nodes"])+1)
+        self.assertIn("resident",infer(truncated)["rows"]["m303"]["candidates"])
+        m["edges"]=[]
+        self.assertIn("resident",infer(m)["rows"]["m303"]["candidates"])
+        # All cells were imported even when an island prevents distance inference.
+        m["memoryNodeCount"]=len(m["nodes"])
+        for layer,zone in ((2,"zone_2"),(4,"zone_4"),(4,"zone_4_1"),(5,"zone_5")):
+            r=infer(dict(m,layer=layer,zoneId=zone))
+            self.assertNotIn("resident",r["rows"]["m303"]["pool"])
+        m["nodes"]=[n for n in m["nodes"] if n["id"]!="m302"]
+        self.assertIn("resident",infer(m)["rows"]["m303"]["candidates"])
+
+    def test_no_roamers_survives_relaxed_quota(self):
+        r=solve("2",{"x":"combat"},["combat_elite"]+["combat_normal"]*6,
+                {"x":6},no_roamers=True)
+        self.assertEqual(r["quotaOverflow"],1)
+        self.assertCountEqual(r["rows"]["x"]["candidates"],["combat_elite","combat_normal"])
+
     def test_floor_12_three_normal_two_hidden_fights(self):
         tpl=next(t for t in MAPS if t["label"].startswith("1.2地图"))
         coords,links=template_graph(tpl)

@@ -408,6 +408,7 @@
       endingId: src.endingId || base.endingId,
       manualStart: typeof src.manualStart === 'string' ? src.manualStart : null,
       memoryStart: typeof src.memoryStart === 'string' ? src.memoryStart : null,
+      memoryNodeCount: Number.isInteger(src.memoryNodeCount) ? src.memoryNodeCount : null,
       memoryZoneId: typeof src.memoryZoneId === 'string' ? src.memoryZoneId : null,
       memoryZone: Number.isInteger(src.memoryZone) ? src.memoryZone : null,
       memorySession: typeof src.memorySession === 'string' ? src.memorySession : null,
@@ -1907,7 +1908,7 @@
 
     state.map = normalizeMap({
       ...old,
-      memoryStart:null, manualStart:null,
+      memoryStart:null, manualStart:null, memoryNodeCount:null,
       nodes: merged.nodes,
       edges: merged.edges,
       pendingNodes,
@@ -3265,7 +3266,7 @@
         : (useRecog && recogCurrentId ? recogCurrentId : null);
       state.map = normalizeMap({
         ...state.map,
-        memoryStart:null, manualStart:null, memoryZoneId: null, memoryZone: null, memorySession: null,
+        memoryStart:null, manualStart:null, memoryNodeCount:null, memoryZoneId: null, memoryZone: null, memorySession: null,
         ap: useRecog && recog.ap != null ? recog.ap : state.map.ap,
         layer: useRecog && recog.layer != null ? recog.layer : state.map.layer,
         nodes: rawNodes,
@@ -3585,6 +3586,7 @@
         state.map.endingMarks = null;
         for (const n of state.map.nodes) n.ending2Entry=n.ending4Prelude=n.ending2Clue=false;
         state.map.manualStart = state.map.memoryStart = null;
+        state.map.memoryNodeCount = null;
         for(const n of state.map.nodes) Object.assign(n,window.NodeMarkers.normalize({}));
         renderSelected();
         renderMap();
@@ -3689,7 +3691,7 @@
       syncForm(); renderAll(); saveMap();
     });
     els.btnExport.addEventListener('click', () => {
-      const snapshot = {...buildStatePayload(), memoryZoneId:state.map.memoryZoneId};
+      const snapshot = {...buildStatePayload(), memoryZoneId:state.map.memoryZoneId, memoryNodeCount:state.map.memoryNodeCount};
       const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);

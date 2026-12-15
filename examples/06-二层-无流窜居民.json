@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "layer": 2,
+  "difficulty": 16,
+  "ap": 6,
+  "nodes": [
+    {
+      "id": "m3",
+      "type": "unknown_sly",
+      "gridXY": [
+        0,
+        3
+      ],
+      "x": 0.1,
+      "y": 0.15999999999999992,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m103",
+      "type": "unknown_sly",
+      "gridXY": [
+        1,
+        3
+      ],
+      "x": 0.30000000000000004,
+      "y": 0.15999999999999992,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m203",
+      "type": "dangerous_end",
+      "gridXY": [
+        2,
+        3
+      ],
+      "x": 0.5,
+      "y": 0.15999999999999992,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m303",
+      "type": "unknown_fierce",
+      "gridXY": [
+        3,
+        3
+      ],
+      "x": 0.7000000000000001,
+      "y": 0.15999999999999992,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m2",
+      "type": "forest_empty",
+      "gridXY": [
+        0,
+        2
+      ],
+      "x": 0.1,
+      "y": 0.38999999999999996,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m202",
+      "type": "unknown_sly",
+      "gridXY": [
+        2,
+        2
+      ],
+      "x": 0.5,
+      "y": 0.38999999999999996,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m302",
+      "type": "forest_empty",
+      "gridXY": [
+        3,
+        2
+      ],
+      "x": 0.7000000000000001,
+      "y": 0.38999999999999996,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m1",
+      "type": "combat_normal",
+      "gridXY": [
+        0,
+        1
+      ],
+      "x": 0.1,
+      "y": 0.62,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m101",
+      "type": "forest_empty",
+      "gridXY": [
+        1,
+        1
+      ],
+      "x": 0.30000000000000004,
+      "y": 0.62,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m201",
+      "type": "unknown_sly",
+      "gridXY": [
+        2,
+        1
+      ],
+      "x": 0.5,
+      "y": 0.62,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m301",
+      "type": "unknown_sly",
+      "gridXY": [
+        3,
+        1
+      ],
+      "x": 0.7000000000000001,
+      "y": 0.62,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m401",
+      "type": "unknown_sly",
+      "gridXY": [
+        4,
+        1
+      ],
+      "x": 0.9,
+      "y": 0.62,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m0",
+      "type": "forest_empty",
+      "gridXY": [
+        0,
+        0
+      ],
+      "x": 0.1,
+      "y": 0.85,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "current"
+    },
+    {
+      "id": "m100",
+      "type": "combat_normal",
+      "gridXY": [
+        1,
+        0
+      ],
+      "x": 0.30000000000000004,
+      "y": 0.85,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m200",
+      "type": "forest_empty",
+      "gridXY": [
+        2,
+        0
+      ],
+      "x": 0.5,
+      "y": 0.85,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m300",
+      "type": "forest_empty",
+      "gridXY": [
+        3,
+        0
+      ],
+      "x": 0.7000000000000001,
+      "y": 0.85,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m400",
+      "type": "unknown_sly",
+      "gridXY": [
+        4,
+        0
+      ],
+      "x": 0.9,
+      "y": 0.85,
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "knowledgeReason": "game-fog",
+      "completionStatus": "not-started"
+    }
+  ],
+  "edges": [
+    {
+      "from": "m3",
+      "to": "m103",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m103",
+      "to": "m203",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m203",
+      "to": "m303",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m202",
+      "to": "m302",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m1",
+      "to": "m101",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m101",
+      "to": "m201",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m201",
+      "to": "m301",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m301",
+      "to": "m401",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m0",
+      "to": "m100",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m100",
+      "to": "m200",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m200",
+      "to": "m300",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m300",
+      "to": "m400",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m3",
+      "to": "m2",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m2",
+      "to": "m1",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m1",
+      "to": "m0",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m303",
+      "to": "m302",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m302",
+      "to": "m301",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m301",
+      "to": "m300",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m401",
+      "to": "m400",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "source": "memory",
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    }
+  ],
+  "current": "m0",
+  "currentConfirmed": true,
+  "memoryZoneId": "zone_2",
+  "memoryStart": "m0",
+  "squadId": "civilization",
+  "goal": {
+    "requireExit": true
+  },
+  "memorySession": "offline-resident",
+  "memoryNodeCount": 17,
+  "endingMarks": {
+    "layer": 2,
+    "alpha": null,
+    "beta": null,
+    "prayer": false,
+    "pact": false,
+    "entry": null,
+    "fourth": null,
+    "target": null
+  }
+}

@@ -151,6 +151,7 @@ window.MapAtlas=(()=>{
         if(fromCard)sticky=true;
         markers.toggle(n,key);
         saveMarkers();
+        if(key==='roamer')fog.refreshRoamers();
         if(active===n.id)render();
         const parent=fromCard?card:$('node-markers');
         parent.querySelector('[data-marker='+key+']')?.focus({preventScroll:true});
@@ -278,6 +279,7 @@ window.MapAtlas=(()=>{
     if(hidden&&row&&!info.feasible)note(info.reason);
     if(hidden&&row&&info.quotaNote)note(info.quotaNote);
     if(hidden&&row?.merchantHint)note(row.merchantHint);
+    if(hidden&&row?.residentNote)note(row.residentNote);
     if(hidden&&(row?.onlySeen || (info?.quotaNote && row?.hiddenRepeats) || (row?.merchantHint&&!options.includes('shop_green')))){
       if(row.onlySeen)note('符合条件的类型均已在本层出现。');
       else if(info.quotaNote && row.hiddenRepeats)note('已隐藏本层出现过的候选。');
