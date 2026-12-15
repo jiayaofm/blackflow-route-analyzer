@@ -19,6 +19,8 @@ def format_snapshot(data):
             (data[k]["reason"] for k in ("map","goods","relics") if data.get(k,{}).get("reason")), "no-run")}
     names = json.loads(NAMES.read_text(encoding="utf-8"))["names"]
     out = {key: data.get(key) for key in ("sampledAt", "session", "grade")}
+    cash = data.get("originium")
+    out["originium"] = cash if type(cash) is int and 0 <= cash <= 999 else None
     errors = {}
     inventory = data.get("relics")
     relics = inventory.get("value") if isinstance(inventory, dict) and inventory.get("status") == "ok" else None

@@ -18,9 +18,17 @@
     if (cls) el.className = cls;
     return el;
   }
+  function balance(snap) {
+    const value = snap.originium;
+    return Number.isInteger(value) && value >= 0 && value <= 999 ? value : null;
+  }
   function changes(old, snap) {
     if (!old || !snap.session || old.session !== snap.session) return '';
     const rows = [];
+    const priorCash = balance(old), cash = balance(snap);
+    if (priorCash !== null && priorCash !== cash) {
+      rows.push('源石锭 ' + priorCash + ' → ' + (cash ?? '未读到'));
+    }
     if (old.map && snap.map && old.map.zone === snap.map.zone) {
       const outline=m=>m.idealDomain?.fromMemory ?
         [m.idealDomain.sourceNode,...m.idealDomain.affected].join('/'):'';
@@ -144,7 +152,7 @@
     const read = $('#mem-read'), auth = $('#mem-auth'), note = $('#mem-note'), box = $('#mem-result');
     if (!read) return;
     const preview = $('#mem-preview');
-    let previous = null, retryQuick = false;
+    let previous = null, retryQuick = false, legacyWarned = false;
     // Only the validated snapshot endpoint can supply these flags. The ordinary
     // import/restore paths deliberately do not upgrade nodes or edges.
     function approve(next, map) {
@@ -188,11 +196,13 @@
         // A reload loses the last preview. Only compare persisted observations,
         // never the manual marker choices, with the next reading.
         const saved=state.map;
-        const baseline=!previous && saved.memorySession && saved.memoryZoneId===snap.map?.zoneId &&
-          saved.nodes.some(n=>n.markerRead) ? {
-              session:saved.memorySession, map:{zone:saved.memoryZone,nodes:saved.nodes,idealDomain:saved.idealDomain,endingMarks:saved.endingMarks,
-              current:snap.map.current,ap:snap.map.ap}
-          } : previous;
+        const baseline=previous || {
+          session:saved.memorySession,
+          originium:saved.resource.originiumSource==='memory' ? saved.resource.originium : null,
+          map:snap.map && saved.memoryZoneId===snap.map.zoneId && saved.nodes.some(n=>n.markerRead)
+            ? {zone:saved.memoryZone,nodes:saved.nodes,idealDomain:saved.idealDomain,endingMarks:saved.endingMarks,
+               current:snap.map.current,ap:snap.map.ap} : null,
+        };
         const diff = changes(baseline, snap);
         previous = snap;
         if (diff) {
@@ -201,10 +211,19 @@
           box.append(log);
         }
         const map = snap.map;
-        const missing = Object.keys(snap.errors || {}).map(k => ({map:'地图', goods:'加工品', relics:'藏品'})[k]);
+        const cash = balance(snap);
+        const missing = Object.keys(snap.errors || {}).map(k => ({map:'地图', goods:'加工品', relics:'藏品'})[k]).filter(Boolean);
         if (missing.length) box.append(element('p', missing.join('、') + '读取失败，无法导入。', 'tiny'));
+        let cashNotice;
+        if (cash === null) {
+          const legacy = !('originium' in snap) && !legacyWarned;
+          cashNotice = element('div', legacy ? '当前服务未提供源石锭，请重启规划器。' : '源石锭未读到。', 'tiny');
+          if (legacy) legacyWarned = true;
+          box.append(cashNotice);
+        }
         if (map) {
-          box.append(element('b', (map.layer ? '第 ' + map.layer + ' 层' : map.zoneId) + ' · 难度 ' + snap.grade + ' · ' + map.ap + ' AP'));
+          box.append(element('b', (map.layer ? '第 ' + map.layer + ' 层' : map.zoneId) + ' · 难度 ' + snap.grade + ' · ' + map.ap + ' AP' +
+            (cash !== null ? ' · 源石锭 ' + cash : '')));
           if (map.zoneName) box.append(element('div', map.zoneName, 'mem-zone'));
           box.append(element('div', map.nodes.length + ' 个节点 · ' + map.edges.length + ' 条通路 · 当前 ' + map.current));
           const marked=window.NodeMarkers.summary(map.nodes);
@@ -282,6 +301,7 @@
         const flip = option('上下翻转地图', okMap, false);
         const useRelics = option('同步藏品（' + mapped.length + ' 条效果匹配）', !!relics, !!relics);
         const useGoods = option('同步零件箱和移动规则', !!snap.goods, !!snap.goods);
+        const useCash = cash === null ? null : option(map ? '同步源石锭' : '同步源石锭（' + cash + ' 锭）', true, true);
         const panel = element('div', null, 'mem-moves');
         const forms = moveForms(panel, snap.goods);
         if (panel.childElementCount) box.append(panel);
@@ -290,7 +310,7 @@
         const commit = element('button', '应用所选项', 'btn btn-primary');
         commit.onclick = () => {
           if (version !== state.revision) { note.textContent = '地图已编辑，请重新读取。'; return; }
-          if (!(useMap.checked || useRelics.checked || useGoods.checked)) return;
+          if (!(useMap.checked || useRelics.checked || useGoods.checked || useCash?.checked)) return;
           const next = JSON.parse(JSON.stringify(state.map));
           if (!useMap.checked && next.memorySession && (snap.session !== next.memorySession ||
               (map && next.memoryZone !== map.zone))) {
@@ -342,6 +362,7 @@
               next.resource.collectibles = 0;
               next.resource.originiumKnown = false;
               next.resource.originium = 0;
+              next.resource.originiumSource = null;
               next.resource.saleValue = null;
             }
             next.memorySession = snap.session || null;
@@ -380,6 +401,16 @@
             next.memoryRelicIds = Array.from(new Set(mapped.map(r => r.plannerId)));
             next.resource.collectibles = relics.reduce((n, r) => n + r.count, 0);
           }
+          if (useCash?.checked) {
+            Object.assign(next.resource,{originium:cash,originiumKnown:true,originiumSource:'memory'});
+          } else if (cash === null) {
+            // Never re-use an automatic balance after a failed read. A manual
+            // correction may be retained only for the same run.
+            if (next.resource.originiumSource === 'memory') {
+              Object.assign(next.resource,{originium:0,originiumKnown:false,originiumSource:null});
+            }
+            if (next.resource.originiumKnown) cashNotice.append('已保留手填余额，请核对。');
+          }
           window.RunState.sync(next,state.map,snap,useMap.checked,useRelics.checked);
           if (auto) approve(next,map);
           apply(next);
@@ -393,6 +424,7 @@
             summary.append(element('summary','已核 '+types+' 个点 · '+paths+' 条路 · 迷雾 '+fog+' 格'));
             for (const child of Array.from(box.children).slice(0,firstControl)) summary.append(child);
             box.replaceChildren(summary);
+            if (cashNotice) box.append(cashNotice);
             if(rest>0 || special>0) box.append(element('div',
               [rest>0?rest+' 个点':null,special>0?special+' 条特殊通路':null].filter(Boolean).join('、')+'待核对','tiny muted'));
             return;

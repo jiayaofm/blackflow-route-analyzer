@@ -265,7 +265,7 @@
       goal: { requireExit: true, exitKind: 'any' },
       current: null,
       currentConfirmed: false,
-      resource: { originium: 0, originiumKnown: false, saleValue: null, hope: 0, life: 0, huntCount: 0, collectibles: 0, goods: [] },
+      resource: { originium: 0, originiumKnown: false, originiumSource: null, saleValue: null, hope: 0, life: 0, huntCount: 0, collectibles: 0, goods: [] },
       nextLayerApDelta: 0,
       civilization: { tier: 'unknown', unlocked: true },
       observation: {},
@@ -408,6 +408,9 @@
     const base = emptyMap();
     const src = raw && typeof raw === 'object' ? raw : {};
     const cash = src.resource?.originium;
+    // Older saves used 0 as a placeholder even before any input.
+    const cashKnown = Number.isInteger(cash) && cash >= 0 && cash <= 999 &&
+      (src.resource.originiumKnown ?? cash > 0) === true;
     const sale = src.resource?.saleValue;
     // Exported snapshots keep the minimal inventory under ownedParts.
     const goods = Array.isArray(src.memoryGoods) ? src.memoryGoods :
@@ -439,9 +442,8 @@
       current: src.current ? String(src.current) : null,
       currentConfirmed: !!src.currentConfirmed,
       resource: {
-        originium: clamp(int(cash, 0), 0, 999),
-        // Older saves used 0 as a placeholder even before any input.
-        originiumKnown: Number.isInteger(cash) && cash >= 0 && (src.resource.originiumKnown ?? cash > 0) === true,
+        originium: cashKnown ? cash : 0, originiumKnown: cashKnown,
+        originiumSource: cashKnown ? (src.resource.originiumSource === 'memory' ? 'memory' : 'manual') : null,
         saleValue: naturalSaleValue(goods) === null && Number.isInteger(sale) && sale >= 0 ? clamp(sale,0,99999) : null,
         hope: clamp(int((src.resource || {}).hope, 0), 0, 999),
         life: clamp(int((src.resource || {}).life, 0), 0, 99),
@@ -622,6 +624,17 @@
     }
   }
 
+  function renderOriginium() {
+    const r = state.map.resource;
+    const source = r.originiumSource === 'memory' ? '自动' : '手填';
+    $('#originium-label').textContent = '源石锭' + (r.originiumKnown ? '（' + source + '）' : '');
+    const brief = $('#mem-cash');
+    if (brief) {
+      brief.textContent = r.originiumKnown ? '源石锭 ' + r.originium + ' · ' : '';
+      brief.title = source;
+    }
+  }
+
   function syncForm() {
     const m = state.map;
     els.ap.value = String(m.ap);
@@ -636,7 +649,7 @@
     els.rSaleValue.readOnly = sale !== null;
     els.rSaleValue.value = sale ?? m.resource.saleValue ?? '';
     els.rSaleValue.placeholder = m.memoryGoods ? '缺价，补填总额' : '未读取，可补填';
-    $('#sale-label').textContent = sale !== null ? '自然物总估价（自动）' : '自然物总估价';
+    $('#sale-label').textContent = sale !== null ? '可售自然物（自动）' : '可售自然物估价';
     els.rHope.value = String(m.resource.hope);
     els.rLife.value = String(m.resource.life);
     els.rHunt.value = String(m.resource.huntCount);
@@ -658,13 +671,17 @@
         if (m.memoryRelics) parts.push('藏品 ' + m.memoryRelics.filter(r => r?.kind === 'relic').length);
         const view = document.createElement('details');
         const title = document.createElement('summary');
-        title.textContent = parts.join(' · ') + ' · 明细';
+        const cash = document.createElement('span');
+        cash.id = 'mem-cash';
+        title.append(cash, parts.join(' · '));
+        title.title = '展开查看估价和物品明细';
         view.append(title);
         window.ItemBook.summary(view, m);
         for (const item of rows) view.append(window.ItemBook.detail(item));
         saved.append(view);
       } else window.ItemBook.summary(saved, m);
     }
+    renderOriginium();
     if (els.flightReserve) els.flightReserve.value = String(fl.hardReserve || 0);
     $('#flight-save').checked = fl.saveFlight!==false;
     if (els.flightKeep) els.flightKeep.value = String(fl.keepCost == null ? 0.75 : fl.keepCost);
@@ -3674,6 +3691,8 @@
       const value = readBudget(els.rOriginium);
       state.map.resource.originiumKnown = value !== null;
       state.map.resource.originium = value ?? 0;
+      state.map.resource.originiumSource = value !== null ? 'manual' : null;
+      renderOriginium();
     });
     bindNumber(els.rSaleValue, () => {
       state.map.resource.saleValue = els.rSaleValue.readOnly ? null : readBudget(els.rSaleValue);
@@ -4357,6 +4376,12 @@
       setStatus('配置加载失败');
       toast('无法读取 /api/data：' + err.message, true);
       return;
+    }
+    const brand = $('#brand-ver');
+    if (brand?.dataset.service && brand.dataset.service !== DATA.serviceVersion) {
+      brand.textContent = '服务版本不一致，请重启规划器';
+      brand.style.color = '#ffd077';
+      brand.title = '本机服务仍在使用其他版本，源石锭和迷雾推算可能未更新。';
     }
     (DATA.nodes.types || []).forEach((t) => TYPES.set(t.id, t));
     await window.ItemBook.load();

@@ -145,6 +145,21 @@ def roamer_state(node):
     return None
 
 
+def roamer_status(nodes, count, complete):
+    """Expose the floor observation independently of quota and display filters."""
+    states = [roamer_state(n) for n in nodes]
+    if any(states):
+        return "present"
+    # An import count also covers disconnected islands. A mismatched count
+    # signals a cropped or edited floor, even when a smaller template matches.
+    if count is not None:
+        complete = (type(count) is int and count == len(nodes)
+                    and all(n.get("source") == "memory" for n in nodes))
+    if complete and len(nodes) > 1 and all(value is False for value in states):
+        return "none"
+    return "unknown"
+
+
 def solve(layer, fog, known, steps, complete=False, pins=None, *, no_roamers=False):
     rules = LAYERS[layer]["types"]
     tally = Counter(known)
@@ -259,18 +274,15 @@ def infer(data):
         # awaits review. Only the display filter uses it, never the hard quotas.
         seen = {n["type"] for n in raw if n.get("revealed") is True
                 and n.get("type") in LAYERS[layer]["types"]}
-    # Disconnected islands can have full marker coverage without a route to
-    # the start. Do not infer absence from a cropped map or one unmarked cell.
-    count=data.get("memoryNodeCount")
-    coverage=bool(template or whole)
-    if count is not None:
-        coverage=(type(count) is int and count==len(raw) and count>0 and
-                  all(n.get("source")=="memory" for n in raw))
-    no_roamers=("resident" in LAYERS[layer]["types"] and coverage
-                and all(roamer_state(n) is False for n in raw))
+    roamers = None
+    if "resident" in LAYERS[layer]["types"]:
+        roamers = roamer_status(raw, data.get("memoryNodeCount"), bool(template or whole))
+    no_roamers = roamers == "none"
     pins = {key:t for key,t in (data.get("pins") or {}).items()
             if t not in seen and not (no_roamers and t=="resident")}
     result=solve(layer,fog,known,d if whole else {},exact,pins,no_roamers=no_roamers)
+    if roamers is not None:
+        result["roamerStatus"] = roamers
     # Player observation about the two branches of I/1.3. Preserve the user's
     # display filter and the solver's domains. Neither a quota nor a reveal.
     if (template and template == ("1.3", start) and whole and result["feasible"]):

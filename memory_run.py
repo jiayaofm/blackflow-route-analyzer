@@ -200,6 +200,19 @@ class Reader:
         except Unavailable:
             return None
 
+    def originium(self, cur):
+        # PlayerRoguelikeV2.CurrentData.player.property.gold, not account currency.
+        # Optional, like domain information. A missing property is not a zero balance.
+        try:
+            player = self.obj(cur + 16, "PlayerStatus")
+            prop = self.obj(player + 24, "Properties")
+            # Hp is an inline pair of ints in this build. The next field after
+            # gold is squad capacity and can also look like a plausible balance.
+            value = self.num(prop + 40)
+            return value if 0 <= value <= 999 else None
+        except Unavailable:
+            return None
+
     def grid(self, cur):
         from memory_map import STORY, STORY_HIDDEN
         module = self.obj(cur + 64, "Module")
@@ -245,7 +258,7 @@ class Reader:
         cur = self.current()
         game = self.obj(cur + 40, "Game")
         require(self.string(self.ptr(game+24)) == "rogue_6", "wrong-theme")
-        data = dict(grade=self.num(game+36), theme="rogue_6")
+        data = dict(grade=self.num(game+36), theme="rogue_6", originium=self.originium(cur))
         for key, read in (("map", self.grid), ("goods", self.goods), ("relics", self.relics)):
             try:
                 data[key] = dict(status="ok", value=read(cur))

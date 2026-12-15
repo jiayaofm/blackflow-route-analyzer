@@ -477,7 +477,7 @@ def local_request_allowed(headers) -> bool:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "BlackflowRoute/0.5"
+    server_version = "BlackflowRoute/0.5.1"
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=WEB_DIR, **kwargs)
@@ -675,6 +675,7 @@ class Handler(SimpleHTTPRequestHandler):
     def _build_data_payload() -> Dict[str, Any]:
         data = load_data()
         return {
+            "serviceVersion": Handler.server_version,
             "nodes": data["nodes"],
             "squads": data["squads"],
             "relics": data["relics"],
@@ -743,7 +744,7 @@ def main(argv: Any = None) -> int:
         return 1
 
     url = f"http://{args.host}:{args.port}/"
-    print("黑流树海路线分析器 v0.5（规则核对 + 截图/一键捕获候选确认）")
+    print(f"黑流树海路线分析器 v{Handler.server_version.split('/')[-1]}")
     print(f"  数据目录 : {DATA_DIR}")
     print(f"  页面目录 : {WEB_DIR}")
     print(f"  打开地址 : {url}")

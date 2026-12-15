@@ -40,7 +40,69 @@ def floor21():
     return m
 
 
+def floor24():
+    """Two fierce cells, one in the ideal domain. Origin m200, 19 nodes."""
+    tpl=next(t for t in MAPS if t["label"].startswith("2.4地图"))
+    coords,links=template_graph(tpl)
+    def key(p):
+        return "m"+str(100*p[0]+3-p[1])
+    types={"m103":"emergency_help", "m203":"dangerous_path", "m303":"feather_view",
+           "m403":"lose_and_gain", "m202":"safe_corner", "m302":"shop_yellow",
+           "m402":"dangerous_end", "m201":"combat_normal", "m0":"dangerous_end",
+           "m2":"unknown_fierce", "m401":"unknown_fierce"}
+    m=dict(layer=2,difficulty=16,zoneId="zone_2",memoryNodeCount=19,nodes=[],edges=[])
+    for p in coords:
+        k=key(p)
+        kind=types.get(k,"unknown_sly" if k in {"m1","m3","m102","m100","m400"} else "forest_empty")
+        hidden=kind.startswith("unknown")
+        m["nodes"].append(dict(id=k,source="memory",type=kind,gridXY=[p[0],3-p[1]],
+            confirmed=not hidden,revealed=not hidden,existsConfirmed=True,
+            knowledgeReason="game-fog" if hidden else "confirmed",markerRead={"roamer":False},
+            idealSource=(k=="m401")))
+    for a,b in links:
+        m["edges"].append({"from":key(a),"to":key(b),"cells":1,"observed":True,
+                           "structureStatus":"confirmed","cellsStatus":"confirmed"})
+    return m
+
+
 class FogTests(unittest.TestCase):
+    def test_floor_24_roamer_filter_applies_to_both_fierce_cells(self):
+        m=floor24()
+        original=copy.deepcopy(m)
+        for count in (19,None):  # Older imports rely on the full 2.4 template.
+            r=infer(dict(m,memoryNodeCount=count,pins={"m2":"resident"}))
+            self.assertEqual((r["template"],r["start"],r["roamerStatus"]),("2.4","m200","none"))
+            self.assertTrue(r["feasible"])
+            for k,dist in (("m2",6),("m401",3)):
+                row=r["rows"][k]
+                self.assertEqual(row["distance"],dist)
+                self.assertEqual(row["candidates"],["combat_elite"])
+                self.assertNotIn("resident",row["pool"])
+            self.assertIn("residentNote",r["rows"]["m2"])
+            self.assertNotIn("residentNote",r["rows"]["m401"])  # Already excluded by distance.
+        r=infer(dict(m,hideSeen=False))
+        self.assertCountEqual(r["rows"]["m2"]["candidates"],["combat_normal","combat_elite"])
+        self.assertEqual(m,original)
+
+    def test_floor_24_marker_changes_and_missing_data(self):
+        m=floor24()
+        by_id={n["id"]:n for n in m["nodes"]}
+        other=by_id["m301"]
+        for read, manual, status in (
+                ({"fruit":True},None,"unknown"),
+                ({"roamer":True},None,"present"),
+                ({"roamer":True},{"roamer":False},"none"),
+                ({"roamer":False},{"roamer":True},"present"),
+                ({"roamer":False},None,"none")):
+            other.update(markerRead=read,manualMarkers=manual)
+            r=infer(m)
+            self.assertEqual(r["roamerStatus"],status)
+            self.assertEqual("resident" in r["rows"]["m2"]["candidates"],status!="none")
+            self.assertNotIn("resident",r["rows"]["m401"]["candidates"])
+        one=infer(dict(m,nodes=[by_id["m2"]],edges=[],memoryNodeCount=1))
+        self.assertEqual(one["roamerStatus"],"unknown")
+        self.assertIn("resident",one["rows"]["m2"]["candidates"])
+
     def test_no_roamers_eliminates_resident_before_dedup_and_pins(self):
         m=floor21()
         original=copy.deepcopy(m)

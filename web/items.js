@@ -48,9 +48,10 @@
       const count = goods.length, space = m.memoryLimit;
       notes.push('零件箱 ' + count + (Number.isInteger(space) ? ' / ' + space : ''));
       const natural = goods.filter(g=>g?.kind === 'goods');
-      if (natural.length && natural.every(g=>Number.isInteger(g.value) && g.value >= 0)) {
-        notes.push('自然物估价合计 ' + natural.reduce((n,g)=>n+g.value,0));
-      }
+      const priced = g => Number.isInteger(g?.value) && g.value >= 0 && g.value <= 999;
+      const total = rows => rows.reduce((n,g)=>n+g.value,0);
+      if (goods.length && goods.every(priced)) notes.push('总估价 ' + total(goods));
+      if (goods.length && natural.every(priced)) notes.push('可售自然物 ' + total(natural) + ' 锭');
       if (ids.has('sad_red')) notes.push('悲伤的红 · 生命与攻击力 +' + count * 8 + '%');
       if (ids.has('empty_bed') && Number.isInteger(space)) notes.push('空床 · ' + (space-count >= 4 ? '部署费用 −6' : '空位不足 4 个'));
     }

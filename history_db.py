@@ -185,7 +185,8 @@ def keep(row,keys):
 def snapshot(raw):
     # Allowlist planner state. No image, memory address, session string or application config.
     st=keep(raw,'schemaVersion difficulty squadId layer current currentConfirmed ap goal relicIds riskMode huntPolicy endingId civilization constraints endingProgress exited nextLayerApDelta')
-    st['resource']=keep(raw.get('resource') or {}, 'originium hope life huntCount collectibles')
+    st['resource']=keep(raw.get('resource') or {},
+                        'originium originiumKnown inventoryKnown saleValue hope life huntCount collectibles')
     # Display-only what-ifs and volatile timestamps must not produce extra observations.
     st['economy']={'prefer':(raw.get('economy') or {}).get('prefer') is True}
     for group,keys,limit in [

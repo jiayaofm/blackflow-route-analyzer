@@ -16,7 +16,7 @@
   <div class="brand">
     <span class="brand-mark">✦</span>
     <span class="brand-name">黑流树海路线分析器</span>
-    <span class="brand-ver" id="brand-ver">v0.5 · 规则核对版</span>
+    <span class="brand-ver" id="brand-ver" data-service="BlackflowRoute/0.5.1">v0.5.1 · 规则核对版</span>
   </div>
   <div class="topbar-right">
     <span id="status" class="status">就绪</span>
@@ -102,10 +102,10 @@
       <details class="resource-box">
         <summary>资源与移动道具</summary>
         <div class="grid-2">
-          <label class="field"><span class="field-label">源石锭（手填）</span><input id="r-originium" type="number" min="0" max="999" placeholder="未填写"></label>
-          <label class="field"><span class="field-label" id="sale-label">自然物总估价</span><input id="r-sale-value" type="number" min="0" max="99999" placeholder="未读取，可补填"></label>
+          <label class="field"><span class="field-label" id="originium-label">源石锭</span><input id="r-originium" type="number" min="0" max="999" placeholder="未读取，可补填"></label>
+          <label class="field"><span class="field-label" id="sale-label">可售自然物估价</span><input id="r-sale-value" type="number" min="0" max="99999" placeholder="未读取，可补填"></label>
         </div>
-        <p class="tiny muted">两项相加决定诡意行商权重。没有时填 0，留空待核。秘境行商不受影响。</p>
+        <p class="tiny muted">源石锭可校正，下次同步会更新。零件箱面板总估价含加工品，行商预算只加可售自然物。没有时填 0，留空待核。</p>
         <div class="grid-3">
           <label class="field"><span class="field-label">希望</span><input id="r-hope" type="number" min="0" max="999" value="0"></label>
           <label class="field"><span class="field-label">生命</span><input id="r-life" type="number" min="0" max="99" value="0"></label>
@@ -313,7 +313,7 @@
       <div id="prereq" class="prereq" hidden></div>
       <details id="economy" class="tiny">
         <summary>商店估价与同分排序</summary>
-        <p class="muted">在左栏「资源与移动道具」填写源石锭。自然物估价从零件箱合计，缺价时可补填总额。</p>
+        <p class="muted">读取当前局时同步源石锭，在左栏「资源与移动道具」可校正。缺价时只补填可售自然物的总估价。</p>
         <p class="muted">按到店时预计可用的源石锭分档，诡意行商低于 15 锭保留 20% 权重，15–29 锭保留 50%，30–44 锭保留 80%，45 锭起按全分。秘境行商始终按全分。</p>
         <label class="check"><input id="econ-prefer" type="checkbox">可执行路线同分时优先首店增量</label>
         <p class="muted">只比较首家已确认且未访问的行商。原有估价不算新增收益。下方填写到店前假设次数，仅试算，不改排序。</p>
@@ -498,15 +498,15 @@
   <div id="item-cards"></div>
   <footer>基础数值来自物品表。已导入栏显示本局快照。诡意行商按到店预算分档，手动试算的涨幅不计入推荐。变体共用基础图标。</footer>
 </dialog>
-<script src="items.js?v=20261215b"></script>
+<script src="items.js?v=20261216a"></script>
 <script src="markers.js?v=20261214c"></script>
 <script src="merge.js?v=20261214b"></script>
 <script src="calib.js"></script>
 <script src="run-state.js?v=20261215e"></script>
-<script src="memory.js?v=20261215i"></script>
-<script src="atlas.js?v=20261215i"></script>
+<script src="memory.js?v=20261216a"></script>
+<script src="atlas.js?v=20261216a"></script>
 <script src="itinerary.js?v=20261215i"></script>
-<script src="fog.js?v=20261215h"></script>
+<script src="fog.js?v=20261216a"></script>
 <dialog id="history-dialog" aria-labelledby="hist-title">
   <div class="row-between"><h2 id="hist-title">实战库与首步记录</h2><button class="btn btn-small" id="history-close">关闭</button></div>
   <div id="hist-stats"></div><p id="hist-replay"></p>
@@ -536,6 +536,6 @@
   </details>
 </dialog>
 <script src="history.js?v=20261215i"></script>
-<script src="app.js?v=20261215i"></script>
+<script src="app.js?v=20261216a"></script>
 </body>
 </html>

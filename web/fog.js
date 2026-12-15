@@ -13,6 +13,15 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
   const isFog=n=>n.knowledgeReason==='game-fog' && !n.revealed && n.existsConfirmed===true;
   const pins=new Map(), excluded=new Set();
   let snapshot=null, stamp='', focused='', seq=0, timer;
+  // A running older server can serve the new scripts but ignore markerRead.
+  // Only correct its display for a complete floor with explicit negatives.
+  function legacyNoRoamers(m,result){
+    if(result.roamerStatus || !result.types?.resident || !result.rows || m.nodes.length<2)return false;
+    const complete=m.memoryNodeCount==null ? result.template || result.complete :
+      m.memoryNodeCount===m.nodes.length && m.nodes.every(n=>n.source==='memory');
+    return complete && m.nodes.every(n=>(n.manualMarkers?.roamer ?? n.markerRead?.roamer)===false)
+      && Object.values(result.rows).some(row=>row.pool.includes('resident'));
+  }
   function paint(){
     grid.replaceChildren();
     choices.replaceChildren();
@@ -112,13 +121,28 @@ window.bindFogPanel = function (state, typeName, select, saveMap) {
       if(!response.ok) throw Error();
       const result=await response.json();
       if(token!==seq) return;
+      if(legacyNoRoamers(m,result)){
+        // A stale pin also constrained the other cells on the server. Re-solve
+        // once without it before showing any candidates.
+        const previous=pins.size;
+        for(const [id,t] of pins)if(t==='resident')pins.delete(id);
+        if(previous!==pins.size)return update();
+        const warning='旧版服务未处理流窜标记，请重启规划器以更新整层推算。';
+        result.notices.push(warning);
+        for(const row of Object.values(result.rows)){
+          if(row.candidates?.includes('resident') || row.byDistance?.includes('resident'))
+            row.residentNote='本层没有流窜“居民”，已排除居民据点。'+warning;
+          if(row.byDistance)row.byDistance=row.byDistance.filter(t=>t!=='resident');
+        }
+        seen.add('resident');
+      }
       // Also handle a running service that still returns unfiltered pools.
       if(seen.size && result.rows) {
         for(const row of Object.values(result.rows)) {
           row.pool=row.pool.filter(t=>!seen.has(t));
           row.base=row.pool.length;
           row.candidates=(row.candidates || []).filter(t=>!seen.has(t));
-          row.onlySeen=result.feasible && !row.candidates.length;
+          row.onlySeen=hideSeen.checked && result.feasible && !row.candidates.length;
         }
       }
       // Clearing the last roaming marker can invalidate a previously valid base.

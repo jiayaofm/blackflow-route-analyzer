@@ -35,10 +35,10 @@ function example(shop='shop_green') {
   const input=page.locator('#r-originium'), price=page.locator('#r-sale-value');
   const card=page.locator('#primary .econ-line');
   const natural={id:'rogue_6_scrap_G_09',kind:'goods',name:'板藤',value:10};
-  let session='first';
+  let session='first', originium, goods=[];
   await page.route('**/api/memory/snapshot',async route=>{
     const {nodes,edges,layer,ap,difficulty,current,currentVerified}=example();
-    await route.fulfill({json:{status:'ok',session,grade:16,goods:[],relics:[],sampledAt:new Date().toISOString(),
+    await route.fulfill({json:{status:'ok',session,grade:16,originium,goods,relics:[],sampledAt:new Date().toISOString(),
       map:{nodes,edges,layer,ap,difficulty,current,currentVerified,zoneId:'zone_4',zone:1004}}});
   });
   const read=async action=>{
@@ -97,11 +97,100 @@ function example(shop='shop_green') {
   assert.equal((await edit(price,'')).resource.saleValue,null);
   result=await read(()=>page.click('#mem-read'));
   assert.equal(result.resource.originium,5); // same session
+  assert.equal(result.resource.originiumSource,'manual');
+  assert.match(await page.innerText('#mem-result'),/重启规划器.*保留手填/);
   assert.equal(await price.inputValue(),'0');
   session='second';
   result=await read(()=>page.click('#mem-read'));
   assert.equal(result.resource.originiumKnown,false);
   assert.equal(await input.inputValue(),'');
+  assert.doesNotMatch(await page.innerText('#mem-result'),/重启规划器/);
+
+  const quick=()=>read(()=>page.click('#mem-read'));
+  const preview=async()=>{
+    await page.click('#mem-preview');
+    await page.getByRole('button',{name:'应用所选项'}).waitFor();
+  };
+  const apply=()=>read(()=>page.getByRole('button',{name:'应用所选项'}).click());
+  const cashLabel=page.locator('#originium-label');
+  goods=[natural];
+  originium=7;
+  result=await quick();
+  assert.equal(result.resource.originiumSource,'memory');
+  assert.equal(result.budget.funds,17);
+  assert.equal(result.budget.percent,50);
+  assert.match(await cashLabel.innerText(),/自动/);
+  assert.equal(await input.isEditable(),true);
+  assert.match(await page.innerText('#mem-saved'),/源石锭 7/);
+  result=await read(()=>page.reload());
+  await openResources();
+  assert.equal(result.resource.originiumSource,'memory');
+  originium=0;
+  result=await quick();
+  assert.match(await page.locator('#mem-result').textContent(),/源石锭 7 → 0/);
+  assert.equal(result.resource.originiumKnown,true);
+  assert.equal(result.budget.funds,10);
+  assert.equal(await input.inputValue(),'0');
+  originium=null;
+  result=await quick();
+  assert.equal(result.resource.originiumKnown,false);
+  assert.equal(result.resource.originiumSource,null);
+  assert.equal(result.budget.funds,null);
+  assert.equal(await input.inputValue(),'');
+  assert.match(await page.innerText('#mem-result'),/源石锭未读到/);
+  result=await read(()=>page.click('#mem-undo'));
+  assert.equal(result.resource.originiumSource,'memory');
+  assert.equal(await input.inputValue(),'0');
+  result=await edit(input,'21');
+  assert.equal(result.resource.originiumSource,'manual');
+  assert.match(await cashLabel.innerText(),/手填/);
+  assert.match(await page.innerText('#mem-saved'),/源石锭 21/);
+  result=await quick();
+  assert.equal(result.budget.funds,31);
+  assert.match(await page.innerText('#mem-result'),/保留手填/);
+
+  originium=6;
+  await preview();
+  assert.equal(await input.inputValue(),'21');
+  assert.match(await page.innerText('#mem-result'),/源石锭 6/);
+  await page.getByLabel('同步源石锭').uncheck();
+  result=await apply();
+  assert.equal(result.resource.originiumSource,'manual');
+  assert.equal(result.resource.originium,21);
+  // Synchronize only the balance. The network snapshot has no goods now.
+  goods=[];
+  await preview();
+  const controls=page.locator('#mem-result input[type=checkbox]');
+  for (const el of await controls.all()) if (await el.isEnabled()) await el.uncheck();
+  await page.getByLabel('同步源石锭').check();
+  result=await apply();
+  assert.equal(result.resource.originium,6);
+  assert.equal(result.resource.originiumSource,'memory');
+  assert.equal(result.budget.funds,16);
+  originium=1000;
+  result=await quick();
+  assert.equal(result.resource.originiumKnown,false);
+  assert.equal(result.budget.funds,null);
+  session='third'; originium=0;
+  result=await quick();
+  assert.equal(result.resource.originiumKnown,true);
+  assert.equal(result.resource.originiumSource,'memory');
+  assert.equal(result.budget.funds,0);
+  assert.equal(result.budget.percent,20);
+  // The parts panel also counts the movement item. Only natural goods are sellable.
+  const seed={kind:'goods',name:'种子',id:'rogue_6_scrap_G_01',value:2};
+  goods=[{...seed,key:'a1'},{...seed,key:'a2'},
+    {key:'m',kind:'move',name:'结构性原理',id:'rogue_6_scrap_M_11',value:1,remainingUses:3}];
+  result=await quick();
+  assert.match(await page.innerText('#sale-label'),/可售自然物/);
+  assert.match(await page.locator('#mem-saved .inv-benefits').textContent(),/总估价 5 .*可售自然物 4 锭/);
+  assert.equal(await price.inputValue(),'4');
+  assert.equal(result.budget.saleValue,4);
+  assert.equal(result.budget.funds,4);
+  originium=10;
+  result=await quick();
+  assert.equal(result.budget.funds,14);
+  assert.equal(result.budget.percent,20);
   result=await load({...example('shop_yellow'),resource:{originium:3},memoryGoods:[natural]});
   assert.ok(!result.budget);
   assert.doesNotMatch(await card.innerText(),/诡意行商|预计可用|预算待核/);
