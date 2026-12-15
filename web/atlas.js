@@ -19,6 +19,7 @@ window.MapAtlas=(()=>{
     emergency_help:'M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z',
     feather_view:'M5 27L22 10M8 24Q6 6 27 4l-1 10-7 2 4 2-6 5z',
     expedition:'M4 26L16 16 4 6m12 20 12-10L16 6',
+    winding_path:'M10 4a6 12 0 1 0 0 24M22 4a6 12 0 1 1 0 24M8 16h16m-5-5 5 5-5 5',
     lose_and_gain:'M16 4v22M6 10h20M7 10L2 21h10L7 10m18 0-5 11h10l-5-11M10 27h12',
     resident:'M5 25V12l5 5 6-12 6 12 5-5v13zM14 25v-4h4v4',
     boss_exit:'M5 6l7 5h8l7-5-3 12-8 10-8-10zM11 16l3 2m7-2-3 2',
@@ -26,7 +27,7 @@ window.MapAtlas=(()=>{
     destiny_point:'M16 3v5M16 24v5M3 16h5M24 16h5M10 6a12 12 0 1 0 12 0M9 23l4-10 10-4-4 10zM13 13l6 6',
     forest_empty:'M11 16a5 5 0 1 0 10 0 5 5 0 1 0-10 0'
   };
-  const tone=t=>({roamer:'#ffac83',fruit:'#b7ed76',combat_normal:'#dcb4ff',combat_elite:'#ff878f',unknown_fierce:'#ed9ace',unknown_sly:'#69f1eb',shop_yellow:'#ffcf67',dangerous_end:'#a4e283',dangerous_path:'#c4e693',wish_granted:'#97dcff',boss_exit:'#ff899d',resident:'#ffab81'}[t]||'#5fe8cf');
+  const tone=t=>({roamer:'#ffac83',fruit:'#b7ed76',winding_path:'#89d4ff',combat_normal:'#dcb4ff',combat_elite:'#ff878f',unknown_fierce:'#ed9ace',unknown_sly:'#69f1eb',shop_yellow:'#ffcf67',dangerous_end:'#a4e283',dangerous_path:'#c4e693',wish_granted:'#97dcff',boss_exit:'#ff899d',resident:'#ffab81'}[t]||'#5fe8cf');
   function icon(t){
     const svg=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path');
     svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('class','atlas-symbol');
@@ -274,7 +275,10 @@ window.MapAtlas=(()=>{
       if(d.policy)note(d.policy+' · '+(window.RunState.immune(m) ? '文明开化强化已免疫此方针' : d.policyEffect));
     }
     if(markers.active(n,'roamer'))note('流窜“居民”在此，可能拦路。移动后请重新读取位置。');
-    if(!hidden&&!n.ending4Prelude&&!n.ending2Entry&&entry(n.type)?.desc)note(entry(n.type).desc);
+    if(!hidden && n.type==='winding_path'){
+      const hint=target(active)?.dataset.tunnelHint;
+      note(hint || '密道配对待核，暂不按传送规划。');
+    } else if(!hidden&&!n.ending4Prelude&&!n.ending2Entry&&entry(n.type)?.desc)note(entry(n.type).desc);
     if(hidden&&!row)note(info?.unavailable || (info?'此格尚未确认是迷雾节点。':'正在计算候选…'));
     if(hidden&&row&&!info.feasible)note(info.reason);
     if(hidden&&row&&info.quotaNote)note(info.quotaNote);

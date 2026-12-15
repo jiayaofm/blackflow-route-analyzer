@@ -413,6 +413,13 @@ def normalize_state(raw: Mapping[str, Any], nodes_data: Optional[Mapping[str, An
         seen.add(node["id"])
         nodes.append(node)
 
+    # Old maps stored repeatable=False even for usable tunnels. Only a known
+    # pair can offer re-entry at the current location.
+    tunnels, _ = _tunnel_links(nodes)
+    for node in nodes:
+        if node["type"] == "winding_path":
+            node["repeatable"] = node["id"] in tunnels
+
     edges: List[Dict[str, Any]] = []
     edge_keys = set()
     for item in raw.get("edges") or []:
@@ -478,6 +485,8 @@ def normalize_state(raw: Mapping[str, Any], nodes_data: Optional[Mapping[str, An
         warn.append("state 含未支持字段，未参与计算也未静默保存：" + "、".join(unsupported))
 
     resource_raw = raw.get("resource") if isinstance(raw.get("resource"), Mapping) else {}
+    cash = resource_raw.get("originium")
+    sale = resource_raw.get("saleValue")
     civilization_raw = raw.get("civilization") if isinstance(raw.get("civilization"), Mapping) else {}
     tier = _civilization_tier(civilization_raw.get("tier"))
 
@@ -507,6 +516,10 @@ def normalize_state(raw: Mapping[str, Any], nodes_data: Optional[Mapping[str, An
         "endingLanding": raw.get("endingLanding") if isinstance(raw.get("endingLanding"), str) else None,
         "resource": {
             "originium": int(_clamp(_int(resource_raw.get("originium"), 0), 0, 999)),
+            "originiumKnown": (resource_raw.get("originiumKnown", True) is True and
+                                type(cash) is int and 0 <= cash <= 999),
+            "inventoryKnown": resource_raw.get("inventoryKnown", True) is True,
+            "saleValue": sale if type(sale) is int and 0 <= sale <= 99999 else None,
             "hope": int(_clamp(_int(resource_raw.get("hope"), 0), 0, 999)),
             "life": int(_clamp(_int(resource_raw.get("life"), 0), 0, 99)),
             "huntCount": int(_clamp(_int(resource_raw.get("huntCount"), 0), 0, 99)),
@@ -587,6 +600,22 @@ def legacy_map_to_state(payload: Mapping[str, Any], nodes_data: Optional[Mapping
 # ---------------------------------------------------------------------------
 
 
+def _tunnel_links(nodes: Iterable[Mapping[str, Any]]) -> Tuple[Dict[str, str], set[str]]:
+    """Return the unique pair or the confirmed entrances whose landing is unknown."""
+    ends = [n for n in nodes if n.get("type") == "winding_path"]
+    confirmed = {
+        n["id"] for n in ends
+        if n.get("revealed") and (n.get("confirmed") or n.get("locked"))
+        and n.get("existsConfirmed") is not False and not n.get("pendingResolution")
+        and n.get("typeStatus") in (None, "confirmed")
+        and n.get("knowledgeReason") in (None, "confirmed")
+    }
+    if len(ends) != 2 or len(confirmed) != 2:
+        return {}, confirmed
+    a, b = (n["id"] for n in ends)
+    return {a: b, b: a}, set()
+
+
 def build_graph(state: Mapping[str, Any]) -> Dict[str, Any]:
     nodes = {n["id"]: n for n in state.get("nodes") or []}
     adj: Dict[str, List[Dict[str, Any]]] = {nid: [] for nid in nodes}
@@ -604,7 +633,12 @@ def build_graph(state: Mapping[str, Any]) -> Dict[str, Any]:
         adj[b].append({"to": a, **meta})
     for nid in adj:
         adj[nid].sort(key=lambda e: e["to"])
-    return {"nodes": nodes, "adj": adj}
+    # Keep the physical roads intact. Teleportation is an effect of arrival.
+    tunnels, unpaired = _tunnel_links(nodes.values())
+    graph = {"nodes": nodes, "adj": adj, "tunnels": tunnels, "unpairedTunnels": unpaired}
+    if not tunnels and any(n.get("type") == "winding_path" for n in nodes.values()):
+        graph["tunnelWarning"] = "曲折密道未能唯一配对，暂不规划进入已确认的密道。请核对两端的位置和类型。"
+    return graph
 
 
 def is_edge_usable(edge: Mapping[str, Any]) -> bool:
@@ -654,10 +688,21 @@ def exit_kinds_present(graph: Mapping[str, Any], nodes_data: Optional[Mapping[st
     return sorted(kinds)
 
 
+def _walking_predecessors(graph, landing, blocked):
+    """Reverse a walk into an entrance, including paid re-entry from that entrance."""
+    entry = graph.get("tunnels", {}).get(landing, landing)
+    if entry in blocked or entry in graph.get("unpairedTunnels", ()):
+        return
+    if entry != landing:
+        yield entry, 1
+    for edge in graph["adj"].get(entry, ()):
+        if is_edge_usable(edge) and edge["to"] not in blocked:
+            yield edge["to"], edge["cells"]
+
+
 def walking_distances(graph: Mapping[str, Any], sources: Iterable[str],
                       with_parents: bool = False, *, blocked=()):
-    """Shortest confirmed walks to a target. Other exits cannot be transit stops."""
-    """多源 Dijkstra：返回每个节点到最近源的格数；可选返回「朝源方向的下一跳」。"""
+    """多源逆向 Dijkstra，返回到最近目标的步行开销和每次行动后的落点。"""
     dist: Dict[str, int] = {}
     parent: Dict[str, Optional[str]] = {}
     heap: List[Tuple[int, str]] = []
@@ -670,13 +715,8 @@ def walking_distances(graph: Mapping[str, Any], sources: Iterable[str],
         cost, nid = heapq.heappop(heap)
         if cost > dist.get(nid, math.inf):
             continue
-        for edge in graph["adj"].get(nid, ()):
-            if not is_edge_usable(edge):
-                continue
-            nxt = edge["to"]
-            if nxt in blocked:
-                continue
-            ncost = cost + edge["cells"]
+        for nxt, cells in _walking_predecessors(graph, nid, blocked):
+            ncost = cost + cells
             if ncost < dist.get(nxt, math.inf):
                 dist[nxt] = ncost
                 parent[nxt] = nid
@@ -690,13 +730,14 @@ def exit_distances(graph: Mapping[str, Any], nodes_data: Optional[Mapping[str, A
                    kind: str = "any") -> Dict[str, int]:
     """只走已观测通路的、到最近出口的最短格数。"""
     targets = []
-    for nid in exit_nodes(graph, nodes_data):
+    exits = exit_nodes(graph, nodes_data)
+    for nid in exits:
         node_kind = exit_kind_of(node_entry(graph["nodes"][nid], nodes_data))
         if kind in ("any", None) or node_kind == kind:
             targets.append(nid)
     if not targets:
         return {}
-    return walking_distances(graph, targets)
+    return walking_distances(graph, targets, blocked=set(exits).difference(targets))
 
 
 def reachable_exit(state: Mapping[str, Any], graph: Mapping[str, Any],
@@ -713,22 +754,30 @@ def reachable_exit(state: Mapping[str, Any], graph: Mapping[str, Any],
     if not targets:
         return {"known": False, "distance": None, "node": None, "kinds": []}
     dist, parent = walking_distances(graph, targets, with_parents=True,
-                                     blocked=set(exits).difference(targets) if target_ids is not None else ())
+                                     blocked=set(exits).difference(targets))
     current = state.get("current")
     best = dist.get(current) if current else None
     best_node = None
     path = []
+    teleports = []
+    tunnels = graph.get("tunnels", {})
     if best is not None:
         node = current
         path.append(node)
         while parent.get(node) is not None:
             node = parent[node]
+            if node in tunnels:
+                entry = tunnels[node]
+                if entry != path[-1]:
+                    path.append(entry)
+                teleports.append({"from": entry, "to": node})
             path.append(node)
         best_node = node
     return {
         "known": True,
         "distance": best,
         "node": best_node, "path": path,
+        **({"teleports": teleports} if teleports else {}),
         "kinds": exit_kinds_present(graph, nodes_data),
         "unreachable": best is None,
     }
@@ -769,10 +818,14 @@ def legal_actions(state: Mapping[str, Any], graph: Mapping[str, Any],
     if not current or current not in graph["nodes"] or state.get("exited"):
         return actions
     node = graph["nodes"][current]
-    if node.get("repeatable") and ap >= 1:
+    tunnels = graph.get("tunnels", {})
+    unpaired = graph.get("unpairedTunnels", ())
+    if current not in unpaired and (current in tunnels or node.get("repeatable")) and ap >= 1:
         actions.append({"kind": "reenter", "node": current, "cost": 1, "cells": 0})
+        if current in tunnels:
+            actions[-1]["teleportTo"] = tunnels[current]
     for edge in graph["adj"].get(current, ()):
-        if not is_edge_usable(edge):
+        if not is_edge_usable(edge) or edge["to"] in unpaired:
             continue
         cost = edge["cells"]
         if cost > ap:
@@ -781,6 +834,8 @@ def legal_actions(state: Mapping[str, Any], graph: Mapping[str, Any],
         is_exit = _is_confirmed_exit(target, nodes_data)
         actions.append({"kind": "exit" if is_exit else "move", "from": current,
                         "to": edge["to"], "cost": cost, "cells": cost})
+        if edge["to"] in tunnels:
+            actions[-1]["teleportTo"] = tunnels[edge["to"]]
     actions.append({"kind": "stop", "cost": 0})
     return actions
 
@@ -815,22 +870,37 @@ def apply_action(state: Mapping[str, Any], action: Mapping[str, Any],
         effect.update({"cost": 0, "node": state.get("current")})
         return new_state, effect
 
+    tunnels, unpaired = _tunnel_links(nodes)
+
+    def settle_arrival(nid):
+        if nid in tunnels:
+            new_state["current"] = tunnels[nid]
+            effect["teleportTo"] = tunnels[nid]
+            effect["events"].append({"type": "tunnelTeleport", "node": nid, "to": tunnels[nid]})
+
     if kind == "reenter":
         nid = str(action.get("node"))
         node = by_id.get(nid)
-        if node is None or not node.get("repeatable"):
+        if (nid != state.get("current") or node is None or nid in unpaired
+                or not (node.get("repeatable") or nid in tunnels)):
             raise RulesError("原地再入只允许对可重复节点使用")
         if ap_before < 1:
             raise RulesError("行动力不足")
         new_state["ap"] = settlement_ap(ap_before, 1, 0)
-        effect.update({"cost": 1, "node": nid, "firstClear": False, "reentry": True,
+        effect.update({"cost": 1, "node": nid, "apAfter": new_state["ap"],
+                       "firstClear": False, "reentry": True,
                        "repeatable": True})
+        if nid in tunnels:
+            node["completed"] = True
+            settle_arrival(nid)
         return new_state, effect
 
     nid = str(action.get("to"))
     node = by_id.get(nid)
     if node is None:
         raise RulesError("目标节点不存在")
+    if nid in unpaired:
+        raise RulesError("曲折密道的落点未确认，无法结算传送")
     if kind == "exit" and not _is_confirmed_exit(node, nodes_data):
         raise RulesError("出口未由用户确认/锁定，不能离层（reviewed 出口只能按 move 处理）")
     current = new_state.get("current")
@@ -842,6 +912,8 @@ def apply_action(state: Mapping[str, Any], action: Mapping[str, Any],
     if matched_edge is not None and not is_edge_usable(matched_edge):
         raise RulesError("通路结构或步数未确认，不能执行")
     cost = int(action.get("cost") or 0)
+    if nid in tunnels and (matched_edge is None or cost != matched_edge.get("cells")):
+        raise RulesError("步行进入曲折密道需按已确认通路的步数结算")
     if cost <= 0 or cost > ap_before:
         raise RulesError("行动力不足")
 
@@ -872,6 +944,7 @@ def apply_action(state: Mapping[str, Any], action: Mapping[str, Any],
     node["completed"] = True
     effect.update({"reentry": was_completed, "repeatable": bool(node.get("repeatable")),
                    "wasCompleted": was_completed, "exitKind": None, "exited": False})
+    settle_arrival(nid)
     return new_state, effect
 
 

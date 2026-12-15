@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "layer": 3,
+  "ap": 3,
+  "current": "m0",
+  "currentConfirmed": true,
+  "currentVerified": true,
+  "difficulty": 16,
+  "riskMode": "conservative",
+  "huntPolicy": {
+    "mode": "avoid"
+  },
+  "comboReserve": false,
+  "goal": {
+    "requireExit": true
+  },
+  "resource": {
+    "originium": 10,
+    "originiumKnown": true,
+    "inventoryKnown": true
+  },
+  "memoryGoods": [
+    {
+      "id": "rogue_6_scrap_G_09",
+      "key": "demo-vine",
+      "kind": "goods",
+      "name": "板藤",
+      "value": 5
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m0",
+      "type": "forest_empty",
+      "x": 0.09,
+      "y": 0.65,
+      "gridXY": [
+        0,
+        0
+      ],
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "typeVerified": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "current"
+    },
+    {
+      "id": "m100",
+      "type": "winding_path",
+      "x": 0.224,
+      "y": 0.65,
+      "gridXY": [
+        1,
+        0
+      ],
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "typeVerified": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m401",
+      "type": "winding_path",
+      "x": 0.626,
+      "y": 0.38,
+      "gridXY": [
+        4,
+        1
+      ],
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "typeVerified": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m501",
+      "type": "shop_green",
+      "x": 0.76,
+      "y": 0.38,
+      "gridXY": [
+        5,
+        1
+      ],
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "typeVerified": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "m601",
+      "type": "boss_exit",
+      "x": 0.894,
+      "y": 0.38,
+      "gridXY": [
+        6,
+        1
+      ],
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "typeVerified": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    }
+  ],
+  "edges": [
+    {
+      "from": "m0",
+      "to": "m100",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m401",
+      "to": "m501",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    },
+    {
+      "from": "m501",
+      "to": "m601",
+      "cells": 1,
+      "observed": true,
+      "cellsKnown": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed"
+    }
+  ]
+}

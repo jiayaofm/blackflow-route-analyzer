@@ -18,7 +18,7 @@
     { "id": "safe_corner", "name": "安全的角落", "category": "utility", "color": "#5f9ea0", "repeatable": false, "desc": "休整点。" },
     { "id": "emergency_help", "name": "应急助力", "category": "utility", "color": "#6f9ac9", "repeatable": false, "desc": "应急补给。" },
     { "id": "feather_view", "name": "羽瞰点", "category": "utility", "color": "#7db6b1", "repeatable": false, "desc": "揭示周边地图。" },
-    { "id": "winding_path", "name": "曲折密道", "category": "utility", "color": "#8a8f6f", "repeatable": false, "desc": "绕路/机动节点。" },
+    { "id": "winding_path", "name": "曲折密道", "category": "utility", "color": "#8a8f6f", "repeatable": true, "desc": "两端配对。进入后传送至另一端，传送不额外消耗行动力。可再次进入。" },
     { "id": "destiny_point", "name": "命运所指", "category": "special", "color": "#b48bd0", "repeatable": false, "desc": "剧情/命运分支；与结局的关系未核实。" },
     { "id": "tree_hole", "name": "树洞", "category": "special", "color": "#5d8a4a", "repeatable": false, "desc": "树海特有点位。" },
     {

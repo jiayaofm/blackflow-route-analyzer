@@ -286,7 +286,7 @@
         const forms = moveForms(panel, snap.goods);
         if (panel.childElementCount) box.append(panel);
         if (forms.length) box.append(element('p', '剩余次数取自本局，范围和基础 AP 由规则表提供。展开可改，刷新后重新取值。', 'tiny muted'));
-        box.append(element('p', '预览模式保留手动核对。新图会重置本层约束和移动配置，跨局清除上局读取的库存。', 'tiny muted'));
+        box.append(element('p', '预览模式保留手动核对。新图会重置本层约束和移动配置，跨局清除上局库存、余额和手填估价。', 'tiny muted'));
         const commit = element('button', '应用所选项', 'btn btn-primary');
         commit.onclick = () => {
           if (version !== state.revision) { note.textContent = '地图已编辑，请重新读取。'; return; }
@@ -340,6 +340,9 @@
               next.memoryGoods = next.memoryRelics = next.memoryLimit = null;
               next.memoryRelicIds = [];
               next.resource.collectibles = 0;
+              next.resource.originiumKnown = false;
+              next.resource.originium = 0;
+              next.resource.saleValue = null;
             }
             next.memorySession = snap.session || null;
             Object.assign(next, map, {constraints:[], pendingNodes:[], pendingEdges:[], candidateEdges:[],

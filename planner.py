@@ -26,7 +26,7 @@ import rules
 import movement_rules as movement
 import item_effects
 import itinerary
-from economy import Portfolio
+from economy import Portfolio, Progress
 
 MAX_EXPANSIONS = 200_000
 MAX_ROUTE_CANDIDATES = 20_000
@@ -297,6 +297,7 @@ class SearchState:
     exited: bool = False
     uses: tuple = ()  # ((加工品名, 剩余次数), ...) 排序元组，随路线真实扣减
     spent_concepts: frozenset = frozenset()
+    market: Progress = Progress()
 
 
 def _empty_loop(candidate):
@@ -306,9 +307,9 @@ def _empty_loop(candidate):
         # Destruction by 祭日之契 also produces an inventory note, with no gain.
         if step["gain"] > 0 or step.get("apRefund"):
             visited.clear()
-        elif step["node"] in visited:
+        elif step.get("teleportTo", step["node"]) in visited:
             return True
-        visited.add(step["node"])
+        visited.add(step.get("teleportTo", step["node"]))
     return False
 
 
@@ -354,11 +355,15 @@ def _prayer_status(state):
 
 class Planner:
     def __init__(self, state, ctx: ScoringContext, graph, *, goal, max_expansions: int,
-                 warnings: List[str], inventory=()) -> None:
+                 warnings: List[str], inventory=(), portfolio=None) -> None:
         self.state = state
         self.ctx = ctx
         self.graph = graph
         self.nodes = graph["nodes"]
+        self.tunnels = graph.get("tunnels", {})
+        self.unpaired = graph.get("unpairedTunnels", set())
+        self.portfolio = portfolio or Portfolio(inventory, {}, state.get("resource"))
+        self.track_budget = self.portfolio.can_scale and any(n.get("type") == "shop_green" for n in self.nodes.values())
         self.goal = goal
         self.max_expansions = max(1000, int(max_expansions))
         self.warnings = warnings
@@ -638,6 +643,10 @@ class Planner:
             self.exit_kind[nid] = rules.exit_kind_of(entry) if self.is_exit[nid] else None
             self.exit_unconfirmed[nid] = bool(exit_candidate and not confirmed)
             self.repeatable[nid] = bool(node.get("repeatable"))
+            if nid in self.tunnels:
+                # Reusable transit has no first-visit reward or completion prerequisite.
+                self.repeatable[nid] = True
+                self.info_conditional[nid] = self.premise_node[nid] = False
             # The domain marker and the hidden battle subtype are independent.
             marked_eye = (exploration and source == "memory" and node.get("idealSource")
                           and not node.get("manualIdeal") and node["type"] == "unknown_fierce"
@@ -653,6 +662,8 @@ class Planner:
             else:
                 self.first_value[nid] = self.ctx.type_value(node.get("type"))
                 self.repeat_value[nid] = self.ctx.repeat_value(node.get("type"))
+            if nid in self.tunnels or nid in self.unpaired:
+                self.first_value[nid] = self.repeat_value[nid] = 0.0
             if self.is_exit[nid]:
                 self.exit_reward[nid] = self._exit_reward(entry)
 
@@ -704,7 +715,7 @@ class Planner:
             ids = self.nodes
         out: List[str] = []
         for nid in ids:
-            if nid == st.current:
+            if nid == st.current or nid in self.unpaired:
                 continue
             if final_target and nid != final_target and not (item.get("rule") and nid == via):
                 continue
@@ -746,7 +757,7 @@ class Planner:
             if edge["cells"] > st.ap:
                 continue
             target = edge["to"]
-            if self._other_story(st, target):
+            if target in self.unpaired or self._other_story(st, target):
                 continue
             out.append({"kind": "exit" if self.is_exit.get(target) else "move",
                         "to": target, "cost": edge["cells"]})
@@ -780,10 +791,14 @@ class Planner:
     def _apply(self, st: SearchState, action: Mapping[str, Any]) -> Tuple[SearchState, float, Dict[str, Any]]:
         if action["kind"] == "reenter":
             nid = action["node"]
+            if nid in self.tunnels:
+                nxt, gain, step = self._enter_node(st, nid, 1, reenter=True)
+                step["kind"] = "reenter"
+                return nxt, gain, step
             gain = self.repeat_value.get(nid, 0.0) if self.repeatable.get(nid) else 0.0
             premise = self._premise_for(nid)
             premises = [premise] if premise else []
-            return SearchState(st.current, st.ap - 1, st.completed, False, st.uses, st.spent_concepts), gain, {
+            return SearchState(st.current, st.ap - 1, st.completed, False, st.uses, st.spent_concepts, st.market), gain, {
                 "kind": "reenter", "node": nid, "cost": 1, "gain": gain, "apRefund": 0,
                 "events": [], "premises": premises, "premiseUnknown": bool(premises),
                 "exploration": False}
@@ -799,12 +814,13 @@ class Planner:
             if self.is_exit.get(target):
                 new_state, gain, effect = self._apply(st, {"kind":"exit", "to":target, "cost":cost})
             else:
-                new_state, gain, effect = self._enter_node(st, target, cost)
+                new_state, gain, effect = self._enter_node(st, target, cost, item_id=item.get("id"))
             rule = item.get("rule")
             if rule and rule.scope == "remote" and not new_state.exited:
                 ap = rules.settlement_ap(new_state.ap, 0, 3)
                 refund = ap - new_state.ap
-                new_state = SearchState(target, ap, new_state.completed, False, new_state.uses, st.spent_concepts)
+                new_state = SearchState(new_state.current, ap, new_state.completed, False, new_state.uses,
+                                        st.spent_concepts, new_state.market)
                 effect["apRefund"] += refund
                 effect["events"].append({"type": "itemRefund", "node": target, "apRefund": refund})
             effect["inventoryNotes"] = item_effects.movement_notes(item, remaining, self.state.get("relicIds", []))
@@ -835,7 +851,7 @@ class Planner:
                                else "使用加工品：保留代价继续参与比较，高收益靠净增益胜出"),
             })
             return (SearchState(new_state.current, new_state.ap, new_state.completed,
-                                new_state.exited, new_uses, spent),
+                                new_state.exited, new_uses, spent, new_state.market),
                     gain - keep_cost, effect)
 
         cost = int(action["cost"])
@@ -863,7 +879,7 @@ class Planner:
                     "type": "unconfirmedExit", "node": target,
                     "reason": "出口类型未确认：离层与出口奖励是条件结果",
                 })
-            return SearchState(target, st.ap - cost, st.completed, True, st.uses, st.spent_concepts), gain, {
+            return SearchState(target, st.ap - cost, st.completed, True, st.uses, st.spent_concepts, st.market), gain, {
                 "kind": "exit", "node": target, "cost": cost, "gain": gain, "apRefund": 0,
                 "events": events, "exitKind": self.exit_kind.get(target), "exitReward": reward,
                 "premises": premises, "premiseUnknown": bool(premises),
@@ -871,8 +887,17 @@ class Planner:
 
         return self._enter_node(st, target, cost)
 
-    def _enter_node(self, st: SearchState, target: str, cost: int) -> Tuple[SearchState, float, Dict[str, Any]]:
-        was_completed = target in st.completed
+    def _market_after(self, st, target, item_id):
+        """Use the same arrival budget for search ordering and actual scoring."""
+        typ = self.nodes[target]["type"] if self.confirmed[target] and not self.unknown_node[target] else None
+        visiting = target not in st.completed
+        fresh = visiting and self.completion_status[target] == "not-started"
+        market = st.market.advance(typ, fresh, item_id == "rogue_6_scrap_M_10")
+        budget = self.portfolio.green_budget(market) if typ == "shop_green" and visiting else None
+        return market, budget
+
+    def _enter_node(self, st: SearchState, target: str, cost: int, *, item_id=None, reenter=False) -> Tuple[SearchState, float, Dict[str, Any]]:
+        was_completed = reenter or target in st.completed
         if was_completed:
             gain = self.repeat_value.get(target, 0.0) if self.repeatable.get(target) else 0.0
             refund = 0
@@ -909,12 +934,24 @@ class Planner:
                 "type": "unconfirmedExit", "node": target,
                 "reason": "出口标识仅 reviewed、未用户确认：AP0 只能按未离层/hunt 条件推演",
             })
+        market = st.market
+        budget = None
+        if self.track_budget and not reenter:
+            market, budget = self._market_after(st, target, item_id)
+            if budget:
+                gain *= budget["percent"] / 100
         ap_after = rules.settlement_ap(st.ap, cost, refund)
-        return (SearchState(target, ap_after, st.completed | {target}, False, st.uses, st.spent_concepts), gain,
-                {"kind": "move", "node": target, "cost": cost, "gain": gain,
-                 "apRefund": refund, "events": events, "firstClear": not was_completed,
-                 "premises": premises, "premiseUnknown": bool(premises),
-                 "exploration": bool(self.exploration_node.get(target))})
+        step = {"kind": "move", "node": target, "cost": cost, "gain": gain,
+                "apRefund": refund, "events": events, "firstClear": not was_completed,
+                "premises": premises, "premiseUnknown": bool(premises),
+                "exploration": bool(self.exploration_node.get(target))}
+        if budget:
+            step["greenBudget"] = budget
+        landing = self.tunnels.get(target, target)
+        if landing != target:
+            step["teleportTo"] = landing
+            events.append({"type":"tunnelTeleport","node":target,"to":landing})
+        return SearchState(landing, ap_after, st.completed | {target}, False, st.uses, st.spent_concepts, market), gain, step
 
     def _record(self, st: SearchState, score: float, path, steps, events) -> None:
         if not st.exited and not steps:
@@ -991,8 +1028,12 @@ class Planner:
                 target = move.get("to") or move.get("node")
                 fresh = target not in st.completed
                 gain = self.first_value.get(target, 0) if fresh else 0
-                gain += move.get("conceptBonus", 0)
                 item = self.configured_items.get(move.get("item"))
+                if fresh and self.track_budget and self.nodes[target]["type"] == "shop_green":
+                    _, budget = self._market_after(st, target, (item or {}).get("id"))
+                    if budget:
+                        gain *= budget["percent"] / 100
+                gain += move.get("conceptBonus", 0)
                 # Try confirmed exits before deep detours, then fresh confirmed
                 # nodes. An early branch through fog otherwise consumes most of
                 # the search budget before even one known exit is considered.
@@ -1012,7 +1053,7 @@ class Planner:
             distances = self.sand_distances if seek_sand else self.prayer_distances
             def approach(move):
                 nid = move.get("to") or move.get("node")
-                remaining = distances.get(nid, float("inf"))
+                remaining = distances.get(self.tunnels.get(nid, nid), float("inf"))
                 return (nid not in self.prayer_targets, self.premise_node[nid],
                         remaining > st.ap - move["cost"], remaining,
                         self.prayer_distances.get(nid, float("inf")), move["kind"] == "item")
@@ -1026,7 +1067,7 @@ class Planner:
                     and not effect.get("inventoryNotes") and not effect.get("apRefund")
                     and "satiate" not in self.state.get("relicIds", [])):
                 effect["walkEquivalent"] = True
-            yield (new_st, score + gain, path + [effect["node"]],
+            yield (new_st, score + gain, path + [new_st.current],
                    steps + [{**effect, "apBefore": st.ap, "apAfter": new_st.ap}],
                    events + effect.get("events", []))
 
@@ -1243,10 +1284,12 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
     state["goal"] = goal
 
     graph = rules.build_graph(state)
+    if graph.get("tunnelWarning"):
+        warnings.append(graph["tunnelWarning"])
     nodes = graph["nodes"]
     inventory = raw_state.get("ownedParts")
     inventory = inventory[:512] if isinstance(inventory,list) else []
-    portfolio = Portfolio(inventory, raw_state.get("economy"))
+    portfolio = Portfolio(inventory, raw_state.get("economy"), state.get("resource"))
     current = state.get("current")
 
     pending_nodes = state.get("pendingNodes") or []
@@ -1315,6 +1358,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                          if n.get("knowledgeReason") == "template-inferred"]
     completion_unknown = [nid for nid, n in nodes.items()
                           if n.get("completionStatus") == "unknown"
+                          and nid not in graph.get("tunnels", {})
                           and not n.get("completed")]
     if uncertain:
         warnings.append(f"存在 {len(uncertain)} 个未确认的识别节点；未确认前结果仅供参考。")
@@ -1383,11 +1427,11 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
         warnings.append("当前位置未确认：不输出可执行推荐。请先在界面上确认当前位置。")
     else:
         planner = Planner(state, ctx, graph, goal=goal, max_expansions=max_expansions,
-                          warnings=warnings, inventory=inventory)
+                          warnings=warnings, inventory=inventory, portfolio=portfolio)
         if planner.auto_landing and not derived_ap:
             def segment(steps):
                 ap_left = steps[-1]["apAfter"]
-                return dict(path=[current, *(s["node"] for s in steps)], steps=list(steps),
+                return dict(path=[current, *(s.get("teleportTo", s["node"]) for s in steps)], steps=list(steps),
                             score=sum(s["gain"] - s.get("keepCost", 0) for s in steps),
                             apLeft=ap_left, exited=False, endKind="idle" if ap_left else "hunt",
                             premiseUnknown=any(s.get("premiseUnknown") for s in steps),
@@ -1519,6 +1563,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
             entry = ctx.types.get(node.get("type"))
             steps_out.append({
                 "nodeId": s["node"], "typeId": node.get("type"),
+                **{k:s[k] for k in ("teleportTo","greenBudget") if k in s},
                 "name": str((entry or {}).get("name") or ("未知" if not node.get("revealed") else node.get("type"))),
                 "kind": s["kind"], "cost": s["cost"], "value": _round(s["gain"]),
                 "mode": s.get("mode") or s["kind"],
@@ -1743,7 +1788,9 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
             "squadName": (ctx.squad or {}).get("name"),
             "endingId": (ctx.ending or {}).get("id"),
             "goal": goal,
+            "tunnels": graph.get("tunnels", {}),
             "exit": {"known": bool(exit_info.get("known")), "kinds": exit_info.get("kinds") or [],
+                     "teleports": exit_info.get("teleports", []) if state.get("currentConfirmed") else [],
                      "distance": exit_info.get("distance"), "node": exit_info.get("node"),
                      "path": exit_info.get("path", []) if state.get("currentConfirmed") else [],
                      "unreachable": bool(exit_info.get("unreachable"))},
@@ -1852,6 +1899,8 @@ def _route_brief_summary(cand: Mapping[str, Any]) -> Dict[str, Any]:
     used = [s for s in steps if s.get("mode") == "item" or s.get("item")]
     return {
         "nodes": list(cand.get("path") or []),
+        **({"steps": [{"nodeId":s["node"],"teleportTo":s.get("teleportTo")} for s in steps]}
+           if any("teleportTo" in s for s in steps) else {}),
         "score": _round(cand.get("score")),
         "routeClass": cand.get("routeClass"),
         "apLeft": cand.get("apLeft"),
@@ -1972,6 +2021,7 @@ def _brief(route: Mapping[str, Any]) -> Dict[str, Any]:
     first = (route.get("steps") or [{}])[0]
     return {
         "nodeId": first.get("nodeId"),
+        **{k:first[k] for k in ("teleportTo","greenBudget") if k in first},
         "kind": first.get("kind"),
         "mode": first.get("mode") or first.get("kind"),
         "item": first.get("item"),
@@ -2015,6 +2065,8 @@ def _reason(cand: Mapping[str, Any], state, nodes, ctx: ScoringContext) -> str:
     entry = ctx.types.get(node.get("type"))
     name = str((entry or {}).get("name") or ("未知" if not node.get("revealed") else node.get("type")))
     parts = [f"进入「{name}」{first['gain']:+.1f}（{first['cost']} AP）"]
+    if first.get("teleportTo"):
+        parts.append(f" 从 {first['node']} 传送至 {first['teleportTo']}")
     if first.get("item"):
         parts.insert(0, f"使用「{first['item']}」")
     if first.get("conceptBonus"):
@@ -2022,7 +2074,8 @@ def _reason(cand: Mapping[str, Any], state, nodes, ctx: ScoringContext) -> str:
     if first.get("apRefund"):
         parts.append(f"；返还 +{first['apRefund']} AP")
     if len(steps) > 1:
-        tail = " → ".join(_node_name(nodes, ctx, s["node"]) for s in steps[1:4])
+        tail = " → ".join((f"密道 {s['node']} 传送至 {s['teleportTo']}" if s.get("teleportTo")
+                           else _node_name(nodes, ctx, s["node"])) for s in steps[1:4])
         more = "…" if len(steps) > 4 else ""
         parts.append(f"；后续 {len(steps) - 1} 步：{tail}{more}")
     if cand.get("endKind") == "exit":

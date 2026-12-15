@@ -15,8 +15,23 @@ window.bindHistory = function(getPayload,getPlan,getRelics,replan,esc) {
     if(!e)return '';
     const lines=e.lines.map(x=>esc(x.name)+' ×'+x.count+'　'+x.initial+' → '+x.estimate+(x.scenarioGain?'　试算 +'+x.scenarioGain:'')+(x.missing?'（缺价 '+x.missing+' 件）':''));
     const title=e.shop?'首店 '+esc(e.shop):'未到可核实的新店';
-    return '<details class="econ-line"><summary>'+title+' · 估价 '+e.initial+' → '+e.estimate+
+    const b=e.greenBudget;
+    let budget='';
+    if(b) {
+      if(b.funds==null) {
+        const missing=[b.cash==null?'源石锭':'',b.saleValue==null?'自然物总估价':''].filter(Boolean);
+        budget='预算待核 · 诡意行商暂不降权';
+        lines.unshift('请在左栏「资源与移动道具」补填'+(missing.join('和') || '余额和估价')+'。没有时填 0。');
+      } else {
+        budget='预计可用 '+esc(b.funds)+' 锭 · 诡意行商保留 '+esc(b.percent)+'%';
+        lines.unshift('源石锭 '+esc(b.cash)+' ＋ '+(b.manual?'手填自然物总估价 ':'到店自然物估价 ')+esc(b.saleValue)+
+          (b.bonus?' ＋ 触须 '+esc(b.bonus):'')+' ＝ '+esc(b.funds)+' 锭');
+      }
+    }
+    const value=b&&b.saleValue==null?'估价待核':b?.manual?'手填总估价 '+esc(b.saleValue):'估价 '+e.initial+' → '+e.estimate;
+    return '<details class="econ-line"><summary>'+title+' · '+value+
       (e.bonus?' · 触须 +'+e.bonus:'')+(e.scenarioGain?' · 另试算 +'+e.scenarioGain:'')+
+      (budget?'<br>'+budget:'')+
       '</summary>'+[...lines,...e.notes.map(esc),e.shop?'同分比较增量 '+signed(e.comparison)+' 锭（估价变化及触须）':'沿途估价仅展示，未计入同分排序',
         '假设不卖出或丢弃，缺价不计，随机变化和试算不计入排序。'].map(v=>'<div>'+v+'</div>').join('')+'</details>';
   }

@@ -35,7 +35,7 @@
     "safe_corner": { "baseValue": 5.5, "risk": 0.5, "layerScale": { "early": 1.1, "mid": 1.05, "late": 1.0 }, "basis": "personal-ranking", "samples": 0, "calibrated": false },
     "emergency_help": { "baseValue": 6.0, "risk": 1.0, "layerScale": { "early": 1.1, "mid": 1.05, "late": 0.95 }, "basis": "placeholder", "samples": 0, "calibrated": false },
     "feather_view": { "baseValue": 6.0, "risk": 0.5, "layerScale": { "early": 1.2, "mid": 1.0, "late": 0.9 }, "basis": "placeholder", "samples": 0, "calibrated": false },
-    "winding_path": { "baseValue": 5.0, "risk": 1.0, "layerScale": { "early": 1.0, "mid": 1.1, "late": 1.05 }, "basis": "placeholder", "samples": 0, "calibrated": false },
+    "winding_path": { "baseValue": 0.0, "risk": 0.0, "basis": "transit", "note": "价值由传送后可达的节点体现，不因往返密道额外加分。" },
     "destiny_point": { "baseValue": 6.5, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.05, "late": 1.1 }, "basis": "placeholder", "samples": 0, "calibrated": false },
     "tree_hole": { "baseValue": 7.5, "risk": 2.0, "layerScale": { "early": 1.0, "mid": 1.1, "late": 1.15 }, "basis": "placeholder", "samples": 0, "calibrated": false },
     "dangerous_end": {

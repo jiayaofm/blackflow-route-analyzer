@@ -1,10 +1,18 @@
 // Overlay and route card share step numbers. The map itself stays fully interactive.
 (() => {
   'use strict';
+  const tunnelInk = '#89d4ff';
   const tone = (step, alt) => alt ? 'trip-alt' : step.stage === 'after' ? 'trip-after' : 'trip-before';
   const rows = trip => (trip?.steps || []).map((step, i) => ({...step, order:i+1}));
   const different = (main, alt) => rows(alt).filter(s =>
-    !main.some(t => t.from === s.from && t.nodeId === s.nodeId));
+    !main.some(t => t.from === s.from && t.nodeId === s.nodeId && t.teleportTo === s.teleportTo));
+  // A tunnel is one action with two visual legs. Reentering while already on
+  // its mouth only needs the transfer leg, with its number at the entrance.
+  function legs(s) {
+    if (!s.teleportTo) return [s];
+    const via = {...s,from:s.nodeId,nodeId:s.teleportTo,item:null,transfer:true};
+    return s.from === s.nodeId ? [via] : [s,{...via,skipNumber:true}];
+  }
   const svg = (parent, tag, attrs, label) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -82,13 +90,18 @@
     const labels = svg(group,'g',{});
     const segments = [];
     for (const [steps,alt] of [[different(main,trip.alternative),true],[main,false]]) {
-      for (const s of steps) {
+      for (const s of steps.flatMap(legs)) {
         const a = points.get(s.from), b = points.get(s.nodeId);
         if (!a || !b || (a.x===b.x && a.y===b.y)) continue;
-        const d = curve(a,b,!!s.item,blocked);
+        const d = curve(a,b,!!s.item || s.transfer,blocked);
         const part = svg(lines,'g',{class:tone(s,alt),'data-from':s.from,'data-to':s.nodeId});
         svg(part,'path',{class:'trip-under',d});
         const path = svg(part,'path',{class:'trip-line'+(s.item?' trip-jump':''),d});
+        if (s.transfer) {
+          part.classList.add('trip-transfer');
+          part.style.setProperty('--trip-ink',tunnelInk);
+          path.style.strokeDasharray='7 6';
+        }
         const len = path.getTotalLength();
         // Move the arrow upstream if the name below its destination covers the tip.
         let tip = len*.55;
@@ -100,7 +113,7 @@
         const angle = Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI;
         svg(part,'path',{class:'trip-arrow',d:'M 2 0 L -11 -6 L -8 0 L -11 6 Z',
           transform:`translate(${p.x} ${p.y}) rotate(${angle})`});
-        segments.push({s,alt,path,len,b});
+        segments.push({s,alt,path,len,b:s.transfer?a:b});
       }
     }
 
@@ -109,11 +122,12 @@
       svg(g,'rect',{x:-w,y:-10,width:w*2,height:20,rx:10});
       svg(g,'text',{'text-anchor':'middle',y:4},text);
       boxes.push({x,y,w:w+2,h:12});
+      return g;
     }
     // Give primary step numbers priority over optional long-jump captions.
     segments.reverse();
     for (const {s,alt,b,path,len} of segments) {
-      if(alt && main.some(t=>t.nodeId===s.nodeId))continue;
+      if(s.skipNumber || (alt && main.some(t=>t.nodeId===s.nodeId)))continue;
       const w = s.order>9 ? 11 : 9, cls = tone(s,alt)+' trip-order';
       const text = String(s.order);
       const spots = [[-26,-24],[26,-24],[-32,0],[32,0],[0,-33],[-36,-15],[36,-15],
@@ -125,12 +139,14 @@
       badge(pos.x,pos.y,w,cls,text);
     }
     for (const {s,alt,path,len} of segments) {
-      if (!s.item || len<165 || alt) continue;
-      const width = 8+String(s.item).length*6;
+      if (!s.transfer && (!s.item || len<165 || alt)) continue;
+      const caption = s.transfer ? '密道传送' : s.item;
+      const width = 8+String(caption).length*6;
       for (const t of [.5,.4,.6,.3,.7]) {
         const p = path.getPointAtLength(len*t);
         if (blocked(p.x,p.y,width,11)) continue;
-        badge(p.x,p.y,width,tone(s,false)+' trip-caption',s.item);
+        const tag = badge(p.x,p.y,width,tone(s,alt)+' trip-caption',caption);
+        if(s.transfer) tag.style.setProperty('--trip-ink',tunnelInk);
         break;
       }
     }
@@ -149,12 +165,13 @@
     add(row,'span','trip-num',(alt?'备':'')+s.order);
     const dest = add(row,'div','trip-dest');
     add(dest,'strong','',s.name || '未知节点');
-    add(dest,'small','',alt ? s.from+' → '+s.nodeId : s.nodeId);
+    add(dest,'small','',(alt ? s.from+' → ' : '')+
+      (s.teleportTo ? '入口 '+s.nodeId+' → 传送至 '+s.teleportTo : s.nodeId));
     const role = Object.hasOwn(roles,s.role) && roles[s.role];
     if (role && role!==s.name) add(dest,'small','trip-role',role);
     if (s.fog) add(dest,'small','trip-fog','迷雾');
     if (s.conceptBonus) add(dest,'small','trip-role','概念体 +'+s.conceptBonus);
-    add(row,'span',s.item?'trip-item':'trip-walk',s.item || '步行');
+    add(row,'span',s.item?'trip-item':'trip-walk',s.item || (s.teleportTo && s.from===s.nodeId ? '再访' : '步行'));
     const ap = add(row,'div','trip-ap');
     add(ap,'span','',s.apAfter+' AP');
     add(ap,'small','',`消耗 ${s.cost}`+(s.apRefund>0?' / 返 '+s.apRefund:''));

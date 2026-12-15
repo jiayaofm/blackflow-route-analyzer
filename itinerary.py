@@ -52,6 +52,9 @@ def _options(p, st, eye, after):
     # At equal benefit keep a versatile two-cell jump for a later gap.
     moves.sort(key=lambda a: p.configured_items.get(a.get("item"), {}).get("carryRole") == "flex")
     for a in moves:
+        if a["kind"] == "reenter" and a["node"] in p.tunnels:
+            yield dict(a, to=a["node"])
+            continue
         if a["kind"] not in ("move", "item"):
             continue
         dest = a["to"]
@@ -83,8 +86,9 @@ def _output(route, start, entry, fourth, eye):
                           item=s.get("item"), cost=s["cost"], apAfter=s["apAfter"],
                           apRefund=s.get("apRefund", 0), fog=p.exploration_node[dest],
                           stage="after" if after else "before", role=role,
-                          conceptBonus=s.get("conceptBonus", 0), **{"from": ids[-1]}))
-        ids.append(dest)
+                          conceptBonus=s.get("conceptBonus", 0), **{"from": ids[-1]},
+                          **{k:s[k] for k in ("teleportTo","greenBudget") if k in s}))
+        ids.append(s.get("teleportTo", dest))
         after |= dest == fourth
     return dict(nodes=ids, steps=steps, apLeft=route.state.ap)
 
@@ -129,21 +133,22 @@ def project(planner, root, allowed):
             after = eng.auto_landing == "entry"
             for a in _options(eng, st, eye, after):
                 dest = a["to"]
-                fresh = dest not in st.completed
+                fresh = dest not in st.completed and a["kind"] != "reenter"
+                landing = eng.tunnels.get(dest, dest)
                 typ = p.nodes[dest]["type"]
                 if (dest == entry and not after) or (dest == eye and not after):
                     continue
-                if route.steps and dest == route.steps[-1]["origin"]:
+                if route.steps and landing == route.steps[-1]["origin"]:
                     continue
                 if fresh and dest in side_groups and side_groups[dest].intersection(st.completed):
                     continue
                 # One side encounter per island shop. Return diagonally to
                 # the prerequisite only if an actual movement item permits it.
-                wing = (not after and st.current in shops and dest in choices[st.current]
+                wing = (landing == dest and not after and st.current in shops and dest in choices[st.current]
                         and fresh and typ not in movement.SHOP)
                 if (wing and route.branch) or (st.current == route.branch and dest != fourth):
                     continue
-                if not fresh and a["kind"] == "item":
+                if not fresh and a["kind"] == "item" and dest not in eng.tunnels:
                     continue
                 nxt, gain, effect = eng._apply(st, a)
                 if nxt.ap <= 0 and dest != entry:
@@ -153,6 +158,8 @@ def project(planner, root, allowed):
                     engine, nxt = _on_pact(eng, nxt, entry, cache)
                 step = dict(effect, origin=st.current, apBefore=st.ap, apAfter=nxt.ap)
                 extra = weights.get(typ, 0) if fresh else 0
+                if typ == "shop_green" and "greenBudget" in effect:
+                    extra *= effect["greenBudget"]["percent"] / 100
                 if wing:
                     extra += weights.get("sideVisit", 0)
                 if fresh and typ == "shop_yellow":

@@ -42,6 +42,7 @@
     squad: $('#squad'),
     ending: $('#ending'),
     rOriginium: $('#r-originium'),
+    rSaleValue: $('#r-sale-value'),
     rHope: $('#r-hope'),
     rLife: $('#r-life'),
     rHunt: $('#r-hunt'),
@@ -264,7 +265,7 @@
       goal: { requireExit: true, exitKind: 'any' },
       current: null,
       currentConfirmed: false,
-      resource: { originium: 0, hope: 0, life: 0, huntCount: 0, collectibles: 0, goods: [] },
+      resource: { originium: 0, originiumKnown: false, saleValue: null, hope: 0, life: 0, huntCount: 0, collectibles: 0, goods: [] },
       nextLayerApDelta: 0,
       civilization: { tier: 'unknown', unlocked: true },
       observation: {},
@@ -392,9 +393,25 @@
     };
   }
 
+  function naturalSaleValue(items) {
+    if (!Array.isArray(items)) return null;
+    let total = 0;
+    for (const item of items) {
+      if (item?.kind !== 'goods' && !String(item?.id).startsWith('rogue_6_scrap_G_')) continue;
+      if (!Number.isInteger(item.value) || item.value < 0 || item.value > 999) return null;
+      total += item.value;
+    }
+    return total;
+  }
+
   function normalizeMap(raw) {
     const base = emptyMap();
     const src = raw && typeof raw === 'object' ? raw : {};
+    const cash = src.resource?.originium;
+    const sale = src.resource?.saleValue;
+    // Exported snapshots keep the minimal inventory under ownedParts.
+    const goods = Array.isArray(src.memoryGoods) ? src.memoryGoods :
+      src.resource?.inventoryKnown === true && Array.isArray(src.ownedParts) ? src.ownedParts : null;
     const map = {
       ...base,
       layer: clamp(int(src.layer, base.layer), 1, 7),
@@ -415,14 +432,17 @@
       memoryRelicIds: Array.isArray(src.memoryRelicIds) ? src.memoryRelicIds.map(String) : [],
       memoryRelics: Array.isArray(src.memoryRelics) ? src.memoryRelics : null,
       memoryLimit: Number.isInteger(src.memoryLimit) ? src.memoryLimit : null,
-      memoryGoods: Array.isArray(src.memoryGoods) ? src.memoryGoods : null,
+      memoryGoods: goods,
       memoryMoves: Array.isArray(src.memoryMoves) ? src.memoryMoves : [],
       relicIds: Array.isArray(src.relics || src.relicIds) ? (src.relics || src.relicIds).map(String) : [],
       goal: { requireExit: !(src.goal && src.goal.requireExit === false), exitKind: (src.goal && src.goal.exitKind) || 'any' },
       current: src.current ? String(src.current) : null,
       currentConfirmed: !!src.currentConfirmed,
       resource: {
-        originium: clamp(int((src.resource || {}).originium, 0), 0, 999),
+        originium: clamp(int(cash, 0), 0, 999),
+        // Older saves used 0 as a placeholder even before any input.
+        originiumKnown: Number.isInteger(cash) && cash >= 0 && (src.resource.originiumKnown ?? cash > 0) === true,
+        saleValue: naturalSaleValue(goods) === null && Number.isInteger(sale) && sale >= 0 ? clamp(sale,0,99999) : null,
         hope: clamp(int((src.resource || {}).hope, 0), 0, 999),
         life: clamp(int((src.resource || {}).life, 0), 0, 99),
         huntCount: clamp(int((src.resource || {}).huntCount, 0), 0, 99),
@@ -611,7 +631,12 @@
     els.huntMode.value = m.huntPolicy.mode;
     els.squad.value = m.squadId || '';
     els.ending.value = m.endingId || '';
-    els.rOriginium.value = String(m.resource.originium);
+    els.rOriginium.value = m.resource.originiumKnown ? String(m.resource.originium) : '';
+    const sale = naturalSaleValue(m.memoryGoods);
+    els.rSaleValue.readOnly = sale !== null;
+    els.rSaleValue.value = sale ?? m.resource.saleValue ?? '';
+    els.rSaleValue.placeholder = m.memoryGoods ? '缺价，补填总额' : '未读取，可补填';
+    $('#sale-label').textContent = sale !== null ? '自然物总估价（自动）' : '自然物总估价';
     els.rHope.value = String(m.resource.hope);
     els.rLife.value = String(m.resource.life);
     els.rHunt.value = String(m.resource.huntCount);
@@ -832,20 +857,36 @@
   // ------------------------------------------------------------------
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // The shortest path contains both ends of the tunnel. Fold the zero-cost
+  // crossing into the entrance step to match the main recommendation.
+  function tunnelPreview(exit) {
+    if (!exit?.teleports?.length) return null;
+    const nodes = exit.path, steps = [];
+    for (let i=1;i<nodes.length;i++) {
+      const from=nodes[i-1], to=nodes[i];
+      if (exit.teleports.some(t=>t.from===from && t.to===to)) {
+        if (!steps.length || steps.at(-1).teleportTo) steps.push({from,nodeId:from,stage:'after'});
+        steps.at(-1).teleportTo=to;
+      } else steps.push({from,nodeId:to,stage:'after'});
+    }
+    return {nodes,steps};
+  }
+
   function renderMap() {
     const m = state.map;
     els.layerEdges.innerHTML = '';
     els.layerNodes.innerHTML = '';
     const route = state.result?.primary;
-    let trip = state.exitOverlay ? null : state.result?.itinerary;
+    let trip = state.exitOverlay ? tunnelPreview(state.result?.meta?.exit) : state.result?.itinerary;
     // Reuse the numbered itinerary overlay so item jumps between disconnected
     // nodes do not disappear from the early ending route.
     if (!state.exitOverlay && !trip && route && (state.result.sandRoute?.status === 'planned' ||
-        state.result.prayerExit?.status === 'planned')) {
+        state.result.prayerExit?.status === 'planned' || route.steps?.some(s=>s.teleportTo))) {
       trip = {nodes:route.nodes, steps:route.steps.map((s,i)=>({...s,from:route.nodes[i]}))};
     }
     const primaryPath = trip ? [] : state.exitOverlay || state.result?.primary?.nodes || [];
     const highlight = new Set(trip?.nodes || primaryPath);
+    for (const step of trip?.steps || []) if (step.teleportTo) highlight.add(step.nodeId);
 
     // 实托邦范围：优先画模型给的边界折线；没有边界就只高亮受影响节点
     const domain = m.idealDomain;
@@ -891,7 +932,8 @@
       const g = document.createElementNS(SVG_NS, 'g');
       const classes = ['node'];
       if (tight && node.gridXY) classes.push('tight-grid');
-      const segment = trip?.steps.find(s => s.nodeId === node.id);
+      const segment = trip?.steps.find(s => s.nodeId === node.id) ||
+        trip?.steps.find(s => s.teleportTo === node.id);
       if (segment) classes.push(segment.stage === 'after' ? 'trip-after' : 'trip-before');
       else if (trip?.alternative?.nodes.includes(node.id)) classes.push('trip-alt');
       if (node.completed) classes.push('node-completed');
@@ -909,9 +951,14 @@
       g.dataset.id = node.id;
       g.dataset.kind = 'node';
       g.setAttribute('tabindex', '0');
-      if (node.source === 'memory') {
+      const tunnels = state.result?.meta?.tunnels;
+      const paired = tunnels && Object.hasOwn(tunnels,node.id) ? tunnels[node.id] : null;
+      const tunnelHint = segment?.teleportTo ? (segment.nodeId===node.id
+        ? '入口，传送至 '+segment.teleportTo : '落点，从 '+segment.nodeId+' 传送到此')
+        : paired ? '对端 '+paired+'，传送不另扣 AP' : '';
+      if (node.source === 'memory' || tunnelHint) {
         const tip = document.createElementNS(SVG_NS, 'title');
-        tip.textContent = node.id + ' · ' + (node.label || typeName(node.type));
+        tip.textContent = node.id + ' · ' + (node.label || typeName(node.type)) + (tunnelHint?' · '+tunnelHint:'');
         g.appendChild(tip);
       }
 
@@ -940,7 +987,8 @@
       label.textContent = node.unlabeledDot ? '' : (node.revealed ? shortName(node.type) : '?');
       g.appendChild(label);
       if(!node.unlabeledDot) window.MapAtlas.decorate(g,node,cx,cy);
-      g.setAttribute('aria-label',node.id+' '+(node.revealed ? typeName(node.type) : '未知节点'));
+      g.setAttribute('aria-label',node.id+' '+(node.revealed ? typeName(node.type) : '未知节点')+(tunnelHint?' · '+tunnelHint:''));
+      if (tunnelHint) g.dataset.tunnelHint=tunnelHint;
 
       const name = document.createElementNS(SVG_NS, 'text');
       name.setAttribute('x', cx); name.setAttribute('y', cy + 38);
@@ -972,6 +1020,20 @@
     return '<span class="badge">停在 ' + route.apLeft + ' AP</span>';
   }
 
+  function pathText(route) {
+    return (route.nodes || []).map((id,i,ids)=>{
+      const step = route.steps?.[i-1];
+      if (!step?.teleportTo) return id;
+      const entry = step.nodeId === ids[i-1] ? '再访' : step.nodeId;
+      return entry + ' ⇢ 传送至 ' + step.teleportTo;
+    }).join(' → ');
+  }
+
+  function tunnelLink(id,role) {
+    return '<button type="button" class="mem-target" data-target="'+esc(id)+
+      '" title="在地图上选中密道'+role+'">'+esc(id)+'</button>';
+  }
+
   let journal;
   function renderRouteCard(route, label, cls) {
     if (!route) return `<div class="empty muted small">${esc(label)}：暂无可达方案</div>`;
@@ -987,9 +1049,13 @@
         ?' · 指定结局落点':at?.ending2Clue?' · 二结局前置':at?.idealSource?' · 理想源':'';
       const mode = s.mode === 'item'
         ? `使用${esc(s.item || '加工品')}${s.usesBefore != null ? `（${s.usesBefore}→${s.usesAfter} 次）` : ''}`
-        : (s.mode === 'exit' || s.kind === 'exit') ? '离层' : (s.mode === 'reenter' ? '回走' : '步行');
+        : (s.mode === 'exit' || s.kind === 'exit') ? '离层' :
+          (s.mode === 'reenter' || s.kind === 'reenter') ? '原地再访' : '步行';
+      const location = s.teleportTo
+        ? '曲折密道入口 '+tunnelLink(s.nodeId,'入口')+' → 传送至 '+tunnelLink(s.teleportTo,'落点')
+        : `<span class="mono">${esc(s.nodeId)}</span> ${esc(s.name || s.typeId)}`;
       return `
-      <li><span class="mono">${esc(s.nodeId)}</span> ${esc(s.name || s.typeId)}${label} <span class="tag-mode">${mode}</span> <span class="muted">${route.rewardBasis !== 'confirmed' ? '~' : '+'}${Number(s.value).toFixed(2)} · ${s.cost} AP${s.keepCost?' · 保留代价 −'+esc(String(s.keepCost)):''}</span>${s.apRefund ? ` <span class="refund">返还 +${s.apRefund} AP</span>` : ''}${(s.inventoryNotes || []).map(note=>'<span class="item-effect">'+esc(note)+'</span>').join('')}</li>
+      <li>${location}${label} <span class="tag-mode">${mode}</span> <span class="muted">${route.rewardBasis !== 'confirmed' ? '~' : '+'}${Number(s.value).toFixed(2)} · ${s.cost} AP${s.keepCost?' · 保留代价 −'+esc(String(s.keepCost)):''}</span>${s.apRefund ? ` <span class="refund">返还 +${s.apRefund} AP</span>` : ''}${(s.inventoryNotes || []).map(note=>'<span class="item-effect">'+esc(note)+'</span>').join('')}</li>
     `;
     }).join('');
     const constraints = (route.constraints || []).filter((c) => c.status !== 'satisfied').map((c) => `<li class="tiny muted">约束 ${esc(c.id)}：${esc(c.status)}（${esc(c.evidence || '')}）</li>`).join('');
@@ -1050,12 +1116,13 @@
     const decisionText = { use: '主路线使用', keep: '主路线保留', conditional: '条件输出（不可执行推荐）', 'no-route': '无可执行动作' }[flight.decision] || flight.decision;
     const walk = flight.walkBest;
     const best = flight.itemBest;
-    const fmt = (r) => (r ? `${fmtScore(r.score)} · ${esc((r.nodes || []).join(' → '))}` : '无');
+    const fmt = (r) => (r ? `${fmtScore(r.score)} · ${esc(pathText(r))}` : '无');
     const itemUses = best && best.itemsUsed && best.itemsUsed.length
       ? best.itemsUsed.map((u) => `${u.item} ${u.before}→${u.after}`).join('；') : '未使用';
     const nextRows = (state.result && state.result.next || []).slice(0, 3).map((n) => {
-      const mode = n.mode === 'item' ? `使用${n.item || item.name}` : '步行';
-      return `<li>${esc(mode)} → <span class="mono">${esc(n.nodeId || '')}</span>（${n.cost} AP）</li>`;
+      const mode = n.mode === 'item' ? `使用${n.item || item.name}` : n.mode === 'reenter' ? '原地再访' : '步行';
+      const jump = n.teleportTo ? ' → 传送至 '+esc(n.teleportTo) : '';
+      return `<li>${esc(mode)} → <span class="mono">${esc(n.nodeId || '')}</span>${jump}（${n.cost} AP）</li>`;
     }).join('');
     els.flightBlock.hidden = false;
     const details = (flight.items || []).map(r => {
@@ -1100,10 +1167,13 @@
     const diff = meta.ap - info.distance;
     const budget = diff < 0 ? '差 ' + (-diff) + ' AP' : '余 ' + diff + ' AP';
     const line = document.createElement('strong');
-    line.textContent = '步行至' + typeName(goal.type) + ' · 最短 ' + info.distance + ' 格';
+    const transfers = (info.teleports || []).map(t=>t.from+' → 传送至 '+t.to);
+    line.textContent = (transfers.length ? '经密道至' : '步行至') + typeName(goal.type) + ' · 最短 ' +
+      info.distance + (transfers.length ? ' AP' : ' 格');
     const details = document.createElement('div');
     details.className = 'tiny muted';
-    details.textContent = '仅按格数计算，' + budget + (fog ? ' · 途经 ' + fog + ' 个迷雾点' : '') + ' · 未计事件与加工品';
+    details.textContent = (transfers.length ? transfers.join('，')+'，传送不另扣 AP · ' : '仅按格数计算，') +
+      budget + (fog ? ' · 途经 ' + fog + ' 个迷雾点' : '') + ' · 未计事件与加工品';
     const action = document.createElement('button');
     action.className = 'btn btn-small';
     action.textContent = '查看最短通路';
@@ -1194,7 +1264,7 @@
         <span class="route-rank">${i + 1}</span>
         <span class="route-score">${fmtScore(r.score)}</span>
         ${endBadge(r)}
-        <span class="route-nodes mono small">${(r.nodes || []).join(' → ')}</span>
+        <span class="route-nodes mono small" title="${esc(pathText(r))}">${esc(pathText(r))}</span>
       </div>`).join('') || '<div class="empty muted small">暂无路线</div>';
     const exploration = result.exploration || [];
     els.explorationBlock.hidden = exploration.length === 0;
@@ -1227,7 +1297,7 @@
       endingLanding: m.layer === 5 && eligibleLanding(nodeById(m.endingLanding)) ? m.endingLanding : null,
       squadId: m.squadId, endingId: m.endingId, relicIds: Array.from(new Set([...(m.relicIds || []), ...(m.memoryRelicIds || [])])),
       goal: m.goal, current: m.current, currentConfirmed: m.currentConfirmed,
-      resource: m.resource, civilization: m.civilization, observation: m.observation,
+      resource: {...m.resource, inventoryKnown:Array.isArray(m.memoryGoods)}, civilization: m.civilization, observation: m.observation,
       constraints: m.constraints || [], endingProgress: m.endingProgress || {},
       exited: !!m.exited, nextLayerApDelta: m.nextLayerApDelta || 0,
       revision: state.revision,
@@ -3348,7 +3418,7 @@
   // 事件绑定
   // ------------------------------------------------------------------
   function bindEvents() {
-    els.flightBody?.addEventListener('click', evt => {
+    $('.panel-right')?.addEventListener('click', evt => {
       const target = evt.target.closest('.mem-target');
       if (!target || !nodeById(target.dataset.target)) return;
       select({kind:'node', id:target.dataset.target});
@@ -3594,7 +3664,20 @@
       state.map.layer = layer;
       renderReserveControls();
     });
-    bindNumber(els.rOriginium, () => { state.map.resource.originium = clamp(int(els.rOriginium.value, 0), 0, 999); });
+    const readBudget = el => {
+      if (!Number.isFinite(el.valueAsNumber)) return null;
+      const value = clamp(Math.trunc(el.valueAsNumber), 0, Number(el.max));
+      el.value = String(value);
+      return value;
+    };
+    bindNumber(els.rOriginium, () => {
+      const value = readBudget(els.rOriginium);
+      state.map.resource.originiumKnown = value !== null;
+      state.map.resource.originium = value ?? 0;
+    });
+    bindNumber(els.rSaleValue, () => {
+      state.map.resource.saleValue = els.rSaleValue.readOnly ? null : readBudget(els.rSaleValue);
+    });
     bindNumber(els.rHope, () => { state.map.resource.hope = clamp(int(els.rHope.value, 0), 0, 999); });
     bindNumber(els.rLife, () => { state.map.resource.life = clamp(int(els.rLife.value, 0), 0, 99); });
     bindNumber(els.rHunt, () => { state.map.resource.huntCount = clamp(int(els.rHunt.value, 0), 0, 99); });
