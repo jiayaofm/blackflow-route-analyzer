@@ -230,6 +230,7 @@ def _post_json(url: str, payload: Dict[str, Any], api_key: str, timeout: float,
         with urlopen(req, timeout=timeout) as resp:
             raw = resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
+        exc.close()
         code = "auth" if exc.code in (401, 403) else "rate-limit" if exc.code == 429 else "upstream"
         raise VisionApiError(code, f"DeepSeek 返回 HTTP {exc.code}") from None
     except urllib.error.URLError as exc:

@@ -6,6 +6,7 @@ import json
 import math
 import os
 import unittest
+from pathlib import Path
 
 import mapfit
 import vision
@@ -46,12 +47,10 @@ class RealMapCleanTest(unittest.TestCase):
                                                       "real-map-user-1919x1079.png")), "缺少真实图")
     def test_reviewed_calibration_recall_and_small_circles(self):
         """用 agent 初标（非 frozen）做 calibration：15/17，四个小圆格点保留，边不造。"""
-        png = open(os.path.join(self.ROOT, "docs", "screenshots",
-                                "real-map-user-1919x1079.png"), "rb").read()
-        data = json.load(open(os.path.join(self.ROOT, "data", "nodes.json"), encoding="utf-8-sig"))
+        png = Path(self.ROOT, "docs", "screenshots", "real-map-user-1919x1079.png").read_bytes()
+        data = json.loads(Path(self.ROOT, "data", "nodes.json").read_bytes())
         res = vision.analyze(vision.decode_png(png), vision.palette_from_nodes(data))
-        ann = json.load(open(os.path.join(self.ROOT, "data", "annotations",
-                                          "real003-reviewed.json"), encoding="utf-8"))
+        ann = json.loads(Path(self.ROOT, "data", "annotations", "real003-reviewed.json").read_bytes())
         gt = [(n["xNorm"], n["yNorm"]) for n in ann["nodes"]]
         used = set()
         tp = 0
@@ -82,9 +81,8 @@ class RealMapCleanTest(unittest.TestCase):
     @unittest.skipUnless(os.path.isfile(os.path.join(ROOT, "docs", "screenshots",
                                                       "real-map-user-1919x1079.png")), "缺少真实图")
     def test_pointer_person_and_diagonal_removed(self):
-        png = open(os.path.join(self.ROOT, "docs", "screenshots",
-                                "real-map-user-1919x1079.png"), "rb").read()
-        data = json.load(open(os.path.join(self.ROOT, "data", "nodes.json"), encoding="utf-8-sig"))
+        png = Path(self.ROOT, "docs", "screenshots", "real-map-user-1919x1079.png").read_bytes()
+        data = json.loads(Path(self.ROOT, "data", "nodes.json").read_bytes())
         res = vision.analyze(vision.decode_png(png), vision.palette_from_nodes(data))
         self.assertGreaterEqual(len(res["nodes"]), 6)
         self.assertGreaterEqual(len(res["edges"]), 0)

@@ -60,13 +60,14 @@ window.bindHistory = function(getPayload,getPlan,getRelics,replan,esc) {
     const d=await api('summary',{});
     if(token!==seq)return;
     const n=d.count;
-    txt('hist-stats',n.run+' 组来源记录 · '+n.decision+' 个决策点 · '+n.prediction+' 份推荐 · '+n.actual+' 条实走首步');
+    txt('hist-stats','已建档 '+n.run+' 局 · '+n.decision+' 个决策点 · '+n.prediction+' 份推荐 · '+n.actual+' 条实走首步');
     txt('hist-replay',n.fog+' 格揭示 · '+n.shop+' 段商店 · '+n.trade+' 笔交易 · 卖出 '+d.totals.sold+' 锭 / 买入 '+d.totals.bought+' 锭');
     const draw=()=>{
       const manual=$('hist-kind').value==='manual';
       const pairs=manual?d.held:d.patterns;
-      txt('hist-source',manual?'实走首步 · 持有物品与落点':'录像与结算履历 · '+d.movementRuns+' 局 · '+n.movement+' 次加工品移动');
-      txt('hist-explain',manual?'仅统计补录且已确认落点类型的首步。每个决策、每类持有物品只计一次。按覆盖局数与次数显示前 100 对，不参与推荐。':'按有记录的加工品移动统计，同一局可有多次移动。道具限制会影响结果，不参与推荐。');
+      const sample=Number.isInteger(d.movementRuns)?d.movementRuns+' 局 · ':'';
+      txt('hist-source',manual?'实走首步 · 持有物品与落点':'移动样本 · '+sample+n.movement+' 次加工品移动');
+      txt('hist-explain',manual?'仅统计补录且已确认落点类型的首步。每个决策、每类持有物品只计一次。按覆盖局数与次数显示前 100 对，不参与推荐。':'只统计有加工品移动记录的对局，同一局的多段录像合并计数。道具的落点限制会影响频次，统计结果不参与路线评分。');
       txt('hist-column',manual?'持有物品':'使用加工品');
       $('hist-pairs').innerHTML=pairs.map(r=>'<tr>'+[r.item,r.target,r.runs,r.n+' / '+r.a,(100*r.support).toFixed(1)+'%',(100*r.confidence).toFixed(1)+'%',r.lift.toFixed(2)].map(x=>'<td>'+esc(String(x))+'</td>').join('')+'</tr>').join('');
       if(!pairs.length)$('hist-pairs').innerHTML='<tr><td colspan="7">暂无可用搭配。请保存含库存的推荐，再补录实走首步。</td></tr>';

@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -42,12 +43,12 @@ class NaturalSampleTest(unittest.TestCase):
     def test_capture_refuses_overwrite_and_preserves_raw(self):
         path = os.path.join(self.tmp.name, "snap.json")
         self.assertEqual(sample.capture(7, path), 0)
-        before = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        before = hashlib.sha256(Path(path).read_bytes()).hexdigest()
         with self.assertRaises(SystemExit):
             sample.capture(7, path)
-        after = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        after = hashlib.sha256(Path(path).read_bytes()).hexdigest()
         self.assertEqual(before, after)
-        self.assertEqual(json.load(open(path))["status"], "ok")
+        self.assertEqual(json.loads(Path(path).read_bytes())["status"], "ok")
 
     def test_diff_unknown_run_and_raw_preserved(self):
         before = os.path.join(self.tmp.name, "before.json")
@@ -57,26 +58,26 @@ class NaturalSampleTest(unittest.TestCase):
             json.dump(snap(entries=[entry("r_1", "id1")]), fh)
         with open(after, "w", encoding="utf-8") as fh:
             json.dump(snap(entries=[entry("r_1", "id1"), entry("r_2", "id2")]), fh)
-        raw_before = hashlib.sha256(open(before, "rb").read()).hexdigest()
-        raw_after = hashlib.sha256(open(after, "rb").read()).hexdigest()
+        raw_before = hashlib.sha256(Path(before).read_bytes()).hexdigest()
+        raw_after = hashlib.sha256(Path(after).read_bytes()).hexdigest()
         self.assertEqual(sample.diff(before, after, out), 0)
-        result = json.load(open(out))
+        result = json.loads(Path(out).read_bytes())
         self.assertTrue(result["comparable"])
         self.assertEqual(result["sameRun"], "unknown")
         self.assertEqual(len(result["added"]), 1)
         self.assertEqual(result["rawSnapshots"]["before"]["sha256"], raw_before)
         self.assertEqual(result["rawSnapshots"]["after"]["sha256"], raw_after)
-        self.assertEqual(hashlib.sha256(open(before, "rb").read()).hexdigest(),
+        self.assertEqual(hashlib.sha256(Path(before).read_bytes()).hexdigest(),
                          raw_before)
 
     def test_diff_different_pid_not_comparable(self):
         b = os.path.join(self.tmp.name, "b.json")
         a = os.path.join(self.tmp.name, "a.json")
         out = os.path.join(self.tmp.name, "d.json")
-        json.dump(snap(pid=7), open(b, "w"))
-        json.dump(snap(pid=8), open(a, "w"))
+        Path(b).write_text(json.dumps(snap(pid=7)), encoding="utf-8")
+        Path(a).write_text(json.dumps(snap(pid=8)), encoding="utf-8")
         sample.diff(b, a, out)
-        result = json.load(open(out))
+        result = json.loads(Path(out).read_bytes())
         self.assertFalse(result["comparable"])
         self.assertEqual(result["sameRun"], "different")
 

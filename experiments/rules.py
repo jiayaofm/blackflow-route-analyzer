@@ -30,11 +30,16 @@ def rules():
     return result
 
 
-if __name__ == "__main__":
+def write_rules(path):
     rows = rules()
-    with (ROOT / "rules.csv").open("w", encoding="utf-8-sig", newline="") as f:
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["道具A", "落点B", "共同出现次数", "涉及局数", "A次数", "B次数", "总次数",
                     "支持度", "置信度", "提升度", "道具编号", "落点编号"])
         w.writerows(rows)
-    print(f"已导出 {len(rows)} 种搭配，支持度和置信度以 0 到 1 的小数表示。")
+    return len(rows)
+
+
+if __name__ == "__main__":
+    count = write_rules(ROOT / "rules.csv")
+    print(f"已导出 {count} 种搭配，支持度和置信度以 0 到 1 的小数表示。")

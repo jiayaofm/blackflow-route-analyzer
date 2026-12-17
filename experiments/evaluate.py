@@ -1,7 +1,7 @@
 """已知移动道具，预测落点类型。按整局留一验证。仅使用 Python 3 标准库。
 
 与 moves.csv 放在同一目录，运行 python evaluate.py 重算 evaluation.json。
-可选更新样本：python evaluate.py --export <分析器项目根目录>
+可用 python evaluate.py --export <分析器项目根目录> 在 local/ 单独评估个人样本。
 导出仅以只读方式访问已有 SQLite 文件，不启动分析器，也不连接游戏。
 """
 
@@ -21,7 +21,7 @@ FIELDS = ("id", "run", "item_id", "item", "target_id", "target", "origin")
 TENTACLE = "rogue_6_scrap_M_10"
 
 
-def export_sample(project):
+def export_sample(project, destination):
     """只保留匿名局号、道具和落点类别，不导出源视频、账号、实时时间和原始局号。"""
     db_path = (project / "local-data" / "blackflow.sqlite3").resolve(strict=True)
     if any(Path(str(db_path) + suffix).exists() for suffix in ("-wal", "-journal", "-shm")):
@@ -42,7 +42,7 @@ def export_sample(project):
         raise ValueError("移动记录不完整，请先核查道具和落点类别。")
     aliases = {key: f"R{i:02d}" for i, key in enumerate(sorted({r[0] for r in rows}), 1)}
     source = {"settlement": "settlement", "replay": "replay"}
-    with SAMPLE.open("w", newline="", encoding="utf-8-sig") as stream:
+    with destination.open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.writer(stream)
         writer.writerow(FIELDS)
         for index, (run, item_id, item, target_id, origin) in enumerate(rows, 1):
@@ -50,8 +50,8 @@ def export_sample(project):
                              target_id, names[target_id], source.get(origin, "other")])
 
 
-def read_sample():
-    with SAMPLE.open(newline="", encoding="utf-8-sig") as stream:
+def read_sample(path=SAMPLE):
+    with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != list(FIELDS):
             raise ValueError("CSV 表头应为 " + ", ".join(FIELDS))
@@ -161,13 +161,17 @@ def evaluate(records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export", type=Path, metavar="项目根目录",
-                        help="先从分析器的只读数据库导出匿名 moves.csv，再重算")
+                        help="只读导出并评估个人样本，结果写入 local/")
     args = parser.parse_args()
+    sample, result = SAMPLE, RESULT
     if args.export:
-        export_sample(args.export)
-    stats = evaluate(read_sample())
-    RESULT.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"留一局验证，共 {len(stats['folds'])} 折，明细已写入 evaluation.json")
+        folder = ROOT / "local"
+        folder.mkdir(exist_ok=True)
+        sample, result = folder / SAMPLE.name, folder / RESULT.name
+        export_sample(args.export, sample)
+    stats = evaluate(read_sample(sample))
+    result.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"留一局验证，共 {len(stats['folds'])} 折，明细已写入 {result.relative_to(ROOT)}")
     for key in ("overall", "without_tentacles"):
         print(key, stats[key])
 

@@ -8,6 +8,7 @@ import os
 import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import capture_win as cw
@@ -213,8 +214,8 @@ class MapValidationTest(unittest.TestCase):
         import json
         import vision
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        png = open(os.path.join(root, "docs", "screenshots", "real-map-user-1919x1079.png"), "rb").read()
-        data = json.load(open(os.path.join(root, "data", "nodes.json"), encoding="utf-8-sig"))
+        png = Path(root, "docs", "screenshots", "real-map-user-1919x1079.png").read_bytes()
+        data = json.loads(Path(root, "data", "nodes.json").read_bytes())
         result = vision.analyze(vision.decode_png(png), vision.palette_from_nodes(data))
         self.assertGreaterEqual(len(result["nodes"]), 6, "真实图节点应 ≥6（草稿口径）")
         self.assertGreaterEqual(len(result["edges"]), 0, "真实图通路草稿可 0；不得造跨节点边")
@@ -246,8 +247,8 @@ class MapValidationTest(unittest.TestCase):
         import json
         import vision
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        png = open(os.path.join(root, "docs", "screenshots", "p2-capture-shop-2560x1440.png"), "rb").read()
-        data = json.load(open(os.path.join(root, "data", "nodes.json"), encoding="utf-8-sig"))
+        png = Path(root, "docs", "screenshots", "p2-capture-shop-2560x1440.png").read_bytes()
+        data = json.loads(Path(root, "data", "nodes.json").read_bytes())
         result = vision.analyze(vision.decode_png(png), vision.palette_from_nodes(data))
         kind, ev = server.classify_capture_result(result)
         self.assertEqual(kind, "screen-not-map")

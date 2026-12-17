@@ -28,7 +28,8 @@ def _section_names(markdown: str) -> List[str]:
 
 def load_templates(path: Optional[str] = None) -> List[Dict[str, Any]]:
     path = path or DEFAULT_TEMPLATE_PATH
-    data = json.load(open(path, encoding="utf-8-sig"))
+    with open(path, encoding="utf-8-sig") as stream:
+        data = json.load(stream)
     maps = data.get("maps") or []
     sec_names = _section_names(data.get("markdown", ""))
     # 每个 ### 标签对应 maps 中的一项，按顺序归入最近的 ## 小节

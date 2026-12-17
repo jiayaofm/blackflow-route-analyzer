@@ -79,9 +79,17 @@ class History(unittest.TestCase):
         self.assertEqual(a['totals'],dict(bought=729,sold=559))
         self.assertEqual(a['count'],dict(run=3,decision=8,actual=8,prediction=24,movement=29,shop=10,trade=143,fog=44))
         self.assertEqual(a['patterns'][0]['confidence'],.75)
+        self.assertEqual(a['movementRuns'],1)
         with h.connect() as db:
             self.assertFalse(db.execute('PRAGMA foreign_key_check').fetchall())
             self.assertEqual(db.execute("SELECT sum(ingots) FROM trade WHERE item_id='rogue_6_scrap_G_09'").fetchone()[0],268)
+
+    def test_count_only_distinct_runs_with_movement(self):
+        with h.connect() as db:
+            db.execute("INSERT INTO run(id,source,origin) VALUES ('extra','sample','replay')")
+            db.execute("INSERT INTO movement(run_id,seq,item_id,target_type) "
+                       "SELECT 'extra',seq,item_id,target_type FROM movement ORDER BY seq LIMIT 2")
+        self.assertEqual(h.summary()['movementRuns'],2)
 
     def test_separate_prediction_and_outcome(self):
         st=sample()

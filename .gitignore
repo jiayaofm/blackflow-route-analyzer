@@ -27,3 +27,9 @@ Thumbs.db
 /captures/
 /experiments/evaluation.json
 /experiments/rules.csv
+
+/experiments/holdout.json
+/experiments/comparison.json
+/experiments/分组评估.csv
+/experiments/逐局命中.csv
+/experiments/local/
