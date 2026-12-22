@@ -18,3 +18,19 @@
 #hist-review{margin-top:10px}
 #hist-stats{color:#afe6d8;margin-top:10px}
 #hist-source{font-weight:bold}
+
+
+.hist-settings{padding:10px 0;line-height:1.7}
+.hist-settings label{display:block;font-size:13px}
+#history-dialog #hist-context{border:1px solid #325758;background:#12272c}
+#history-dialog #hist-item{width:auto;max-width:100%;font-size:13px}
+#hist-context .row-between{gap:8px;flex-wrap:wrap}
+#hist-context-label{color:#a6f1de}
+.hist-criteria{font-size:13px;color:#91dcca;border-top:1px solid #2e494e;margin-top:10px;padding:9px 0 4px}
+.hist-rank{display:grid;grid-template-columns:9em minmax(25px,1fr) 10em;gap:12px;align-items:center;padding:3px 0}
+.hist-rank meter{width:100%;height:12px;accent-color:#52d8bd}
+.hist-rank meter::-webkit-meter-bar{background:#263f48;border:0}
+.hist-rank meter::-webkit-meter-optimum-value{background:#52d8bd}
+.hist-rank span:last-child{color:#d2ebea;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+#hist-context summary{font-size:12px}
+@media(max-width:560px){.hist-rank{font-size:12px;grid-template-columns:1fr auto}.hist-rank meter{display:none}}

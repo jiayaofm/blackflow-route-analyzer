@@ -31,6 +31,7 @@ RULES = {f"rogue_6_scrap_M_{i:02d}": rule for i, rule in enumerate((
 
 NO_ROUTE = {"random", "convert"}
 BIG_FLIGHT = "rogue_6_scrap_M_11"
+WHISTLE = "rogue_6_scrap_M_15"
 
 # Inventory roles do not change the movement scopes or AP costs above.
 # The air cushion can fill either support role, but each charge counts once.
@@ -88,15 +89,38 @@ def carry_counts(items, uses):
     return Carry(**counts)
 
 
+# Opportunity cost in the second pass only. AP, actual rewards and the
+# order of candidate destinations never depend on this scale.
+WEIGHTS = {f"rogue_6_scrap_M_{number:02d}": weight for number, weight in (
+    (15, .5), (10, .5), (13, .5),  # combat / merchant / exit
+    (2, .75), (3, .75), (1, 1.), (6, 1.25), (5, 1.25),
+    (4, .65),                        # expires on leaving the area, costs no AP
+    (12, 1.5),                       # AP refund
+    (9, 3.), (14, 3.), (11, 4.), (8, 4.5),
+)}
+
+
+def assignment_key(steps):
+    """Minimize whole-trip spend. Break ties without relying on input order."""
+    weights = tuple(s.get("keepCost", 0) for s in steps)
+    flights = [s["itemId"] for s in steps if s.get("itemId") in BIG_FLIGHTS]
+    return (round(sum(weights), 6), len(flights),
+            sum(RULES[i].scope == "any" for i in flights),
+            sum(bool(s.get("item")) for s in steps), weights,
+            sum(s.get("cost", 0) for s in steps),
+            tuple((s.get("itemId") or "", s.get("item") or "") for s in steps))
+
+
 def flight_premium(layer, uses, remaining):
     """Soft option value for automatic big flights. Does not change AP or legality.
 
-    Use the existing 0.75 movement unit. Keep later floors flexible while there
-    is still a long run ahead. Count repeats in this route, not previous floors.
+    Reserve through floor four. Charge two ordinary movement units up front,
+    plus one for a repeat and one per scarce charge (last two, last one).
+    Replanning must still price a first jump when the inventory is already low.
     """
-    if layer > 3:
+    if layer > 4:
         return 0.0
-    return 0.75 * (int(layer <= 2) + int(uses > remaining) + int(remaining == 1))
+    return 0.75 * (2 + int(uses > remaining) + int(remaining <= 2) + int(remaining == 1))
 
 
 SHOP = {"shop_green", "shop_yellow"}
@@ -185,3 +209,37 @@ def reach(rule, nodes):
         k: [dest for dest in eligible if dest in coords and within(scope, pos, coords[dest])]
         for k, pos in coords.items()
     }}
+
+
+
+def assignment_bounds(planner, steps):
+    """Optimistic movement cost for each suffix of a fixed route, including empty.
+
+    Disregard remaining charges, AP, story restrictions and premiums. This
+    cannot overestimate a feasible allocation. Teleports change the origin
+    of the following step without introducing another paid move.
+    """
+    import rules
+
+    origin = planner.state["current"]
+    bounds = []
+    for step in steps:
+        dest = step["node"]
+        walk = dest == origin or any(
+            edge["to"] == dest and rules.is_edge_usable(edge)
+            for edge in planner.graph["adj"].get(origin, ()))
+        cost = 0.0
+        if not walk:
+            choices = []
+            for item in planner.configured_items.values():
+                reach = item["reach"]
+                if (reach["kind"] == "any" or dest in reach.get("ids", ())
+                        or dest in reach.get("targets", {}).get(origin, ())):
+                    choices.append(item["keepCost"])
+            cost = min(choices, default=0.0)
+        bounds.append(cost)
+        origin = step.get("teleportTo", dest)
+    bounds.append(0.0)
+    for i in reversed(range(len(steps))):
+        bounds[i] = round(bounds[i] + bounds[i + 1], 6)
+    return bounds

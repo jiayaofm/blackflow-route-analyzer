@@ -221,12 +221,14 @@ class FlightComparisonTest(unittest.TestCase):
         })
         res = server.handle_plan({"state": st})
         self.assertEqual(res["primary"]["steps"][0]["item"], "另一加工品")
-        self.assertEqual(res["alternative"]["steps"][0]["item"], "结构性原理")
+        self.assertIsNone(res["alternative"])  # Only one distinct first destination.
+        self.assertEqual(res["flight"]["items"][0]["itemBest"]["firstItem"], "结构性原理")
         st["edges"].append({"from": "a", "to": "c", "cells": 1, "observed": True,
                             "structureStatus": "confirmed", "cellsStatus": "confirmed"})
         res = server.handle_plan({"state": st})
         self.assertEqual(res["primary"]["steps"][0]["mode"], "move")
-        self.assertEqual(res["alternative"]["steps"][0]["item"], "另一加工品")
+        self.assertIsNone(res["alternative"])
+        self.assertEqual(len(res["routes"]), 1)
         items = {i["name"]: i for i in res["flight"]["items"]}
         for name, item in items.items():
             self.assertEqual(item["decision"], "keep")

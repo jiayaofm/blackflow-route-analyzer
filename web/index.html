@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黑流树海路线分析器</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d4a12a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261215b">
+<link rel="stylesheet" href="style.css?v=20261218b">
 <link rel="stylesheet" href="atlas.css?v=20261215a">
-<link rel="stylesheet" href="itinerary.css?v=20261215d">
-<link rel="stylesheet" href="history.css?v=20261213b">
+<link rel="stylesheet" href="itinerary.css?v=20261218b">
+<link rel="stylesheet" href="history.css?v=20261217c">
 <link rel="stylesheet" href="run-state.css?v=20261215e">
+<link rel="stylesheet" href="next-step.css?v=20261222a" id="next-step-style">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark">✦</span>
     <span class="brand-name">黑流树海路线分析器</span>
-    <span class="brand-ver" id="brand-ver" data-service="BlackflowRoute/0.5.1">v0.5.1 · 规则核对版</span>
+    <span class="brand-ver" id="brand-ver" data-service="BlackflowRoute/0.5.6">v0.5.6 · 下一步</span>
   </div>
   <div class="topbar-right">
     <span id="status" class="status">就绪</span>
@@ -121,15 +122,12 @@
           <label class="field"><span class="field-label">每次 AP</span><input id="flight-ap" type="number" min="0" max="5" value="1"></label>
           <label class="field"><span class="field-label">硬预留次数</span><input id="flight-reserve" type="number" min="0" max="9" value="0"></label>
         </div>
-        <div class="grid-2">
-          <label class="field"><span class="field-label">保留代价（软）</span><input id="flight-keep" type="number" min="0" max="5" step="0.25" value="0.75"></label>
-          <label class="field"><span class="field-label">高价值参考（不抵代价）</span><input id="flight-high" type="number" min="0" max="50" step="0.5" value="7"></label>
-        </div>
+        <label class="field"><span class="field-label">手填大飞的单次代价</span><input id="flight-keep" type="number" min="0" max="5" step="0.25" placeholder="留空按默认值，可填 0"></label>
         <label class="field"><span class="field-label">手动大飞可达范围</span><select id="flight-reach"><option value="">待核实</option><option value="any">全图</option><option value="list">指定节点</option></select></label>
         <label class="field"><span class="field-label">指定节点 ID</span><input id="flight-targets" placeholder="m1,m101"></label>
         <label class="check"><input type="checkbox" id="flight-cross"> 手填物品可跨层携带（按图鉴全名纳入预留）</label>
-        <label class="check"><input type="checkbox" id="flight-save" checked> 前三层额外提高连续使用大飞的代价</label>
-        <p class="tiny muted">二四连打单独判断全箱余量。上方硬预留次数只约束手填物品和自动读取的结构性原理，第五层仍生效。</p>
+        <label class="check"><input type="checkbox" id="flight-save" checked> 前四层额外提高自动读取的大飞代价</label>
+        <p class="tiny muted">移动代价只用于同一路线的道具分配，不影响路线收益。二四连打单独判断全箱余量。上方硬预留次数只约束手填物品和自动读取的结构性原理，第五层仍生效。</p>
       </details>
       <details class="resource-box">
         <summary>手动补充藏品</summary>
@@ -206,6 +204,11 @@
 
     <details id="advanced-settings" class="block">
       <summary>高级设置</summary>
+      <section aria-label="历史推荐" class="hist-settings">
+        <label><input id="hist-use" type="checkbox" checked> 历史落点辅助同分排序</label>
+        <label><input id="hist-side" type="checkbox"> 当前为摇篮等附区</label>
+        <p class="tiny muted">仅比较同一加工品的已知首步。主图与附区分开统计，详情见「实战记录」。</p>
+      </section>
       <section class="vision-settings" aria-labelledby="vision-heading">
         <h2 id="vision-heading">线上识图</h2>
         <p id="vision-status" role="status" class="tiny">正在检查配置…</p>
@@ -246,7 +249,9 @@
   <section class="canvas-wrap">
     <canvas id="atlas-sky" aria-hidden="true"></canvas>
     <div class="atlas-bar">
-      <strong>主地图</strong>
+      <strong id="map-title" aria-live="polite">主地图</strong>
+      <button id="explore-back" type="button" hidden>返回主路线</button>
+      <button id="next-step-toggle" type="button" aria-pressed="false" aria-controls="next-step-panel" title="只画当前方案的第一步，可单独打开小窗">只看下一步</button>
       <button id="atlas-hover" type="button" aria-pressed="true" title="关闭后点击节点查看详情">悬停详情</button>
       <button id="atlas-style" type="button" aria-pressed="true" title="切换图标和原有文字网格">图标地图</button>
       <button id="atlas-wide" type="button" aria-pressed="false" title="隐藏两侧面板，按 Esc 退出">专注地图</button>
@@ -262,6 +267,22 @@
       <g id="layer-edges"></g>
       <g id="layer-nodes"></g>
     </svg>
+    <section id="next-step-panel" class="step-panel" hidden aria-label="下一步路线">
+      <div class="step-content" aria-live="polite" aria-atomic="true">
+        <div class="step-icon" aria-hidden="true"></div>
+        <div class="step-copy">
+          <div class="step-context"></div>
+          <div class="step-target"></div>
+          <div class="step-detail"></div>
+          <div class="step-note"></div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button type="button" class="step-other">看备选</button>
+        <button type="button" class="step-pop" title="在独立窗口查看下一步">独立小窗</button>
+        <button type="button" class="step-read" title="在游戏中走完这一步后，读取当前局重新规划">走完后重读</button>
+      </div>
+    </section>
     <div class="canvas-foot">
       <span id="map-summary">0 节点 / 0 通路</span>
       <span id="timing" class="mono tiny"></span>
@@ -308,6 +329,7 @@
       <div id="itinerary-advice" hidden></div>
       <div id="walk-exit" hidden></div>
       <div id="blocked" class="blocked" hidden></div>
+      <p id="route-method" class="tiny cost-guide" hidden>先选能走通的路线，再分配道具。移动代价越低越省，不扣路线收益。</p>
       <div id="primary"></div>
       <div id="alternative"></div>
       <div id="prereq" class="prereq" hidden></div>
@@ -326,7 +348,8 @@
       </details>
     </section>
     <section class="block" id="flight-block" hidden>
-      <h2>加工品移动比较</h2>
+      <h2>移动方式与代价</h2>
+      <p class="tiny cost-guide">步行代价 0.00。自动读取的加工品按类型定价，下表从低到高排列。先确保后续能走通，再选全程总代价最低的走法。</p>
       <div id="flight-body" class="tiny"></div>
     </section>
     <section class="block">
@@ -504,12 +527,24 @@
 <script src="calib.js"></script>
 <script src="run-state.js?v=20261215e"></script>
 <script src="memory.js?v=20261216a"></script>
-<script src="atlas.js?v=20261216a"></script>
-<script src="itinerary.js?v=20261215i"></script>
+<script src="atlas.js?v=20261222a"></script>
+<script src="itinerary.js?v=20261218b"></script>
 <script src="fog.js?v=20261216a"></script>
 <dialog id="history-dialog" aria-labelledby="hist-title">
   <div class="row-between"><h2 id="hist-title">实战库与首步记录</h2><button class="btn btn-small" id="history-close">关闭</button></div>
   <div id="hist-stats"></div><p id="hist-replay"></p>
+  <section id="hist-context" aria-labelledby="hist-context-label">
+    <div class="row-between"><strong id="hist-context-label">按当前条件推荐落点</strong>
+      <select id="hist-item" aria-label="选择加工品查看推荐"></select></div>
+    <p id="hist-context-info"></p>
+    <div id="hist-match" aria-live="polite"></div>
+    <p id="hist-context-note"></p>
+    <details id="hist-rule"><summary>查看首选的关联规则</summary><p id="hist-rule-text"></p></details>
+    <details><summary>样本怎么选</summary>
+      <p>先区分主图与附区，再按加工品、楼层查找。每组至少 5 次且来自 3 局。行动力、沙盘、余次、余额、结局等更细条件需要至少 10 次且来自 4 局。缺少记录会跳过对应条件。</p>
+      <p>排名结合上级频次，次数和局数只统计命中当前条件的记录。历史选择不代表最优解，也不能证明迷雾真值。保存已确认的实走首步后，下一次规划自动更新。</p>
+    </details>
+  </section>
   <section>
     <b>保存当前推荐</b>
     <p id="hist-current"></p>
@@ -529,13 +564,14 @@
     <p role="status" id="hist-message"></p>
   </section>
   <details open><summary id="hist-source">回放样本</summary>
-    <select id="hist-kind" aria-label="选择样本"><option value="video">录像与结算 · 使用加工品与落点</option><option value="manual">我的实走 · 持有物品与落点</option></select>
+    <select id="hist-kind" aria-label="选择样本"><option value="video">录像 · 使用加工品与落点</option><option value="manual">我的实走 · 持有物品与落点</option></select>
     <p id="hist-explain"></p>
     <p>支持度为搭配占样本的比例，置信度为满足物品条件时选择该节点的比例。提升度等于置信度除以该节点的整体占比。</p>
     <div style="overflow:auto"><table><thead><tr><th id="hist-column">使用加工品</th><th>前往节点</th><th>局数</th><th>搭配 / 条件</th><th>支持度</th><th>置信度</th><th>提升度</th></tr></thead><tbody id="hist-pairs"></tbody></table></div>
   </details>
 </dialog>
-<script src="history.js?v=20261217a"></script>
-<script src="app.js?v=20261216a"></script>
+<script src="history.js?v=20261217c"></script>
+<script src="next-step.js?v=20261222a"></script>
+<script src="app.js?v=20261222a"></script>
 </body>
 </html>

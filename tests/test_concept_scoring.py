@@ -38,14 +38,17 @@ class ConceptScoringTest(unittest.TestCase):
         boosted = compare([passive(6), passive(6)])
         self.assertEqual(baseline["primary"]["steps"][0]["mode"], "move")
         self.assertEqual(boosted["primary"]["steps"][0]["mode"], "item")
-        before, after = [{r["steps"][0]["mode"]: r for r in result["routes"]}
-                         for result in (baseline, boosted)]
-        self.assertEqual(bonuses(after["item"]), [6])
-        self.assertAlmostEqual(after["item"]["score"] - before["item"]["score"], 6)
-        self.assertEqual(after["move"]["score"], before["move"]["score"])
-        self.assertEqual(bonuses(after["move"]), [0])
-        self.assertNotIn("涂装阿戈尔", notes(after["move"]["steps"][0]))
-        self.assertIn("涂装阿戈尔", notes(after["item"]["steps"][0]))
+        # The same node sequence appears once. Compare other modes separately.
+        self.assertEqual(len(boosted["routes"]), 1)
+        self.assertEqual(bonuses(boosted["primary"]), [6])
+        before, after = baseline["flight"], boosted["flight"]
+        self.assertAlmostEqual(after["itemBest"]["score"] - before["itemBest"]["score"], 6)
+        walk = plan([], loss(), edges=[road()], ownedParts=[passive(6), passive(6)])["primary"]
+        self.assertEqual(after["walkBest"]["score"], before["walkBest"]["score"])
+        self.assertEqual(walk["score"], after["walkBest"]["score"])
+        self.assertEqual(bonuses(walk), [0])
+        self.assertNotIn("涂装阿戈尔", notes(walk["steps"][0]))
+        self.assertIn("涂装阿戈尔", notes(boosted["primary"]["steps"][0]))
 
     def test_inventory_instances_and_inactive_rows(self):
         cases = [

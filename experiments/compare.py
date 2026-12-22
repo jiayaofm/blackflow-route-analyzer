@@ -10,6 +10,8 @@ if __package__:
     from .evaluate import evaluate, fit, predict, read_sample, score
     from .rules import write_rules
 else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from evaluate import evaluate, fit, predict, read_sample, score
     from rules import write_rules
 

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "layer": 5,
+  "ap": 2,
+  "current": "a",
+  "currentConfirmed": true,
+  "currentVerified": true,
+  "nodes": [
+    {
+      "id": "a",
+      "type": "combat_normal",
+      "x": 0.25,
+      "y": 0.25,
+      "gridXY": [
+        0,
+        0
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "b",
+      "type": "lose_and_gain",
+      "x": 0.7,
+      "y": 0.25,
+      "gridXY": [
+        1,
+        0
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "c",
+      "type": "combat_elite",
+      "x": 0.7,
+      "y": 0.7,
+      "gridXY": [
+        1,
+        1
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    }
+  ],
+  "edges": [],
+  "difficulty": 16,
+  "squadId": "civilization",
+  "goal": {
+    "requireExit": false
+  },
+  "comboReserve": false,
+  "memoryMoves": [
+    {
+      "id": "rogue_6_scrap_M_03",
+      "name": "标准引擎",
+      "uses": 2,
+      "charges": [
+        2
+      ],
+      "source": "memory",
+      "autoRule": true
+    }
+  ]
+}

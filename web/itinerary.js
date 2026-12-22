@@ -171,7 +171,11 @@
     if (role && role!==s.name) add(dest,'small','trip-role',role);
     if (s.fog) add(dest,'small','trip-fog','迷雾');
     if (s.conceptBonus) add(dest,'small','trip-role','概念体 +'+s.conceptBonus);
-    add(row,'span',s.item?'trip-item':'trip-walk',s.item || (s.teleportTo && s.from===s.nodeId ? '再访' : '步行'));
+    const mode = add(row,'span',s.item?'trip-item':'trip-walk',s.item || (s.teleportTo && s.from===s.nodeId ? '再访' : '步行'));
+    if (s.item && Number.isFinite(s.movementWeight)) {
+      const cost = add(mode,'small','trip-cost','代价 '+s.movementWeight.toFixed(2));
+      if (s.keepReason) cost.title = s.keepReason;
+    }
     const ap = add(row,'div','trip-ap');
     add(ap,'span','',s.apAfter+' AP');
     add(ap,'small','',`消耗 ${s.cost}`+(s.apRefund>0?' / 返 '+s.apRefund:''));
@@ -188,6 +192,9 @@
     const before = main.some(s=>s.role==='fourth');
     add(head,'b','',before ? '二四连打 · 整段路线' : '二四连打 · 回程');
     add(head,'span','',main.length+' 步 · 余 '+trip.apLeft+' AP');
+    if (Number.isFinite(trip.movementWeight)) {
+      add(details,'div','trip-total','移动总代价 '+trip.movementWeight.toFixed(2));
+    }
     const notes = (trip.notes || []).filter(Boolean);
     const eye = trip.steps.find(s=>s.role==='ideal');
     const branch = main.find(s=>s.role==='branch');
@@ -220,6 +227,9 @@
     if (alt.length) {
       const panel = add(details,'div','trip-option trip-alt');
       add(panel,'div','trip-phase','备选 · 仅列不同路段 · 余 '+trip.alternative.apLeft+' AP');
+      if (Number.isFinite(trip.alternative.movementWeight)) {
+        add(panel,'div','trip-total','备选全程代价 '+trip.alternative.movementWeight.toFixed(2));
+      }
       for (const s of alt) stepLine(panel,s,true);
     }
     for (const note of notes) add(details,'div','trip-note',note);

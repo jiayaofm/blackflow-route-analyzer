@@ -1,4 +1,4 @@
-"""Local training evidence, independent of the planner and the game process."""
+"""Local decision journal. Predictions and confirmed player actions are stored separately."""
 from contextlib import contextmanager
 from pathlib import Path
 import hashlib
@@ -11,7 +11,7 @@ from item_effects import CATALOG
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / 'local-data/blackflow.sqlite3'
 TYPES = {n['id']:n['name'] for n in json.loads((ROOT/'data/nodes.json').read_bytes())['types']}
-VERSION = '20261213.1'
+VERSION = '20261217.1'
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS run(
  id TEXT PRIMARY KEY, source TEXT NOT NULL, origin TEXT NOT NULL, difficulty INTEGER, squad TEXT, ending TEXT);
@@ -160,8 +160,9 @@ def summary():
             entry['targets']=targets(st)
             entry['items']=available(st)
             live.append(entry)
-        movement_runs=db.execute('SELECT count(DISTINCT run_id) FROM movement').fetchone()[0]
-        return dict(count=count,movementRuns=movement_runs,totals=totals,patterns=patterns,held=held,live=live)
+        movement_runs = db.execute('SELECT COUNT(DISTINCT run_id) FROM movement').fetchone()[0]
+        return dict(count=count,totals=totals,patterns=patterns,held=held,live=live,
+                    movementRuns=movement_runs)
 
 
 def targets(st):
@@ -185,6 +186,11 @@ def keep(row,keys):
 def snapshot(raw):
     # Allowlist planner state. No image, memory address, session string or application config.
     st=keep(raw,'schemaVersion difficulty squadId layer current currentConfirmed ap goal relicIds riskMode huntPolicy endingId civilization constraints endingProgress exited nextLayerApDelta')
+    marks = raw.get("endingMarks")
+    if isinstance(marks, dict) and marks.get("layer") == st.get("layer"):
+        st["endingMarks"] = keep(marks, "layer alpha beta prayer pact")
+    if raw.get("historySide") is True:
+        st["historySide"] = True
     st['resource']=keep(raw.get('resource') or {},
                         'originium originiumKnown inventoryKnown saleValue hope life huntCount collectibles')
     # Display-only what-ifs and volatile timestamps must not produce extra observations.

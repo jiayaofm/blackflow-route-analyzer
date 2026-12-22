@@ -100,8 +100,12 @@ class OverlayTest(unittest.TestCase):
                              for s in server.handle_plan(dict(state=m))['primary']['steps']))
 
     def test_first_action_budget_and_cost(self):
-        self.assertEqual([movement_rules.flight_premium(2,3,k) for k in (3,2,1)],[.75,1.5,2.25])
-        self.assertEqual(movement_rules.flight_premium(4,3,1),0)
+        for layer in range(1, 5):
+            self.assertEqual([movement_rules.flight_premium(layer,3,k) for k in (3,2,1)],
+                             [1.5,3,3.75])
+            self.assertGreater(movement_rules.flight_premium(layer,2,2),
+                               movement_rules.flight_premium(layer,3,3))
+        self.assertEqual(movement_rules.flight_premium(5,3,1),0)
         m = replay_state()
         with patch.object(planner,'MAX_ROUTE_CANDIDATES',60):
             plan=server.handle_plan(dict(state=m))

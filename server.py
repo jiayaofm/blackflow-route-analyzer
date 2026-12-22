@@ -93,8 +93,10 @@ def handle_plan(payload: Dict[str, Any]) -> Dict[str, Any]:
     else:
         raise ApiError("缺少 state（或旧的 map/nodes 字段）")
 
+    import movement_history
+    history = movement_history.prepare(raw_state)
     result = planner.plan_state(
-        raw_state,
+        raw_state, history_advice=history,
         nodes_data=data["nodes"],
         squads_data=data["squads"],
         relics_data=data["relics"],
@@ -104,6 +106,8 @@ def handle_plan(payload: Dict[str, Any]) -> Dict[str, Any]:
         top_k=int(payload.get("topK", planner.DEFAULT_TOP_K)),
         next_k=int(payload.get("nextK", planner.DEFAULT_NEXT_K)),
     )
+    if history:
+        result["movementAdvice"] = history.overview()
     if warnings:
         result.setdefault("warnings", [])
         result["warnings"] = warnings + result["warnings"]
@@ -477,7 +481,7 @@ def local_request_allowed(headers) -> bool:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "BlackflowRoute/0.5.1"
+    server_version = "BlackflowRoute/0.5.6"
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=WEB_DIR, **kwargs)
@@ -649,7 +653,15 @@ class Handler(SimpleHTTPRequestHandler):
                                          "status": CAPTURE.status()}, status=400)
                 return
             if path == "/api/plan":
-                self._send_json(handle_plan(self._read_json_body()))
+                payload = self._read_json_body()
+                if isinstance(payload, dict):
+                    state = payload.get("state") if isinstance(payload.get("state"), dict) else payload
+                    if state.get("useHistory") is True or state.get("previewHistory") is True:
+                        self._require_local()
+                        origin = self.headers.get("Origin")
+                        if origin and origin != "http://" + self.headers.get("Host", ""):
+                            raise ApiError("实战库只接受本机同源请求", status=403)
+                self._send_json(handle_plan(payload))
                 return
             ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
             if ctype == "image/png":

@@ -1,0 +1,69 @@
+/* Reserve room for the step at the foot of the map. No overlay on playable nodes. */
+.canvas-wrap {container-type:inline-size}
+.canvas-wrap .atlas-bar {flex-wrap:wrap}
+.canvas-wrap #next-step-toggle {color:#ffdb8c;border-color:#866831;background:#231e13}
+.canvas-wrap #next-step-toggle[aria-pressed=true] {background:#ffd077;color:#231907;border-color:#ffd077;font-weight:700}
+.canvas-wrap:has(> .step-panel:not([hidden])) {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  padding:12px 14px;
+  gap:8px;
+}
+.canvas-wrap:has(> .step-panel:not([hidden])) .atlas-bar {position:relative;inset:auto}
+.canvas-wrap:has(> .step-panel:not([hidden])) .canvas-foot {display:none}
+.canvas-wrap:has(> .step-panel:not([hidden])) #map {position:relative;min-height:0}
+@container (max-width:600px) {
+  .atlas-bar button {font-size:11px;padding:5px 6px}
+  .atlas-bar strong {font-size:12px}
+}
+.step-panel[hidden],.step-panel [hidden],.step-icon:empty,.step-detail:empty,.step-note:empty {display:none}
+.step-panel {
+  position:relative;box-sizing:border-box;color:#eff8fa;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 16px;border:1px solid #345257;border-left:3px solid #75e6d3;
+  background:linear-gradient(110deg,#102b2e,#101d23 65%);border-radius:7px;
+  font:13px/1.5 "Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.step-content {display:flex;align-items:center;gap:14px;min-width:0}
+.step-icon {display:grid;place-items:center;flex:none;width:48px;height:48px;
+  border-radius:50%;background:#07161b;border:1px solid #35545d}
+.step-icon .atlas-symbol {display:block;width:32px;height:32px;fill:none;stroke:currentColor;
+  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.step-copy {overflow-wrap:anywhere}
+.step-context {color:#8de2da;font-size:12px}
+.step-target {color:#ffe0a1;font-size:clamp(17px,2.2cqw,21px);font-weight:700;line-height:1.35;margin:3px 0}
+.step-detail {color:#d8e3ea}
+.step-note {color:#abc9d2;font-size:12px;margin-top:3px}
+.step-actions {display:flex;flex-wrap:wrap;gap:7px;flex:none}
+.step-actions button {appearance:none;font:inherit;color:#c8ebed;padding:7px 10px;background:#13282f;
+  border:1px solid #416066;border-radius:5px;cursor:pointer}
+.step-actions button:hover {border-color:#85e6da;color:white}
+.step-actions button:focus-visible {outline:2px solid #fff;outline-offset:2px}
+.step-actions .step-read {background:#ffd077;color:#201909;font-weight:700;border-color:#ffd077}
+.step-actions .step-read:hover {background:#ffdc97;color:#201909}
+.step-actions button:disabled {opacity:.6;cursor:wait}
+@container (max-width:790px) {
+  .step-panel {padding:10px 12px;gap:8px}
+  .step-content {gap:10px}
+  .step-actions {flex-direction:column;gap:4px}
+  .step-actions button {padding:4px 8px;font-size:12px}
+  .step-icon {width:40px;height:40px}
+}
+@container (max-width:470px) {
+  .step-panel {align-items:stretch;flex-direction:column}
+  .step-actions {flex-direction:row}
+  .step-icon {display:none}
+  .step-actions .step-read {margin-left:auto}
+}
+.step-window {margin:0;background:#101d23;color-scheme:dark;container-type:inline-size}
+.step-window .step-panel {
+  min-height:100vh;align-items:stretch;flex-direction:column;border:0;border-radius:0;
+  padding:14px 16px;gap:10px;
+}
+.step-window .step-icon:not(:empty) {display:grid}
+.step-window .step-content {flex:1}
+.step-window .step-target {font-size:19px}
+.step-window .step-actions {flex-direction:row;align-items:center;border-top:1px solid #345257;padding-top:11px}
+.step-window .step-actions button {padding:6px 12px;font-size:13px}
+.step-window .step-read {margin-left:auto}

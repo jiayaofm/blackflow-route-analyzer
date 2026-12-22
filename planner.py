@@ -19,6 +19,8 @@
 from __future__ import annotations
 
 from collections import Counter, deque
+from heapq import heappop, heappush
+from itertools import count
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -72,6 +74,11 @@ def _num(value: Any, default: float = 0.0) -> float:
 def _round(value: float, ndigits: int = 2) -> float:
     out = round(float(value) + 0.0, ndigits)
     return 0.0 if out == 0 else out
+
+
+def _display_score(value):
+    # Drop insignificant path-order noise before displaying half-cent ties.
+    return _round(_round(value, 6))
 
 
 def _find(records: Optional[Iterable[Mapping[str, Any]]], wanted: Any) -> Optional[Mapping[str, Any]]:
@@ -453,6 +460,10 @@ class Planner:
                     ident = next((k for k in movement.CARRY_ROLE
                                   if item_effects.CATALOG.get(k, {}).get("name") == name), "")
                 role = movement.CARRY_ROLE.get(ident)
+                # A manual label may supply a default price, never extra reach,
+                # charges, carry eligibility or a game effect.
+                price_id = ident or next((k for k in movement.WEIGHTS
+                                          if item_effects.CATALOG.get(k, {}).get("name") == name), "")
                 if automatic:
                     reach = movement.reach(rule, self.nodes) if rule else None
                     ap_cost = rule.cost if rule else None
@@ -477,10 +488,11 @@ class Planner:
                     "reach": reach if not ambiguous else None,
                     "crossLayer": bool(raw.get("crossLayer", False)),
                     "source": str(raw.get("source") or "manual"),
-                    "keepCost": max(0.0, _num(raw.get("keepCost"), 0.75)),
+                    "keepCost": _round(max(0.0, _num(raw.get("keepCost"), movement.WEIGHTS.get(price_id, .75)))),
+                    "manualWeight": raw.get("keepCost") is not None,
                     "saveFlight": bool(rule and role == "big"
                                        and raw.get("saveFlight") is not False
-                                       and "keepCost" not in raw and self.ctx.layer <= 3),
+                                       and raw.get("keepCost") is None and self.ctx.layer <= 4),
                     "highValueGain": _num(raw.get("highValueGain"), 2.5),
                     "hardReserve": max(0, int(_num(raw.get("hardReserve")))),
                     "configured": not (ambiguous or missing),
@@ -493,10 +505,17 @@ class Planner:
                 elif missing:
                     self.warnings.append(
                         f"加工品「{name}」缺少 {'/'.join(item['missing'])}：只比较步行与保留，不生成使用动作（不默认全图可飞）。")
-        self.configured_items = {item["name"]: item for item in self.movement_items
-                                 if item["configured"]}
+        # Reordering the inventory must not change which feasible paths fit in
+        # a bounded search. Keep the original order for the inventory display.
+        self.configured_items = {
+            item["name"]: item for item in sorted(
+                self.movement_items, key=lambda it: (it["id"] or "", it["name"]))
+            if item["configured"]}
         self.initial_uses = tuple(sorted(
             (name, item["uses"]) for name, item in self.configured_items.items()))
+        self.roads = {(src, edge["to"]) for src, edges in self.graph["adj"].items()
+                      for edge in edges if rules.is_edge_usable(edge)}
+        self.coords = {nid: movement.grid_pos(node) for nid, node in self.nodes.items()}
         self.carry = movement.carry_counts(self.configured_items, self.initial_uses)
         self.reserve = state.get("comboReserve", True) and self.ctx.layer <= 5
         self.reserve_limited = False
@@ -680,7 +699,7 @@ class Planner:
         return (self.guard_story and nid != self.landing and nid not in st.completed
                 and self.nodes[nid].get("type") == "destiny_point" and not self.nodes[nid].get("completed"))
 
-    def _item_targets(self, st: SearchState, item: Mapping[str, Any], carry=None, via=None) -> List[str]:
+    def _item_targets(self, st: SearchState, item: Mapping[str, Any], carry=None, via=None, only=None) -> List[str]:
         final_target = None
         if self.reserve and item["carryRole"]:
             carry = carry or movement.carry_counts(self.configured_items, st.uses)
@@ -713,6 +732,8 @@ class Planner:
             ids = reach["targets"].get(st.current, ())
         else:
             ids = self.nodes
+        if only is not None:
+            ids = (only,) if only in ids else ()
         out: List[str] = []
         for nid in ids:
             if nid == st.current or nid in self.unpaired:
@@ -745,11 +766,11 @@ class Planner:
                 move["conceptBonus"] = sum(c.bonus for c in hits)
         return move
 
-    def _moves(self, st: SearchState, via=None) -> List[Dict[str, Any]]:
+    def _moves(self, st: SearchState, via=None, *, only=None) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []
         if st.exited or st.current not in self.nodes:
             return out
-        if self.repeatable.get(st.current) and st.ap >= 1:
+        if only in (None, st.current) and self.repeatable.get(st.current) and st.ap >= 1:
             out.append({"kind": "reenter", "node": st.current, "cost": 1})
         for edge in self.graph["adj"].get(st.current, ()):
             if not rules.is_edge_usable(edge):
@@ -757,6 +778,8 @@ class Planner:
             if edge["cells"] > st.ap:
                 continue
             target = edge["to"]
+            if only is not None and target != only:
+                continue
             if target in self.unpaired or self._other_story(st, target):
                 continue
             out.append({"kind": "exit" if self.is_exit.get(target) else "move",
@@ -770,7 +793,7 @@ class Planner:
             cost = 0 if free_last else item["apCost"]
             if remaining <= item["hardReserve"] or cost > st.ap:
                 continue
-            for target in self._item_targets(st, item, carry, via=via):
+            for target in self._item_targets(st, item, carry, via=via, only=only):
                 out.append(self._item_move(st, name, target, cost))
         return out
 
@@ -847,12 +870,14 @@ class Planner:
                 "mode": "item", "item": item["name"], "itemId": item["id"],
                 "usesBefore": remaining, "usesAfter": remaining - 1,
                 "keepCost": _round(keep_cost),
-                "keepReason": ("前期优先留大飞，重复使用和耗尽时提高保留代价" if premium
-                               else "使用加工品：保留代价继续参与比较，高收益靠净增益胜出"),
+                "keepReason": (f"大飞基础代价 {item['keepCost']:g}，前四层额外保留代价 {premium:g}" if premium
+                               else "采用手填移动代价" if item["manualWeight"]
+                               else "重弹簧不耗行动力，不能带到下一区域，优先于普通八向移动" if item["id"] == "rogue_6_scrap_M_04" and rule
+                               else (rule.label if rule else "手动范围") + "，按整条路线比较移动代价"),
             })
             return (SearchState(new_state.current, new_state.ap, new_state.completed,
                                 new_state.exited, new_uses, spent, new_state.market),
-                    gain - keep_cost, effect)
+                    gain, effect)
 
         cost = int(action["cost"])
         target = action["to"]
@@ -953,22 +978,89 @@ class Planner:
             events.append({"type":"tunnelTeleport","node":target,"to":landing})
         return SearchState(landing, ap_after, st.completed | {target}, False, st.uses, st.spent_concepts, market), gain, step
 
-    def _record(self, st: SearchState, score: float, path, steps, events) -> None:
-        if not st.exited and not steps:
-            return
+    @staticmethod
+    def _candidate(st: SearchState, score: float, path, steps, events):
         end_kind = "exit" if st.exited else ("hunt" if st.ap <= 0 else "idle")
         premise = any(s.get("premiseUnknown") for s in steps)
         premises: List[Dict[str, Any]] = []
         for step in steps:
             premises.extend(step.get("premises") or [])
         notes = [e.get("note") for e in events if e.get("type") == "premiseUnknown"]
-        self.candidates.append({
+        return {
             "path": list(path), "steps": [dict(s) for s in steps], "events": list(events),
             "score": score, "apLeft": st.ap, "endKind": end_kind, "exited": st.exited,
             "premiseUnknown": premise, "premises": premises,
             "exploration": bool(any(s.get("exploration") for s in steps)),
             "notes": [n for n in notes if n],
-        })
+        }
+
+    def assign_path(self, witness, accept):
+        """Minimize weighted consumption along one proven path, never reroute.
+
+        The first search supplies a feasible upper bound. Keep distinct stocks
+        and AP balances until the end, even for the same prefix of nodes.
+        """
+        original = witness["steps"]
+        if not self.configured_items or not any(s.get("item") for s in original):
+            return witness
+        bounds = movement.assignment_bounds(self, original)
+        ceiling = movement.assignment_key(original)
+        serial = count()
+        root = self.root()
+        queue = [((bounds[0],), next(serial), root, (), 0.0, None)]
+        seen = {}
+        while queue:
+            estimate, _, st, steps, score, key = heappop(queue)
+            if key is not None and seen[key] != estimate:
+                continue
+            pos = len(steps)
+            if pos == len(original):
+                if score + 1e-7 >= witness["score"]:
+                    cand = self._candidate(st, score, witness["path"], steps,
+                                           [e for s in steps for e in s["events"]])
+                    if accept(cand):
+                        return cand
+                continue
+            if st.exited or st.ap <= 0:
+                continue
+            expected = original[pos]
+            for action in self._moves(st, only=expected["node"]):
+                if (action["kind"] == "reenter") != (expected["kind"] == "reenter"):
+                    continue
+                nxt, gain, effect = self._apply(st, action)
+                if nxt.current != witness["path"][pos + 1]:
+                    continue
+                revised = steps + (dict(effect, apBefore=st.ap, apAfter=nxt.ap),)
+                # Remaining charges can only raise cost and tie-break counts.
+                # Thus the first accepted terminal state is cheapest.
+                weight, *ties = movement.assignment_key(revised)
+                bound = (round(weight + bounds[pos + 1], 6), *ties)
+                if bound >= ceiling:
+                    continue
+                earned = score + gain
+                economic = (self.portfolio.estimate(revised, self.nodes, root.current, detail=False)
+                            if self.portfolio.prefer else 0)
+                key = (pos + 1, nxt, round(earned, 6), economic)
+                if key in seen and seen[key] <= bound:
+                    continue
+                seen[key] = bound
+                heappush(queue, (bound, next(serial), nxt, revised, earned, key))
+        return witness
+
+    def path_shape(self, path, steps):
+        # Measured on the map alone. Charge the distance to a tunnel entrance,
+        # never the automatic transfer which follows it.
+        gaps = span = longest = 0
+        for src, step in zip(path, steps):
+            dest = step["node"]
+            gaps += src != dest and (src, dest) not in self.roads
+            a, b = self.coords[src], self.coords[dest]
+            if a and b:
+                distance = abs(a[0] - b[0]) + abs(a[1] - b[1])
+                span += distance
+                longest = max(longest, distance)
+        visited = [*path, *(s["node"] for s in steps if s.get("teleportTo"))]
+        return len(visited) - len(set(visited)), longest, gaps, span
 
     def root(self):
         start = self.state["current"]
@@ -983,10 +1075,70 @@ class Planner:
         root = self.root()
         if root.ap <= 0:
             return []
+        # Reserve a slice for path diversity before the general DFS. Neither
+        # search reads movement weights. Every prefix has an inventory witness.
+        limit = min(MAX_ROUTE_CANDIDATES, self.max_expansions - 1)
+        if (limit >= 1000 and root.ap > 1 and self.configured_items
+                and not self.guard_story):
+            budget = min(limit // 4, 4000)
+            # Keep local chains represented alongside far-reaching choices.
+            # Proximity uses grid coordinates only, regardless of item type.
+            self._diverse_paths(root, budget // 2, nearby=True)
+            self._diverse_paths(root, budget)
+        self._search(root, limit)
+        return self.candidates
+
+    def _diverse_paths(self, root, limit, *, nearby=False):
+        # One possible inventory per distinct prefix in this extra pass.
+        # The general search also explores other resource states.
+        def priority(child):
+            st, score, _, steps, _ = child
+            # As in the final ranking, a marked ideal source is known to refund
+            # AP. Other fog values are only estimates. AP guides beam width
+            # selection, never the score shown or compared at the end.
+            uncertain = sum(1 for s in steps if s.get("exploration") and not self.is_ideal[s["node"]])
+            return (-uncertain, round(score + 4 * st.ap, 6),
+                    *(-v for v in self.path_shape(child[2], steps)))
+
+        beam = [(root, 0.0, [root.current], [], [])]
+        width = min(24, max(3, limit // (max(10, len(self.nodes)) * (root.ap + 2))))
+        if nearby:
+            width = min(24, max(width, limit // (10 * (root.ap + 2))))
+        while beam:
+            pool = {}
+            for parent in beam:
+                for step in self._children(*parent):
+                    st, score, path, steps, _ = step
+                    if nearby:
+                        a, b = self.coords[path[-2]], self.coords[steps[-1]["node"]]
+                        if a and b:
+                            dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+                            if dx + dy > 2 and not (max(dx, dy) == 3 and min(dx, dy) == 0):
+                                continue
+                    key = (st.current, st.completed, st.ap, st.spent_concepts, st.market)
+                    previous = pool.get(key)
+                    if (previous is None or score > previous[1] + 1e-7 or
+                            (abs(score - previous[1]) < 1e-7 and
+                             self.path_shape(path, steps) < self.path_shape(previous[2], previous[3]))):
+                        pool[key] = step
+            beam = []
+            ranked = sorted(pool.values(), key=priority, reverse=True)
+            if nearby:
+                ranked = ranked[:max(width, limit // (root.ap + 4))]
+            for step in ranked:
+                if self.expansions >= limit:
+                    return
+                self.expansions += 1
+                self.candidates.append(self._candidate(*step))
+                if len(beam) < width and not step[0].exited and step[0].ap > 0:
+                    beam.append(step)
+
+    def _search(self, root, limit):
         # A single walk with an AP refund can exhaust the entire search before
         # a single item is tried. Rotate the DFS stacks by first action.
         self.expansions += 1
-        branches = deque([iter((child,))] for child in self._children(root, 0.0, [start], [], []))
+        branches = deque([iter((child,))] for child in
+                         self._children(root, 0.0, [root.current], [], []))
         deferred = deque()
         while branches or deferred:
             if not branches:
@@ -999,12 +1151,12 @@ class Planner:
                 pending.pop()
             else:
                 continue
-            if self.expansions >= self.max_expansions or len(self.candidates) >= MAX_ROUTE_CANDIDATES:
+            if self.expansions >= self.max_expansions or len(self.candidates) >= limit:
                 self.truncated = True
                 break
             self.expansions += 1
             st, score, path, steps, events = current
-            self._record(st, score, path, steps, events)
+            self.candidates.append(self._candidate(st, score, path, steps, events))
             if not st.exited and st.ap > 0 and not (self.guard_story and st.current == self.landing):
                 children = self._children(st, score, path, steps, events)
                 # Share the limited search budget across short prefixes. This
@@ -1016,7 +1168,6 @@ class Planner:
                 else:
                     pending.append(children)
             branches.append(pending)
-        return self.candidates
 
     def _children(self, st, score, path, steps, events):
         actions = self._moves(st)
@@ -1040,11 +1191,10 @@ class Planner:
                 uncertain = self.premise_node.get(target) or self.exploration_node.get(target)
                 if not (self.reserve and self.carry.big):
                     return (not (fresh and self.is_ideal.get(target) and self.ap_refund),
-                            -gain, move["cost"], bool(item), bool(item and item["saveFlight"]))
+                            -gain, move["cost"], target)
                 return (target != self.landing, not self.is_exit.get(target),
                         not (fresh and self.is_ideal.get(target) and self.ap_refund),
-                        bool(uncertain), not fresh, -gain, move["cost"],
-                        bool(item), bool(item and item["carryRole"] == "big"))
+                        bool(uncertain), not fresh, -gain, move["cost"], target)
             actions.sort(key=priority)
         seek_sand = self.sand_target and self.sand_target not in st.completed
         if self.prayer_targets or seek_sand:
@@ -1056,7 +1206,7 @@ class Planner:
                 remaining = distances.get(self.tunnels.get(nid, nid), float("inf"))
                 return (nid not in self.prayer_targets, self.premise_node[nid],
                         remaining > st.ap - move["cost"], remaining,
-                        self.prayer_distances.get(nid, float("inf")), move["kind"] == "item")
+                        self.prayer_distances.get(nid, float("inf")), nid)
             actions.sort(key=approach)
         for action in actions:
             new_st, gain, effect = self._apply(st, action)
@@ -1259,7 +1409,7 @@ def _hard_tier(constraints: List[Mapping[str, Any]]) -> int:
 def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_data, endings_data,
                valuations: Optional[Mapping[str, Any]] = None, rulebook: Optional[Mapping[str, Any]] = None,
                top_k: int = DEFAULT_TOP_K, next_k: int = DEFAULT_NEXT_K,
-               max_expansions: int = MAX_EXPANSIONS) -> Dict[str, Any]:
+               max_expansions: int = MAX_EXPANSIONS, history_advice=None) -> Dict[str, Any]:
     warnings: List[str] = []
     raw_goal = raw_state.get("goal") if isinstance(raw_state, Mapping) else None
     state = rules.normalize_state(raw_state, nodes_data, warnings)
@@ -1408,6 +1558,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
     conditional: List[Dict[str, Any]] = []
     exploration: List[Dict[str, Any]] = []
     actionable = []
+    witnesses = []
     infeasible: List[Dict[str, Any]] = []
     planner = None
     trip = None
@@ -1432,7 +1583,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
             def segment(steps):
                 ap_left = steps[-1]["apAfter"]
                 return dict(path=[current, *(s.get("teleportTo", s["node"]) for s in steps)], steps=list(steps),
-                            score=sum(s["gain"] - s.get("keepCost", 0) for s in steps),
+                            score=sum(s["gain"] for s in steps),
                             apLeft=ap_left, exited=False, endKind="idle" if ap_left else "hunt",
                             premiseUnknown=any(s.get("premiseUnknown") for s in steps),
                             exploration=any(s.get("exploration") for s in steps),
@@ -1459,19 +1610,24 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
         if checkpoint:
             raw_candidates.append(segment(prefix))
         seen = set()
-        for cand in raw_candidates:
+
+        def assess(cand):
             if planner.prayer_required and not (
                     cand["exited"] and cand["path"][-1] in planner.prayer_targets):
-                continue
+                return False
             key = tuple((*_action_key(s), s["cost"]) for s in cand["steps"])
             if key in seen:
-                continue
+                return False
             seen.add(key)
             cand["constraints"] = evaluate_constraints(constraints, cand, state, ctx, graph, hunts_so_far)
             cand["hardTier"] = _hard_tier(cand["constraints"])
             cand["softTier"] = max([CONSTRAINT_STATUS_ORDER.get(c["status"], 1)
                                     for c in cand["constraints"] if c.get("strength") == "soft"] or [0])
             candidates.append(cand)
+            return True
+
+        for cand in raw_candidates:
+            assess(cand)
 
         hunt_mode = state["huntPolicy"]["mode"]
         conservative = state.get("riskMode") == "conservative"
@@ -1484,11 +1640,6 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
             elif hunt_mode == "prefer":
                 hunt_order = int(not ends_in_hunt)
             exit_order = int(conservative and not c["exited"])
-            flights = [s["itemId"] for s in c["steps"] if s.get("itemId") in movement.BIG_FLIGHTS]
-            # With identical scores and spend, keep the more flexible landing.
-            unrestricted = (sum(movement.RULES[i].scope == "any" for i in flights)
-                            if planner.reserve else 0)
-            item_pen = sum(bool(s.get("item")) for s in c["steps"])
             economic = 0
             if portfolio.prefer and c.get("routeClass") == "legal":
                 economic = portfolio.estimate(c["steps"], nodes, current, detail=False)
@@ -1500,25 +1651,22 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
             # already cleared tiles immediately before a marked ending.
             if planner.guard_story and not missed and ends_in_hunt and hunt_mode == "prefer" and _empty_loop(c):
                 hunt_order = 1
-            # Arriving at the fourth prerequisite is only the first leg. Avoid
-            # a zero-AP finish or an extra jump for a high-scoring detour.
+            # Preserve AP for the return trip and allow one concept detour.
             onward = ()
             if planner.auto_landing == "fourth" and not missed:
-                # Allow one extra AP in the ranking for a multi-concept trigger.
-                # Never change actual AP, spend an extra big flight for it or
-                # displace a path that leaves AP for the return trip.
                 detour = any(s.get("conceptCopies", 0) >= 2 and s["node"] != planner.landing
-                             and s.get("itemId") not in movement.BIG_FLIGHTS for s in c["steps"])
-                onward = (c["apLeft"] <= 0, len(flights), unrestricted, -(c["apLeft"] + int(detour)))
+                             for s in c["steps"])
+                onward = (c["apLeft"] <= 0, -(c["apLeft"] + int(detour)))
             other = bool(checkpoint and (len(c["steps"]) != len(checkpoint)
                          or tuple(_action_key(s) for s in c["steps"]) != checkpoint))
             # Prefer established rewards to speculative detours for the same
             # objective. A confirmed domain marker already establishes its AP.
             speculative = c.get("routeClass") == "exploration" and any(
                 s.get("exploration") and not planner.is_ideal[s["node"]] for s in c["steps"])
-            return (other, missed, missed_sand, c["softTier"], speculative, onward, hunt_order, exit_order, -_round(c["score"], 6), -economic,
-                    len(flights), unrestricted, item_pen,
-                    len(c["steps"]), tuple(c["path"]))
+            return (other, missed, missed_sand, c["softTier"], speculative, onward,
+                    hunt_order, exit_order, -_round(c["score"], 6), -economic,
+                    len(c["steps"]), c["steps"][0]["gain"] <= 0,
+                    (*planner.path_shape(c["path"], c["steps"]), tuple(c["path"])))
 
         for cand in candidates:
             if cand["hardTier"] >= 2:
@@ -1548,13 +1696,66 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                 exploration.clear()
                 conditional.extend(moved)
                 warnings.append("当前 AP 为推算值：所有路线按条件方案输出，不生成可执行推荐。")
-        # Fog changes the certainty of rewards, not the legality of a move.
-        # Rank all executable paths together, retaining separate evidence lists.
-        actionable = sorted(legal + exploration, key=sort_key)
+        # Phase 1. Every path has a playable witness. Neither inventory order
+        # nor a cost assigned to a particular way of arriving ranks the paths.
+        witnesses = legal + exploration
+        keys = {id(c): sort_key(c) for c in witnesses}
+        witnesses.sort(key=lambda c: keys[id(c)])
+
+        def distinct(paths):
+            unique = {}
+            for cand in paths:
+                signature = tuple((s["node"], s.get("teleportTo")) for s in cand["steps"])
+                rep = unique.setdefault(signature, cand)
+                if (history_advice and history_advice.enabled and rep is not cand
+                        and keys.get(id(cand)) == keys.get(id(rep))
+                        and cand["steps"][0].get("itemId") != rep["steps"][0].get("itemId")):
+                    rep["historyAmbiguous"] = True
+            return list(unique.values())
+
+        actionable = distinct(witnesses)
+        if history_advice:
+            history_advice.resolve_ties(actionable, keys, nodes)
+        conditional = distinct(sorted(conditional, key=sort_key))
+        infeasible.sort(key=sort_key)
+
+        # Phase 2. Optimize whole paths after ranking. The multi-leg itinerary
+        # has already allocated across its checkpoint, including the return.
+        def allocate(witness):
+            if checkpoint and not sort_key(witness)[0]:
+                return witness
+
+            def accept(cand):
+                cand["routeClass"] = witness["routeClass"]
+                cand["constraints"] = evaluate_constraints(constraints, cand, state, ctx, graph, hunts_so_far)
+                cand["hardTier"] = _hard_tier(cand["constraints"])
+                cand["softTier"] = max((CONSTRAINT_STATUS_ORDER.get(c["status"], 1)
+                                        for c in cand["constraints"] if c.get("strength") == "soft"), default=0)
+                if (cand["hardTier"] != witness["hardTier"]
+                        or cand["premiseUnknown"] != witness["premiseUnknown"]
+                        or sort_key(cand) > sort_key(witness)):
+                    return False
+                for field in ("conditionalReason", "historyChanged", "historyAmbiguous"):
+                    if field in witness:
+                        cand[field] = witness[field]
+                if witness.get("conditionalReason") == "derived-ap":
+                    cand["premises"].insert(0, witness["premises"][0])
+                return True
+
+            return planner.assign_path(witness, accept)
+
+        displayed = Counter()
+        allocated = set()
+        for pos, witness in enumerate(actionable):
+            group = witness["routeClass"]
+            if displayed[group] < max(1, top_k):
+                actionable[pos] = allocate(witness)
+                allocated.add(id(actionable[pos]))
+                displayed[group] += 1
         legal = [c for c in actionable if c["routeClass"] == "legal"]
         exploration = [c for c in actionable if c["routeClass"] == "exploration"]
-        conditional.sort(key=sort_key)
-        infeasible.sort(key=sort_key)
+        for pos in range(min(len(conditional), max(1, top_k))):
+            conditional[pos] = allocate(conditional[pos])
 
     def to_route(cand: Mapping[str, Any]) -> Dict[str, Any]:
         steps_out = []
@@ -1565,7 +1766,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                 "nodeId": s["node"], "typeId": node.get("type"),
                 **{k:s[k] for k in ("teleportTo","greenBudget") if k in s},
                 "name": str((entry or {}).get("name") or ("未知" if not node.get("revealed") else node.get("type"))),
-                "kind": s["kind"], "cost": s["cost"], "value": _round(s["gain"]),
+                "kind": s["kind"], "cost": s["cost"], "value": _display_score(s["gain"]),
                 "mode": s.get("mode") or s["kind"],
                 "item": s.get("item"), "itemId": s.get("itemId"),
                 "inventoryNotes": list(s.get("inventoryNotes", [])),
@@ -1573,6 +1774,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                 "usesBefore": s.get("usesBefore"),
                 "usesAfter": s.get("usesAfter"),
                 "keepCost": s.get("keepCost", 0),
+                "movementWeight": s.get("keepCost", 0),
                 "keepReason": s.get("keepReason"),
                 "apBefore": s["apBefore"], "apAfter": s["apAfter"], "apRefund": s.get("apRefund", 0),
                 "knowledgeReason": node.get("knowledgeReason"),
@@ -1585,16 +1787,25 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                                    state.get("relicIds", []), state.get("current"))
         movement_cost = sum(int(s.get("cost") or 0) for s in cand["steps"])
         refund_total = sum(int(s.get("apRefund") or 0) for s in cand["steps"])
+        evidence = {}
+        if history_advice and history_advice.enabled and steps_out and cand.get("routeClass") == "legal":
+            head = steps_out[0]
+            if (head.get("itemId") and head["typeId"] not in UNKNOWN_TYPES
+                    and planner.confirmed[head["nodeId"]] and not head.get("exploration")):
+                info = history_advice.details(head["itemId"], head["typeId"])
+                evidence["history"] = dict(info, changed=bool(cand.get("historyChanged")))
         return {
+            **evidence,
             "nodes": list(cand["path"]),
             "steps": steps_out,
             "carry": planner.route_carry(steps_out).summary() if planner.reserve else None,
             "economy": portfolio.estimate(cand["steps"], nodes, current),
-            "score": _round(cand["score"]),
+            "score": _display_score(cand["score"]),
             "scoreLabel": SCORE_LABEL,
             "routeClass": cand.get("routeClass", "legal"),
             "conditionalReason": cand.get("conditionalReason"),
             "movementCost": movement_cost,
+            "movementWeight": movement.assignment_key(cand["steps"])[0],
             "refund": refund_total,
             "netApChange": movement_cost - refund_total,
             "apCost": movement_cost - refund_total,
@@ -1645,10 +1856,11 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
         primary["reason"] = _reason(first, state, nodes, ctx)
         primary["label"] = "当前可走段" if trip else "主推荐"
         next_items.append(_brief(primary))
-        first_key = _first_key(first)
         for cand in actionable[1:]:
-            if _first_key(cand) == first_key:
+            if cand["steps"][0]["node"] == first["steps"][0]["node"]:
                 continue
+            if id(cand) not in allocated:
+                cand = allocate(cand)
             alt = to_route(cand)
             alt["reason"] = _reason(cand, state, nodes, ctx)
             alt["label"] = "不同首步备选"
@@ -1743,7 +1955,7 @@ def plan_state(raw_state: Mapping[str, Any], *, nodes_data, squads_data, relics_
                                  automatic=planner.auto_landing,
                                  limited=planner.reserve_limited)
                             if planner and planner.reserve else None),
-        "flight": _flight_summary(planner, actionable, conditional,
+        "flight": _flight_summary(planner, actionable[:1] + witnesses, conditional,
                                   raw_state if isinstance(raw_state, Mapping) else {}),
         "alternative": alternative,
         "routes": routes,
@@ -1901,14 +2113,15 @@ def _route_brief_summary(cand: Mapping[str, Any]) -> Dict[str, Any]:
         "nodes": list(cand.get("path") or []),
         **({"steps": [{"nodeId":s["node"],"teleportTo":s.get("teleportTo")} for s in steps]}
            if any("teleportTo" in s for s in steps) else {}),
-        "score": _round(cand.get("score")),
+        "score": _display_score(cand.get("score")),
         "routeClass": cand.get("routeClass"),
         "apLeft": cand.get("apLeft"),
         "firstMode": (steps[0].get("mode") if steps else None),
         "firstItem": (steps[0].get("item") if steps else None),
         "itemsUsed": [{"item": s.get("item"), "before": s.get("usesBefore"),
                        "after": s.get("usesAfter"), "cost": s.get("cost")} for s in used],
-        "keepCost": _round(sum(float(s.get("keepCost") or 0) for s in steps)),
+        "keepCost": movement.assignment_key(steps)[0],
+        "movementWeight": movement.assignment_key(steps)[0],
     }
 
 
@@ -1962,6 +2175,8 @@ def _flight_summary(planner, actionable: List[Dict[str, Any]], conditional: List
         "freeLast": bool(it.get("rule") and "satiate" in planner.state.get("relicIds", [])),
         "freeNow": item_effects.free(it, it["uses"], planner.state.get("relicIds", [])),
         "breakOnUse": it["broken"],
+        "movementWeight": _round(it["keepCost"] + (movement.flight_premium(
+            planner.ctx.layer, planner.carry.big, planner.carry.big) if it["saveFlight"] else 0)),
         "keepCost": _round(it["keepCost"]), "highValueGain": _round(it["highValueGain"]),
         "hardReserve": it["hardReserve"], "configured": it["configured"],
         "missing": it["missing"], "configIssue": it["configIssue"],
@@ -1980,9 +2195,9 @@ def _flight_summary(planner, actionable: List[Dict[str, Any]], conditional: List
             reasons.append(f"主推荐分 {first['score']:.2f}；步行最佳 {best_walk['score']:.2f}")
     elif first is not None:
         decision = "keep"
-        reasons.append("主推荐（同一排序）走步行：保留次数，不用加工品")
+        reasons.append("主路线全程可以步行，保留所有加工品")
         if best_item is not None:
-            reasons.append(f"使用加工品的路线排序更后（分 {best_item['score']:.2f}）")
+            reasons.append(f"使用加工品的可选走法收益 {best_item['score']:.2f}")
     elif conditional_names:
         decision = "conditional"
         reasons.append("只有条件方案会用到加工品（前提未确认），不作为可用推荐")
@@ -2007,7 +2222,7 @@ def _flight_summary(planner, actionable: List[Dict[str, Any]], conditional: List
         "heuristic": {
             "keepCost": _round(reference["keepCost"]),
             "highValueGain": _round(reference["highValueGain"]),
-            "note": "先检查二四连打与单件预留，再按保留代价比较可选路线。",
+            "note": "先按收益和目标确定可行路线，再选择全程移动代价最低的组合。",
         },
         "reasons": reasons,
     }
@@ -2030,18 +2245,13 @@ def _brief(route: Mapping[str, Any]) -> Dict[str, Any]:
         "score": route.get("score"),
         "immediate": first.get("value"),
         "cost": first.get("cost"),
+        "movementWeight": first.get("movementWeight", 0),
         "endKind": route.get("endKind"),
         "routeClass": route.get("routeClass", "legal"),
         "rewardBasis": route.get("rewardBasis", "confirmed"),
         "reason": route.get("reason"),
         "label": route.get("label"),
     }
-
-
-def _first_key(cand: Mapping[str, Any]) -> Any:
-    if not cand.get("steps"):
-        return None
-    return _action_key(cand["steps"][0])
 
 
 def _action_key(step: Mapping[str, Any]) -> Tuple[str, str, Optional[str]]:

@@ -47,6 +47,8 @@
 .trip-step small { color:#9cabb9; font-size:11px; }
 .trip-step .trip-role, .trip-step .trip-fog { margin-left:5px; color:var(--trip-ink); }
 .trip-item { color:var(--trip-ink); }
+.trip-step .trip-cost, .trip-total { display:block; color:#91d6d2; font-variant-numeric:tabular-nums; }
+.trip-total { padding:6px 12px; }
 .trip-walk { color:#a9b6c4; }
 .trip-ap { text-align:right; white-space:nowrap; }
 .trip-ap small { display:block; }

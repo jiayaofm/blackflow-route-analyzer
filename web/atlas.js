@@ -397,5 +397,5 @@ window.MapAtlas=(()=>{
     window.addEventListener('resize',place);
     window.addEventListener('scroll',place,{passive:true});
   }
-  return {decorate,badges,drawDomain,fieldLabel,markerControls,bind,close,refresh(value){info=value;render()}};
+  return {icon,decorate,badges,drawDomain,fieldLabel,markerControls,bind,close,refresh(value){info=value;render()}};
 })();

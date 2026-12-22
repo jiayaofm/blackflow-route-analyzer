@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "layer": 5,
+  "ap": 2,
+  "current": "a",
+  "currentConfirmed": true,
+  "currentVerified": true,
+  "nodes": [
+    {
+      "id": "a",
+      "type": "forest_empty",
+      "x": 0.26,
+      "y": 0.82,
+      "gridXY": [
+        0,
+        0
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "completed",
+      "completed": true
+    },
+    {
+      "id": "b",
+      "type": "combat_normal",
+      "x": 0.5,
+      "y": 0.82,
+      "gridXY": [
+        1,
+        0
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    },
+    {
+      "id": "c",
+      "type": "combat_elite",
+      "x": 0.5,
+      "y": 0.18,
+      "gridXY": [
+        1,
+        2
+      ],
+      "source": "memory",
+      "confirmed": true,
+      "existsConfirmed": true,
+      "revealed": true,
+      "typeStatus": "confirmed",
+      "knowledgeReason": "confirmed",
+      "completionStatus": "not-started"
+    }
+  ],
+  "edges": [],
+  "difficulty": 16,
+  "squadId": "civilization",
+  "goal": {
+    "requireExit": false
+  },
+  "comboReserve": false,
+  "memoryMoves": [
+    {
+      "id": "rogue_6_scrap_M_03",
+      "name": "标准引擎",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true
+    },
+    {
+      "id": "rogue_6_scrap_M_15",
+      "name": "鸣笛",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true
+    }
+  ],
+  "flight": {
+    "uses": 1,
+    "apCost": 1,
+    "name": "结构性原理",
+    "reachKind": "any",
+    "crossLayer": true
+  },
+  "huntPolicy": {
+    "mode": "allow"
+  },
+  "useHistory": false
+}

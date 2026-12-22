@@ -5,6 +5,56 @@ window.bindHistory = function(getPayload,getPlan,getRelics,replan,esc) {
   let list=[],seq=0,openedPlan=null;
   const txt=(id,text)=>{$(id).textContent=text};
   const num=id=>Math.min(99,Math.max(0,Math.trunc($(id).valueAsNumber||0)));
+  const useHistory=$('hist-use'), side=$('hist-side'), items=$('hist-item');
+  const pref='blackflow.history.ranking';
+  try { useHistory.checked=localStorage.getItem(pref)!=='off'; } catch {}
+  useHistory.onchange=()=>{
+    try { localStorage.setItem(pref,useHistory.checked?'on':'off'); } catch {}
+    replan();
+  };
+  side.onchange=replan;
+  function evidence(h) {
+    if(!h?.matched || !h.target)return '';
+    const t=h.target;
+    return '<details class="econ-line hist-evidence"><summary>'+
+      (h.changed?'历史同分排序':'历史参考')+' · '+esc(t.name)+' '+t.count+'/'+h.moves+' 次</summary>'+
+      '<div>'+esc(h.criteria.join(' · '))+'，覆盖 '+h.runs+' 局，'+t.runs+' 局选过该落点。'+
+      (h.changed?'仅在同分、同首步道具的路线间调整顺序。':'未改变此路线的排序。')+'</div></details>';
+  }
+  function drawContext(){
+    const d=getPlan()?.movementAdvice;
+    items.hidden=!d;
+    if(!d){
+      txt('hist-context-info','暂无对应样本。可载入地图并规划，或核对主图与附区设置。');
+      txt('hist-match','');txt('hist-context-note','');$('hist-rule').hidden=true;return;
+    }
+    const prev=items.value, first=getPlan()?.primary?.steps?.[0]?.itemId;
+    const held=new Set((getPayload().movementItems||[]).filter(x=>x.uses>0).map(x=>x.id));
+    items.replaceChildren(...Object.entries(d.items).map(([id,x])=>new Option((held.has(id)?'持有 · ':'')+x.item,id)));
+    items.value=[prev,first,...held,'rogue_6_scrap_M_09'].find(id=>d.items[id])||items.value;
+    function show(){
+      const x=d.items[items.value];
+      if(!x)return;
+      txt('hist-context-info','当前第 '+d.layer+' 层 · '+(d.side?'附区':'主图')+'全层共 '+d.runs+' 局 '+d.total+' 次（个人补录 '+d.manual+' 次） · '+
+        (d.enabled?(x.reordered?'已用于同分排序':'同分时参考'):'仅展示'));
+      const caption=x.matched?x.criteria.join(' / ')+'　'+x.runs+' 局 '+x.moves+' 次':
+        '该加工品只有 '+x.itemRuns+' 局 '+x.itemMoves+' 次，以下为同区域全局频次';
+      $('hist-match').innerHTML='<div class="hist-criteria">'+esc(caption)+'</div>'+x.top.map((t,i)=>
+        '<div class="hist-rank"><span>'+(i+1)+'　'+esc(t.name)+'</span><meter min="0" max="'+x.moves+'" value="'+t.count+'"></meter>'+
+        '<span>'+(t.count?t.count+'/'+x.moves+' 次 · '+t.runs+' 局':'上级补位 · 0 次')+'</span></div>').join('');
+      const top=x.top[0];
+      $('hist-rule').hidden=!(top?.count && x.matched && top.baseline && x.population);
+      if(!$('hist-rule').hidden){
+        const pct=n=>(100*n).toFixed(1)+'%';
+        txt('hist-rule-text',x.item+' → '+top.name+'。同条件下，全部加工品有 '+top.baseline+'/'+x.population+
+            ' 次前往这里。该组合支持度 '+pct(top.count/x.population)+'，置信度 '+pct(top.count/x.moves)+
+            '，提升度 '+(top.count*x.population/(x.moves*top.baseline)).toFixed(2)+'。仅描述历史选择，未校正当时可达范围。');
+      }
+      txt('hist-context-note',x.matched?(x.top.some(t=>!t.count)?'补位来自更宽条件下的频次。':'')+
+        '至少两局选过的落点才能参与同分比较。':'样本不足，显示全区域常见落点，仅供参考。');
+    }
+    items.onchange=show;show();
+  }
   const settings=()=>({prefer:$('econ-prefer').checked,picked:num('econ-pick'),recruits:num('econ-recruit'),reveals:num('econ-reveal')});
   for(const el of $('economy').querySelectorAll('input')) el.onchange=()=>{
     if(el.type==='number')el.value=num(el.id);
@@ -81,7 +131,7 @@ window.bindHistory = function(getPayload,getPlan,getRelics,replan,esc) {
   }
   function failure(e){msg.textContent=e.message||'操作失败'}
   $('history-open').onclick=()=>{
-    dialog.showModal();
+    dialog.showModal();drawContext();
     const plan=openedPlan=getPlan();
     const first=plan?.primary?.steps?.[0];
     $('hist-save').disabled=!first;
@@ -106,8 +156,8 @@ window.bindHistory = function(getPayload,getPlan,getRelics,replan,esc) {
     $('hist-actual').disabled=true;
     try{
       await api('record',{action:'actual',key,node,mode:item?'item':value,itemId:item?value:null,nextAp:ap.value===''?null:ap.valueAsNumber});
-      await load(key);msg.textContent='已记录实际选择，保留原推荐。';
+      await load(key);msg.textContent='已记录实走选择。确认类型的加工品首步将在下次规划时更新。';replan();
     }catch(e){failure(e)}finally{$('hist-actual').disabled=false}
   };
-  return {settings,route};
+  return {settings,route,evidence,refresh:()=>{if(dialog.open)drawContext()}};
 };

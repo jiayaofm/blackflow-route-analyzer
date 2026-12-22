@@ -127,8 +127,12 @@ class ItineraryTest(unittest.TestCase):
         result = server.handle_plan({"state": state})
         trip = result["itinerary"]
         self.assertEqual(trip["apLeft"], 1)
-        self.assertEqual([s["item"] for s in trip["steps"] if s["nodeId"] == "island"],
-                         ["一次性喷气背包"])
+        # Both full-map jumps are required. At equal total weight, spend
+        # the cheaper one first and keep the zero-AP jetpack for the return.
+        self.assertEqual([(s["nodeId"], s["item"]) for s in trip["steps"]
+                          if s["nodeId"] in ("island", "source")],
+                         [("island", "结构性原理"), ("source", "一次性喷气背包")])
+        self.assertEqual(trip["movementWeight"], 10)
         self.assertNotIn("坎诺特的触须", [s["item"] for s in trip["steps"]])
 
     def test_island_reveal_triggers_paint_and_keeps_diagonal(self):

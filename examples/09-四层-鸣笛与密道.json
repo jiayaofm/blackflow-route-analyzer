@@ -1,0 +1,2216 @@
+{
+  "schemaVersion": 2,
+  "layer": 4,
+  "ap": 7,
+  "current": "m403",
+  "currentConfirmed": true,
+  "currentVerified": true,
+  "difficulty": 16,
+  "riskMode": "aggressive",
+  "huntPolicy": {
+    "mode": "prefer"
+  },
+  "squadId": "civilization",
+  "civilization": {
+    "tier": 2,
+    "unlocked": true
+  },
+  "comboReserve": true,
+  "endingId": "ending_1",
+  "endingMarks": {
+    "alpha": true,
+    "beta": true,
+    "prayer": true,
+    "pact": false,
+    "layer": 4,
+    "fourth": "m1102",
+    "entry": null,
+    "target": null
+  },
+  "idealDomain": {
+    "present": true,
+    "manual": false,
+    "fromMemory": true,
+    "areaKnown": true,
+    "sourceNode": "m405",
+    "source": {
+      "x": 0.3881818181818182,
+      "y": 0.26741818181818183
+    },
+    "affected": [
+      "m402",
+      "m403",
+      "m304",
+      "m404",
+      "m504",
+      "m604",
+      "m105",
+      "m205",
+      "m305",
+      "m405",
+      "m505",
+      "m605"
+    ],
+    "boundary": []
+  },
+  "resource": {
+    "originium": 14,
+    "originiumKnown": true,
+    "inventoryKnown": true,
+    "collectibles": 28
+  },
+  "goal": {
+    "requireExit": true,
+    "exitKind": "any"
+  },
+  "nodes": [
+    {
+      "id": "m101",
+      "type": "forest_empty",
+      "x": 0.16454545454545455,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        1,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m201",
+      "type": "unknown_sly",
+      "x": 0.23909090909090908,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        2,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m301",
+      "type": "forest_empty",
+      "x": 0.3136363636363636,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        3,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": true
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m401",
+      "type": "wish_granted",
+      "x": 0.3881818181818182,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        4,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m501",
+      "type": "feather_view",
+      "x": 0.46272727272727265,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        5,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m601",
+      "type": "safe_corner",
+      "x": 0.5372727272727272,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        6,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m701",
+      "type": "lost_wonderland",
+      "x": 0.6118181818181817,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        7,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m1001",
+      "type": "forest_empty",
+      "x": 0.8354545454545453,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        10,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m1101",
+      "type": "unknown_sly",
+      "x": 0.9099999999999999,
+      "y": 0.7325818181818182,
+      "gridXY": [
+        11,
+        1
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m102",
+      "type": "unknown_sly",
+      "x": 0.16454545454545455,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        1,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m202",
+      "type": "unknown_fierce",
+      "x": 0.23909090909090908,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        2,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m302",
+      "type": "unknown_sly",
+      "x": 0.3136363636363636,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        3,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m402",
+      "type": "winding_path",
+      "x": 0.3881818181818182,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        4,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": true,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m602",
+      "type": "emergency_help",
+      "x": 0.5372727272727272,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        6,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m702",
+      "type": "forest_empty",
+      "x": 0.6118181818181817,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        7,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m902",
+      "type": "unknown_sly",
+      "x": 0.7609090909090909,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        9,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m1002",
+      "type": "unknown_sly",
+      "x": 0.8354545454545453,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        10,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m1102",
+      "type": "destiny_point",
+      "x": 0.9099999999999999,
+      "y": 0.6162909090909091,
+      "gridXY": [
+        11,
+        2
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": true,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m3",
+      "type": "forest_empty",
+      "x": 0.09,
+      "y": 0.5,
+      "gridXY": [
+        0,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": true
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m103",
+      "type": "forest_empty",
+      "x": 0.16454545454545455,
+      "y": 0.5,
+      "gridXY": [
+        1,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m203",
+      "type": "unknown_fierce",
+      "x": 0.23909090909090908,
+      "y": 0.5,
+      "gridXY": [
+        2,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m403",
+      "type": "forest_empty",
+      "x": 0.3881818181818182,
+      "y": 0.5,
+      "gridXY": [
+        4,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "current",
+      "completed": true,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m503",
+      "type": "winding_path",
+      "x": 0.46272727272727265,
+      "y": 0.5,
+      "gridXY": [
+        5,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": true,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m603",
+      "type": "random_event",
+      "x": 0.5372727272727272,
+      "y": 0.5,
+      "gridXY": [
+        6,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m703",
+      "type": "unknown_sly",
+      "x": 0.6118181818181817,
+      "y": 0.5,
+      "gridXY": [
+        7,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m903",
+      "type": "unknown_fierce",
+      "x": 0.7609090909090909,
+      "y": 0.5,
+      "gridXY": [
+        9,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m1003",
+      "type": "unknown_fierce",
+      "x": 0.8354545454545453,
+      "y": 0.5,
+      "gridXY": [
+        10,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m1103",
+      "type": "unknown_sly",
+      "x": 0.9099999999999999,
+      "y": 0.5,
+      "gridXY": [
+        11,
+        3
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m4",
+      "type": "forest_empty",
+      "x": 0.09,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        0,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": true
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m104",
+      "type": "forest_empty",
+      "x": 0.16454545454545455,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        1,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m304",
+      "type": "forest_empty",
+      "x": 0.3136363636363636,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        3,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m404",
+      "type": "forest_empty",
+      "x": 0.3881818181818182,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        4,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m504",
+      "type": "unknown_sly",
+      "x": 0.46272727272727265,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        5,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m604",
+      "type": "unknown_sly",
+      "x": 0.5372727272727272,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        6,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m704",
+      "type": "unknown_sly",
+      "x": 0.6118181818181817,
+      "y": 0.3837090909090909,
+      "gridXY": [
+        7,
+        4
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m5",
+      "type": "dangerous_end",
+      "x": 0.09,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        0,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": false,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m105",
+      "type": "unknown_sly",
+      "x": 0.16454545454545455,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        1,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "event",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m205",
+      "type": "forest_empty",
+      "x": 0.23909090909090908,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        2,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m305",
+      "type": "forest_empty",
+      "x": 0.3136363636363636,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        3,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": true,
+      "revealed": true,
+      "knowledgeReason": "confirmed",
+      "typeStatus": "confirmed",
+      "memoryReviewed": true,
+      "unknownKind": null,
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": true
+    },
+    {
+      "id": "m405",
+      "type": "unknown_fierce",
+      "x": 0.3881818181818182,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        4,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": true,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m505",
+      "type": "unknown_fierce",
+      "x": 0.46272727272727265,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        5,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    },
+    {
+      "id": "m605",
+      "type": "unknown_fierce",
+      "x": 0.5372727272727272,
+      "y": 0.26741818181818183,
+      "gridXY": [
+        6,
+        5
+      ],
+      "source": "memory",
+      "existsConfirmed": true,
+      "confirmed": false,
+      "revealed": false,
+      "knowledgeReason": "game-fog",
+      "typeStatus": "unknown",
+      "memoryReviewed": false,
+      "unknownKind": "combat",
+      "completionStatus": "not-started",
+      "completed": false,
+      "repeatable": false,
+      "idealSource": false,
+      "idealDomain": true,
+      "markerRead": {
+        "roamer": false
+      },
+      "ending4Prelude": false,
+      "unlabeledDot": false
+    }
+  ],
+  "edges": [
+    {
+      "to": "m4",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m5"
+    },
+    {
+      "to": "m104",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m4"
+    },
+    {
+      "to": "m105",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m104"
+    },
+    {
+      "to": "m205",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m105"
+    },
+    {
+      "to": "m103",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m104"
+    },
+    {
+      "to": "m3",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m103"
+    },
+    {
+      "to": "m102",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m103"
+    },
+    {
+      "to": "m101",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m102"
+    },
+    {
+      "to": "m202",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m102"
+    },
+    {
+      "to": "m203",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m202"
+    },
+    {
+      "to": "m302",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m202"
+    },
+    {
+      "to": "m301",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m302"
+    },
+    {
+      "to": "m201",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m301"
+    },
+    {
+      "to": "m202",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m201"
+    },
+    {
+      "to": "m401",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m301"
+    },
+    {
+      "to": "m402",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m401"
+    },
+    {
+      "to": "m501",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m401"
+    },
+    {
+      "to": "m601",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m501"
+    },
+    {
+      "to": "m701",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m601"
+    },
+    {
+      "to": "m702",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m701"
+    },
+    {
+      "to": "m703",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m702"
+    },
+    {
+      "to": "m704",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m703"
+    },
+    {
+      "to": "m602",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m601"
+    },
+    {
+      "to": "m603",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m602"
+    },
+    {
+      "to": "m503",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m603"
+    },
+    {
+      "to": "m403",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m503"
+    },
+    {
+      "to": "m604",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m603"
+    },
+    {
+      "to": "m605",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m604"
+    },
+    {
+      "to": "m504",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m604"
+    },
+    {
+      "to": "m505",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m504"
+    },
+    {
+      "to": "m405",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m505"
+    },
+    {
+      "to": "m404",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m504"
+    },
+    {
+      "to": "m304",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m404"
+    },
+    {
+      "to": "m305",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m304"
+    },
+    {
+      "to": "m1003",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m903"
+    },
+    {
+      "to": "m1103",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1003"
+    },
+    {
+      "to": "m1102",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1103"
+    },
+    {
+      "to": "m1002",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1102"
+    },
+    {
+      "to": "m902",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1002"
+    },
+    {
+      "to": "m903",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m902"
+    },
+    {
+      "to": "m1101",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1102"
+    },
+    {
+      "to": "m1001",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1101"
+    },
+    {
+      "to": "m1002",
+      "cells": 1,
+      "source": "memory",
+      "observed": true,
+      "structureStatus": "confirmed",
+      "cellsStatus": "confirmed",
+      "confirmationSource": "memory",
+      "cellsKnown": true,
+      "cellsSource": "memory",
+      "unitCandidate": true,
+      "from": "m1001"
+    }
+  ],
+  "memoryMoves": [
+    {
+      "id": "rogue_6_scrap_M_11",
+      "name": "结构性原理",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_09",
+      "name": "老妈妈的融雪",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "name": "标准引擎",
+      "uses": 6,
+      "charges": [
+        3,
+        3
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_06",
+      "name": "试作外骨骼",
+      "uses": 2,
+      "charges": [
+        2
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_01",
+      "name": "报废轮子",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_15",
+      "name": "鸣笛",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    }
+  ],
+  "movementItems": [
+    {
+      "id": "rogue_6_scrap_M_11",
+      "name": "结构性原理",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_09",
+      "name": "老妈妈的融雪",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "name": "标准引擎",
+      "uses": 6,
+      "charges": [
+        3,
+        3
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_06",
+      "name": "试作外骨骼",
+      "uses": 2,
+      "charges": [
+        2
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_01",
+      "name": "报废轮子",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    },
+    {
+      "id": "rogue_6_scrap_M_15",
+      "name": "鸣笛",
+      "uses": 1,
+      "charges": [
+        1
+      ],
+      "source": "memory",
+      "autoRule": true,
+      "apCost": 1
+    }
+  ],
+  "memoryGoods": [
+    {
+      "id": "rogue_6_scrap_M_11",
+      "key": "demo_0",
+      "name": "结构性原理",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "全图",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_09",
+      "key": "demo_1",
+      "name": "老妈妈的融雪",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至任意非作战节点，且移动后希望+2（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "非作战节点",
+        "apCost": 1,
+        "enabled": true,
+        "note": "移动后希望 +2，未折算评分"
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "key": "demo_2",
+      "name": "标准引擎",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 3,
+      "remainingUses": 3,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "相邻 8 格",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "key": "demo_3",
+      "name": "标准引擎",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 3,
+      "remainingUses": 3,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "相邻 8 格",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_06",
+      "key": "demo_4",
+      "name": "试作外骨骼",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 2,
+      "remainingUses": 2,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "同行或同列 3 格内",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_01",
+      "key": "demo_5",
+      "name": "报废轮子",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "同行或同列 2 格内",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_15",
+      "key": "demo_6",
+      "name": "鸣笛",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至周围12格内的任意作战节点（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "周围 12 格内作战点",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    }
+  ],
+  "ownedParts": [
+    {
+      "id": "rogue_6_scrap_M_11",
+      "key": "demo_0",
+      "name": "结构性原理",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "全图",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_09",
+      "key": "demo_1",
+      "name": "老妈妈的融雪",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至任意非作战节点，且移动后希望+2（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "非作战节点",
+        "apCost": 1,
+        "enabled": true,
+        "note": "移动后希望 +2，未折算评分"
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "key": "demo_2",
+      "name": "标准引擎",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 3,
+      "remainingUses": 3,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "相邻 8 格",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_03",
+      "key": "demo_3",
+      "name": "标准引擎",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 3,
+      "remainingUses": 3,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "相邻 8 格",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_06",
+      "key": "demo_4",
+      "name": "试作外骨骼",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 2,
+      "remainingUses": 2,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "同行或同列 3 格内",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_01",
+      "key": "demo_5",
+      "name": "报废轮子",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "同行或同列 2 格内",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    },
+    {
+      "id": "rogue_6_scrap_M_15",
+      "key": "demo_6",
+      "name": "鸣笛",
+      "value": 1,
+      "kind": "move",
+      "effect": "装载后能够移动至周围12格内的任意作战节点（可移动1次）",
+      "model": "移动规划",
+      "equipped": false,
+      "useCnt": 1,
+      "remainingUses": 1,
+      "usesSource": "useCnt",
+      "rule": {
+        "label": "周围 12 格内作战点",
+        "apCost": 1,
+        "enabled": true,
+        "note": ""
+      }
+    }
+  ],
+  "memoryLimit": 14,
+  "memorySession": "synthetic-screenshot",
+  "description": "按四层截图构造的离线模拟，非本局实测存档。只还原可见移动道具，余次为估计。"
+}

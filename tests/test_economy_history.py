@@ -56,7 +56,7 @@ class Economics(unittest.TestCase):
     def test_real_tie(self):
         st=sample()
         # Two movement items with the same destination and item cost.
-        st['movementItems']=[item(2,1),item(10,1)]
+        st['movementItems']=[dict(item(2,1),keepCost=.75),dict(item(10,1),keepCost=.75)]
         st['movementItems'][0]['name']='A'
         st['movementItems'][1]['name']='Z'
         a=server.handle_plan(dict(state=st))['primary']

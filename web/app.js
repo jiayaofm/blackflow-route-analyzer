@@ -52,7 +52,6 @@
     flightAp: $('#flight-ap'),
     flightReserve: $('#flight-reserve'),
     flightKeep: $('#flight-keep'),
-    flightHigh: $('#flight-high'),
     flightCross: $('#flight-cross'),
     flightBlock: $('#flight-block'),
     flightBody: $('#flight-body'),
@@ -181,6 +180,8 @@
     dragging: null,
     map: null,
     result: null,
+    exploreIndex: null,
+    exitOverlay: null,
     revision: 0,
     planSeq: 0,
     analyzeSeq: 0,
@@ -230,14 +231,14 @@
     return n.length > 3 ? n.slice(0, 3) : n;
   }
   function nodeById(id) { return state.map.nodes.find((n) => n.id === id) || null; }
-  let fogPanel;
+  let fogPanel, nextStep;
   function touch() {
     fogPanel?.invalidate();
     state.revision += 1;
     state.map.revision = state.revision;
     state.planSeq += 1; // 立即作废在途规划（不等 220ms 防抖）
     state.analyzeSeq += 1; // 地图已变，迟到的识别结果不再适用
-    if (state.result) { state.result = null; renderResults(null); }
+    if (state.result || nextStep?.pending) renderResults(null);
   }
   function uid() {
     let i = 1;
@@ -461,8 +462,10 @@
           apCost: clamp(int(f.apCost, 1), 0, 5),
           hardReserve: clamp(int(f.hardReserve, 0), 0, 9),
           saveFlight: f.saveFlight !== false,
-          keepCost: Math.max(0, Math.min(5, Number(f.keepCost) || 0.75)),
-          highValueGain: Math.max(0, Math.min(50, Number(f.highValueGain) || 7)),
+          // A blank manual field delegates to the current backend defaults. Zero is explicit.
+          keepCost: f.keepCost == null || f.keepCost === '' || !Number.isFinite(+f.keepCost)
+            ? undefined : clamp(+f.keepCost, 0, 5),
+          highValueGain: clamp(num(f.highValueGain, 7), 0, 50),
           crossLayer: !!f.crossLayer,
           source: 'manual',
         };
@@ -684,8 +687,7 @@
     renderOriginium();
     if (els.flightReserve) els.flightReserve.value = String(fl.hardReserve || 0);
     $('#flight-save').checked = fl.saveFlight!==false;
-    if (els.flightKeep) els.flightKeep.value = String(fl.keepCost == null ? 0.75 : fl.keepCost);
-    if (els.flightHigh) els.flightHigh.value = String(fl.highValueGain == null ? 7 : fl.highValueGain);
+    if (els.flightKeep) els.flightKeep.value = fl.keepCost ?? '';
     if (els.flightCross) els.flightCross.checked = !!fl.crossLayer;
     Array.from(els.relicList.querySelectorAll('input[type=checkbox]')).forEach((cb) => {
       cb.checked = (m.relicIds || []).includes(cb.value);
@@ -893,15 +895,17 @@
     const m = state.map;
     els.layerEdges.innerHTML = '';
     els.layerNodes.innerHTML = '';
-    const route = state.result?.primary;
-    let trip = state.exitOverlay ? tunnelPreview(state.result?.meta?.exit) : state.result?.itinerary;
+    const preview = state.result?.exploration?.[state.exploreIndex];
+    const route = preview || state.result?.primary;
+    const firstMove = nextStep.render(route);
+    let trip = firstMove || (state.exitOverlay ? tunnelPreview(state.result?.meta?.exit) : !preview && state.result?.itinerary);
     // Reuse the numbered itinerary overlay so item jumps between disconnected
     // nodes do not disappear from the early ending route.
-    if (!state.exitOverlay && !trip && route && (state.result.sandRoute?.status === 'planned' ||
+    if (!state.exitOverlay && !trip && route && (preview || state.result.sandRoute?.status === 'planned' ||
         state.result.prayerExit?.status === 'planned' || route.steps?.some(s=>s.teleportTo))) {
       trip = {nodes:route.nodes, steps:route.steps.map((s,i)=>({...s,from:route.nodes[i]}))};
     }
-    const primaryPath = trip ? [] : state.exitOverlay || state.result?.primary?.nodes || [];
+    const primaryPath = trip ? [] : state.exitOverlay || route?.nodes || [];
     const highlight = new Set(trip?.nodes || primaryPath);
     for (const step of trip?.steps || []) if (step.teleportTo) highlight.add(step.nodeId);
 
@@ -1029,7 +1033,25 @@
     els.mapSummary.textContent = `${m.nodes.length} 节点 / ${m.edges.length} 通路` + (m.current ? ` · 当前 ${m.current}` : '');
   }
 
-  function fmtScore(v) { return (v >= 0 ? '' : '') + Number(v).toFixed(2); }
+  function fmtScore(v) { return Number(v).toFixed(2); }
+
+  // Use the solver's totals, since later moves can cost more than the first charge.
+  function routeMetrics(route) {
+    const hasWeight = Number.isFinite(route.movementWeight);
+    const label = hasWeight ? '路线收益' : '启发式评分';
+    const weight = hasWeight
+      ? `<span class="route-weight" title="仅比较同一路线的走法，越低越省。步行代价为 0。">移动代价 <b>${fmtScore(route.movementWeight)}</b></span>`
+      : '';
+    return `<div class="route-metrics"><span class="score" title="启发式收益评分，未校准"><span class="score-unit">${label}</span> ${fmtScore(route.score)}</span>${weight}</div>`;
+  }
+
+  function stepWeight(step) {
+    if (!step.item || !Number.isFinite(step.movementWeight)) return '';
+    const amount = '代价 ' + fmtScore(step.movementWeight);
+    if (!step.keepReason) return ` <span class="step-weight">${amount}</span>`;
+    const why = esc(step.keepReason);
+    return ` <details class="step-weight"><summary title="${why}">${amount}</summary><span>${why}</span></details>`;
+  }
 
   function endBadge(route) {
     if (route.endKind === 'exit') return '<span class="badge badge-exit">离层</span>';
@@ -1052,9 +1074,12 @@
   }
 
   let journal;
-  function renderRouteCard(route, label, cls) {
+  function renderRouteCard(route, label, cls, exploreIndex = null) {
     if (!route) return `<div class="empty muted small">${esc(label)}：暂无可达方案</div>`;
-    const classBadge = route.routeClass === 'conditional'
+    const classBadge = exploreIndex !== null
+      ? '<button type="button" class="explore-toggle" data-index="'+exploreIndex+
+        '" aria-controls="map" aria-pressed="false" aria-label="预览探索方案 '+(exploreIndex+1)+'">查看路线</button>'
+      : route.routeClass === 'conditional'
       ? '<span class="badge badge-cond">条件</span>'
       : route.routeClass === 'exploration'
         ? '<span class="badge badge-cond">探索 · 估计收益</span>'
@@ -1072,7 +1097,7 @@
         ? '曲折密道入口 '+tunnelLink(s.nodeId,'入口')+' → 传送至 '+tunnelLink(s.teleportTo,'落点')
         : `<span class="mono">${esc(s.nodeId)}</span> ${esc(s.name || s.typeId)}`;
       return `
-      <li>${location}${label} <span class="tag-mode">${mode}</span> <span class="muted">${route.rewardBasis !== 'confirmed' ? '~' : '+'}${Number(s.value).toFixed(2)} · ${s.cost} AP${s.keepCost?' · 保留代价 −'+esc(String(s.keepCost)):''}</span>${s.apRefund ? ` <span class="refund">返还 +${s.apRefund} AP</span>` : ''}${(s.inventoryNotes || []).map(note=>'<span class="item-effect">'+esc(note)+'</span>').join('')}</li>
+      <li>${location}${label} <span class="tag-mode">${mode}</span> <span class="muted">${route.rewardBasis !== 'confirmed' ? '~' : '+'}${Number(s.value).toFixed(2)} · ${s.cost} AP</span>${stepWeight(s)}${s.apRefund ? ` <span class="refund">返还 +${s.apRefund} AP</span>` : ''}${(s.inventoryNotes || []).map(note=>'<span class="item-effect">'+esc(note)+'</span>').join('')}</li>
     `;
     }).join('');
     const constraints = (route.constraints || []).filter((c) => c.status !== 'satisfied').map((c) => `<li class="tiny muted">约束 ${esc(c.id)}：${esc(c.status)}（${esc(c.evidence || '')}）</li>`).join('');
@@ -1082,13 +1107,14 @@
           <span class="card-label">${esc(route.label || label || '')}</span>
           ${classBadge}
           ${endBadge(route)}
-          <span class="score" title="启发式收益评分，未校准">${fmtScore(route.score)}<span class="score-unit">启发式</span></span>
         </div>
+        ${routeMetrics(route)}
         ${route.reason ? `<p class="reason">${esc(route.reason)}</p>` : ''}
         ${((route.notes || []).length || (route.premises || []).length) ? `<ul class="card-notes">${(route.notes || []).map((n) => `<li>${esc(n)}</li>`).join('')}${(route.premises || []).map((p) => `<li>前提：${esc(p.reason || p.type)}（节点 ${esc(p.node)}）</li>`).join('')}</ul>` : ''}
         ${route.carry && (state.map.memoryMoves?.length || state.map.flight?.uses) ?
           '<div class="tiny carry-left">路线结束剩余　'+carryText(route.carry)+'</div>' : ''}
         ${journal?.route(route.economy)||''}
+        ${journal?.evidence(route.history)||''}
         <ol class="steps">${steps}</ol>
         ${constraints ? `<ul class="card-constraints">${constraints}</ul>` : ''}
       </article>`;
@@ -1133,16 +1159,21 @@
     const decisionText = { use: '主路线使用', keep: '主路线保留', conditional: '条件输出（不可执行推荐）', 'no-route': '无可执行动作' }[flight.decision] || flight.decision;
     const walk = flight.walkBest;
     const best = flight.itemBest;
-    const fmt = (r) => (r ? `${fmtScore(r.score)} · ${esc(pathText(r))}` : '无');
-    const itemUses = best && best.itemsUsed && best.itemsUsed.length
-      ? best.itemsUsed.map((u) => `${u.item} ${u.before}→${u.after}`).join('；') : '未使用';
+    const fmt = (r) => {
+      if (!r) return '无';
+      const weight = Number.isFinite(r.movementWeight) ? ' · 代价 ' + fmtScore(r.movementWeight) : '';
+      return `${weight ? '收益' : '评分'} ${fmtScore(r.score)}${weight} · ${esc(pathText(r))}`;
+    };
     const nextRows = (state.result && state.result.next || []).slice(0, 3).map((n) => {
       const mode = n.mode === 'item' ? `使用${n.item || item.name}` : n.mode === 'reenter' ? '原地再访' : '步行';
       const jump = n.teleportTo ? ' → 传送至 '+esc(n.teleportTo) : '';
       return `<li>${esc(mode)} → <span class="mono">${esc(n.nodeId || '')}</span>${jump}（${n.cost} AP）</li>`;
     }).join('');
     els.flightBlock.hidden = false;
-    const details = (flight.items || []).map(r => {
+    const price = r => r.configured && Number.isFinite(r.movementWeight) ? r.movementWeight : Infinity;
+    const items = [...(flight.items || [])].sort((a,b) => price(a) - price(b));
+    const details = items.map(r => {
+      const weight = Number.isFinite(price(r)) ? ` <span class="single-cost">代价 ${fmtScore(r.movementWeight)}</span>` : '';
       const scope = r.rangeLabel || ({list:'指定节点', byFrom:'按起点计算', any:'全图非出口'})[r.reach?.kind] || '范围待核实';
       const targets = r.currentTargets || [];
       const role = {big:'大飞',line:'远距',near:'八向',flex:'两用'}[r.carryRole];
@@ -1151,21 +1182,42 @@
       const info = !r.configured ? '缺少参数，暂不规划' : targets.length
         ? targets.map(id => '<button type="button" class="mem-target" data-target="' + esc(id) + '">' + esc(id) + '</button>').join('')
         : '当前没有符合条件的目标';
-      return `<div class="mem-compare"><b>${esc(r.name)}</b> · 可用 ${esc(String(r.uses ?? '?'))} 次 · ${esc(costs)}${r.breakOnUse ? ' · 用后损毁' : ''}
-        <div>${esc(scope)} · ${origin} · 预留 ${esc(String(r.hardReserve || 0))} 次${r.saveFlight?' · 前期优先保留，连飞与耗尽加价':''}</div>
+      return `<div class="mem-compare"><b>${esc(r.name)}</b>${weight} · 可用 ${esc(String(r.uses ?? '?'))} 次 · ${esc(costs)}${r.breakOnUse ? ' · 用后损毁' : ''}
+        <div>${esc(scope)} · ${origin} · 预留 ${esc(String(r.hardReserve || 0))} 次${r.saveFlight?' · 已计前四层额外代价':''}</div>
         <div class="muted">${info}</div></div>`;
     }).join('');
     els.flightBody.innerHTML = `
       ${details}
-      <p>判定：<b>${esc(decisionText)}</b>${flight.items?.some(r=>r.saveFlight) ? '（各步保留代价见路线明细）' : flight.heuristic ? `（保留代价 ${flight.heuristic.keepCost}）` : ''}</p>
-      <p>步行最佳：${fmt(walk)}<br>加工品最佳：${fmt(best)}<br>本次用次：${esc(itemUses)}</p>
+      <p><b>${esc(decisionText)}</b></p>
+      <p>步行最佳：${fmt(walk)}<br>加工品最佳：${fmt(best)}</p>
       ${nextRows ? `<ul>${nextRows}</ul>` : ''}
       ${(flight.reasons || []).length ? `<ul>${flight.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
       `;
   }
 
+  // Previews are visual only. Keep the recommendation used by the journal intact.
+  function setRoutePreview(index = null, exitPath = null) {
+    state.exploreIndex = index;
+    state.exitOverlay = exitPath;
+    nextStep.resetAlternative();
+    const previewing = index !== null;
+    $('#map-title').textContent = previewing ? '探索方案 ' + (index + 1) : '主地图';
+    $('#explore-back').hidden = !previewing;
+    for (const button of els.explorationList.querySelectorAll('.explore-toggle')) {
+      const selected = index === Number(button.dataset.index);
+      button.closest('.card-explore').classList.toggle('is-preview', selected);
+      button.setAttribute('aria-pressed', String(selected));
+      button.textContent = selected ? '预览中' : '查看路线';
+    }
+    const walk = $('#walk-exit button');
+    if (walk) {
+      walk.textContent = exitPath ? '返回推荐路线' : '查看最短通路';
+      walk.setAttribute('aria-pressed', String(!!exitPath));
+    }
+    renderMap();
+  }
+
   function renderExitDistance(meta) {
-    state.exitOverlay = null;
     const box = $('#walk-exit');
     if (!box) return;
     const info = meta.exit;
@@ -1195,12 +1247,7 @@
     action.className = 'btn btn-small';
     action.textContent = '查看最短通路';
     action.setAttribute('aria-pressed', 'false');
-    action.onclick = () => {
-      state.exitOverlay = state.exitOverlay ? null : path;
-      action.textContent = state.exitOverlay ? '返回推荐路线' : '查看最短通路';
-      action.setAttribute('aria-pressed', String(!!state.exitOverlay));
-      renderMap();
-    };
+    action.onclick = () => setRoutePreview(null, state.exitOverlay ? null : path);
     box.append(line, details, action);
     box.hidden = false;
   }
@@ -1231,11 +1278,14 @@
     }
   }
 
-  function renderResults(result) {
+  function renderResults(result, failure = '') {
+    nextStep.setStatus('', failure);
     renderReserveResult(result);
     renderConceptResult(result);
     window.Itinerary.render($('#itinerary-advice'), result?.itinerary, state.map);
     state.result = result;
+    $('#route-method').hidden = ![result?.primary, result?.exploration?.[0], result?.conditional?.[0], result?.conditionalExit]
+      .some(route => Number.isFinite(route?.movementWeight));
     const meta = (result && result.meta) || {};
     renderExitDistance(meta);
     els.resultMeta.textContent = result ? '第 ' + meta.layer + ' 层 · ' + meta.ap + ' AP · ' +
@@ -1247,9 +1297,13 @@
       els.primary.innerHTML = '<div class="empty muted small">编辑地图或点「规划」</div>';
       els.alternative.innerHTML = '';
       els.routes.innerHTML = '';
+      els.explorationList.replaceChildren();
+      els.explorationBlock.hidden = true;
+      els.conditionalList.replaceChildren();
+      els.conditionalBlock.hidden = true;
       els.warnings.innerHTML = '';
       if (els.flightBlock) { els.flightBlock.hidden = true; els.flightBody.innerHTML = ''; }
-      renderMap();
+      setRoutePreview();
       return;
     }
     // 每次规划先清空阻断提示，避免上一次的旧文本残留在页面上
@@ -1279,13 +1333,14 @@
     els.routes.innerHTML = (result.routes || []).map((r, i) => `
       <div class="route-row">
         <span class="route-rank">${i + 1}</span>
-        <span class="route-score">${fmtScore(r.score)}</span>
+        <span class="route-score" title="路线收益">${fmtScore(r.score)}${Number.isFinite(r.movementWeight) ? `<small>代价 ${fmtScore(r.movementWeight)}</small>` : ''}</span>
         ${endBadge(r)}
         <span class="route-nodes mono small" title="${esc(pathText(r))}">${esc(pathText(r))}</span>
       </div>`).join('') || '<div class="empty muted small">暂无路线</div>';
     const exploration = result.exploration || [];
     els.explorationBlock.hidden = exploration.length === 0;
-    els.explorationList.innerHTML = exploration.map((r) => renderRouteCard(r, '探索方案', 'card-explore')).join('');
+    els.explorationList.innerHTML = exploration.map((r,i) =>
+      renderRouteCard(r, '探索方案 ' + (i+1), 'card-explore', i)).join('');
     let conditional = result.conditional || [];
     const condExit = result.conditionalExit;
     if (condExit) {
@@ -1297,7 +1352,7 @@
         ? '条件出口路线' : '条件方案', 'card-cond')).join('');
     const warns = (result.warnings || []).map((w) => `<li>${esc(w)}</li>`).join('');
     els.warnings.innerHTML = warns || '<li class="muted">暂无提示</li>';
-    renderMap();
+    setRoutePreview();
   }
 
   // ------------------------------------------------------------------
@@ -1321,6 +1376,7 @@
       nodes: m.nodes.map((n) => ({ ...n })),
       edges: m.edges.map((e) => ({ ...e })),
       economy: journal?.settings(),
+      useHistory: $('#hist-use').checked, previewHistory: true, historySide: $('#hist-side').checked,
       ownedParts: (m.memoryGoods || []).filter(Boolean).map(r=>({id:r.id,key:r.key,value:r.value,
         remainingUses:r.remainingUses,used:r.used,count:r.count})),
       movementItems: (() => {
@@ -1337,7 +1393,7 @@
           reach: f.reachKind === 'any' ? { kind: 'any' } : f.reachKind === 'list'
             ? {kind:'list', ids:(f.targets || []).filter(id => m.nodes.some(n => n.id === id))} : null,
           crossLayer: !!f.crossLayer,
-          keepCost: Math.max(0, Math.min(5, Number(f.keepCost) || 0)),
+          ...(Number.isFinite(f.keepCost) ? {keepCost: clamp(f.keepCost, 0, 5)} : {}),
           highValueGain: Math.max(0, Math.min(50, Number(f.highValueGain) || 0)),
           hardReserve: clamp(int(f.hardReserve, 0), 0, 9),
           source: 'manual',
@@ -1350,13 +1406,16 @@
 
   function schedulePlan() {
     clearTimeout(state.planTimer);
+    nextStep.setStatus('正在规划…');
     state.planTimer = setTimeout(() => runPlan({ silent: true }), 220);
   }
 
   async function runPlan(opts) {
     if (!state.dataReady) return;
+    clearTimeout(state.planTimer);
     const seq = ++state.planSeq;
     const requestRevision = state.revision;
+    nextStep.setStatus('正在规划…');
     const started = performance.now();
     setStatus('规划中…');
     try {
@@ -1366,15 +1425,12 @@
         body: JSON.stringify({ state: buildStatePayload(), topK: 3, nextK: 2 }),
       });
       const json = await res.json();
-      if (seq !== state.planSeq || requestRevision !== state.revision) {
-        setStatus('已忽略过期的规划结果');
-        return;
-      }
+      if (seq !== state.planSeq || requestRevision !== state.revision) return;
       if (!res.ok) throw new Error(json.error || ('HTTP ' + res.status));
       state.result = json;
       const planMs = Math.round(performance.now() - started);
       const renderStart = performance.now();
-      renderResults(json);
+      renderResults(json);journal?.refresh();
       const renderMs = Math.round(performance.now() - renderStart);
       state.timing = { ...(state.timing || {}), planMs, renderMs };
       els.timing.textContent = `规划 ${planMs} ms · 渲染 ${renderMs} ms` +
@@ -1382,9 +1438,9 @@
       setStatus(`规划完成 · ${(json.routes || []).length} 条路线 · ${planMs} ms`);
       if (!opts || !opts.silent) saveMap();
     } catch (err) {
-      if (seq !== state.planSeq) return;
+      if (seq !== state.planSeq || requestRevision !== state.revision) return;
       setStatus('规划失败');
-      renderResults(null);
+      renderResults(null, '规划失败，请重试');
       els.blocked.hidden = false;
       els.blocked.textContent = '规划失败：' + err.message;
       toast('规划失败：' + err.message, true);
@@ -2041,6 +2097,7 @@
   function undoImport() {
     if (!state.undoSnapshot) return;
     state.map = normalizeMap(state.undoSnapshot);
+    state.result = null;
     fogPanel?.invalidate();
     state.undoSnapshot = null;
     if ($('#mem-undo')) {
@@ -3435,6 +3492,19 @@
   // 事件绑定
   // ------------------------------------------------------------------
   function bindEvents() {
+    els.explorationList.addEventListener('click', evt => {
+      const card = evt.target.closest('.card-explore');
+      if (!card || evt.target.closest('details, a, button:not(.explore-toggle), input, label, select, textarea')) return;
+      const index = Number(card.querySelector('.explore-toggle').dataset.index);
+      if (!state.result?.exploration?.[index]) return;
+      setRoutePreview(index === state.exploreIndex ? null : index);
+      if (matchMedia('(max-width: 1040px)').matches) els.map.scrollIntoView({block:'nearest'});
+    });
+    $('#explore-back').onclick = () => {
+      const button = els.explorationList.querySelector('.explore-toggle[aria-pressed=true]');
+      setRoutePreview();
+      button?.focus();
+    };
     $('.panel-right')?.addEventListener('click', evt => {
       const target = evt.target.closest('.mem-target');
       if (!target || !nodeById(target.dataset.target)) return;
@@ -3716,14 +3786,15 @@
         targets: $('#flight-targets').value.split(/[,，\s]+/).filter(Boolean),
         hardReserve: clamp(int(els.flightReserve.value, 0), 0, 9),
         saveFlight: $('#flight-save').checked,
-        keepCost: Math.max(0, Math.min(5, Number(els.flightKeep.value) || 0)),
-        highValueGain: Math.max(0, Math.min(50, Number(els.flightHigh.value) || 0)),
+        keepCost: Number.isFinite(els.flightKeep.valueAsNumber)
+          ? clamp(els.flightKeep.valueAsNumber, 0, 5) : undefined,
+        highValueGain: state.map.flight?.highValueGain ?? 7,
         crossLayer: !!els.flightCross.checked,
         source: 'manual',
       };
       touch(); saveMap(); schedulePlan();
     };
-    [$('#flight-reach'), $('#flight-targets'), $('#flight-save'), els.flightName, els.flightUses, els.flightAp, els.flightReserve, els.flightKeep, els.flightHigh, els.flightCross]
+    [$('#flight-reach'), $('#flight-targets'), $('#flight-save'), els.flightName, els.flightUses, els.flightAp, els.flightReserve, els.flightKeep, els.flightCross]
       .forEach((el) => { if (el) el.addEventListener('change', saveFlight); });
     $('#adjust-run').onclick = () => {
       const panel = $('#run-adjust');
@@ -4381,7 +4452,7 @@
     if (brand?.dataset.service && brand.dataset.service !== DATA.serviceVersion) {
       brand.textContent = '服务版本不一致，请重启规划器';
       brand.style.color = '#ffd077';
-      brand.title = '本机服务仍在使用其他版本，源石锭和迷雾推算可能未更新。';
+      brand.title = '本机服务仍在使用其他版本，请重启后再查看路线收益与移动代价。';
     }
     (DATA.nodes.types || []).forEach((t) => TYPES.set(t.id, t));
     await window.ItemBook.load();
@@ -4389,6 +4460,7 @@
     state.dataReady = true;
     state.map = loadMap() || sampleMap();
     state.revision = state.map.revision || 0;
+    nextStep = window.bindNextStep({state, renderMap, setRoutePreview, nodeById, typeName, toast});
     journal = window.bindHistory(buildStatePayload,()=>state.result,()=>state.map.memoryRelics||[],()=>{touch();schedulePlan()},esc);
     fogPanel = window.bindFogPanel(state, typeName, select, saveMap);
     window.MapAtlas.bind(state, fogPanel, typeName, typeEntry, removeNode, () => {

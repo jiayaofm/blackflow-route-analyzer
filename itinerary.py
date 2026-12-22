@@ -1,6 +1,8 @@
 """Layer-five itinerary across the pact, with inventory checkpoints."""
 from copy import copy
 from dataclasses import dataclass, replace
+from heapq import heappop, heappush
+from itertools import count
 
 import item_effects
 import movement_rules as movement
@@ -44,13 +46,14 @@ def _on_pact(p, state, entry, cache):
     return engine, replace(state, uses=tuple(uses))
 
 
-def _options(p, st, eye, after):
+def _options(p, st, eye, after, *, target=None):
     # Consider the source as a last-flight waypoint only while searching
     # complete paths to the entry. Normal item geometry and costs still apply.
-    moves = p._moves(st, via=eye if after and eye not in st.completed else None)
-    walking = {(a["to"], a["cost"]) for a in moves if a["kind"] == "move"}
-    # At equal benefit keep a versatile two-cell jump for a later gap.
-    moves.sort(key=lambda a: p.configured_items.get(a.get("item"), {}).get("carryRole") == "flex")
+    moves = p._moves(st, via=eye if after and eye not in st.completed else None, only=target)
+    if target is None:
+        # Keep the beam independent of the order in which the inventory was read.
+        walking = {(a["to"], a["cost"]) for a in moves if a["kind"] == "move"}
+        moves.sort(key=lambda a: (a.get("to", a.get("node")), a["kind"], a.get("item", "")))
     for a in moves:
         if a["kind"] == "reenter" and a["node"] in p.tunnels:
             yield dict(a, to=a["node"])
@@ -61,7 +64,11 @@ def _options(p, st, eye, after):
         if (not p.exists_confirmed[dest] or p.premise_node[dest] or p.is_exit[dest]
                 or (not p.confirmed[dest] and not p.exploration_node[dest])):
             continue
-        if (a.get("item") and (dest, a["cost"]) in walking and not a.get("concepts")
+        # During path discovery a same-AP walk dominates a plain item unless
+        # spending a charge can unlock a future free move. Allocation considers
+        # every legal way to reach the fixed destination.
+        if (target is None and "satiate" not in p.state["relicIds"]
+                and a.get("item") and (dest, a["cost"]) in walking and not a.get("concepts")
                 and p.configured_items[a["item"]]["id"] not in ("rogue_6_scrap_M_10", "rogue_6_scrap_M_12")):
             continue
         yield a
@@ -83,14 +90,79 @@ def _output(route, start, entry, fourth, eye):
                 "ideal" if dest == eye else "yellow" if typ == "shop_yellow" and s.get("firstClear")
                 else "branch" if dest == route.branch else None)
         steps.append(dict(nodeId=dest, name=p.types.get(typ, {}).get("name") or "未知节点",
-                          item=s.get("item"), cost=s["cost"], apAfter=s["apAfter"],
+                          item=s.get("item"), itemId=s.get("itemId"), cost=s["cost"],
+                          movementWeight=s.get("keepCost", 0), keepCost=s.get("keepCost", 0),
+                          keepReason=s.get("keepReason"), apBefore=s["apBefore"], apAfter=s["apAfter"],
                           apRefund=s.get("apRefund", 0), fog=p.exploration_node[dest],
                           stage="after" if after else "before", role=role,
                           conceptBonus=s.get("conceptBonus", 0), **{"from": ids[-1]},
                           **{k:s[k] for k in ("teleportTo","greenBudget") if k in s}))
         ids.append(s.get("teleportTo", dest))
         after |= dest == fourth
-    return dict(nodes=ids, steps=steps, apLeft=route.state.ap)
+    return dict(nodes=ids, steps=steps, apLeft=route.state.ap,
+                movementWeight=round(sum(s["movementWeight"] for s in steps), 2))
+
+
+def _advance(route, action, fourth, entry, cache):
+    """Use identical timing for discovery and allocation, especially the pact."""
+    eng, st = route.engine, route.state
+    dest = action["to"]
+    nxt, _, effect = eng._apply(st, action)
+    if nxt.ap <= 0 and dest != entry:
+        return None
+    if dest == fourth and eng.auto_landing == "fourth":
+        eng, nxt = _on_pact(eng, nxt, entry, cache)
+    step = dict(effect, origin=st.current, apBefore=st.ap, apAfter=nxt.ap)
+    return eng, nxt, step
+
+
+def _allocate(planner, root, witness, fourth, entry, eye, cache, allowed):
+    """Solve the fixed path as a shortest path over (step, pact layout, game state).
+
+    The inventory, AP, spent concepts and market state must all agree before a
+    cheaper prefix may replace another one. The lower bound only orders work.
+    Actual eligibility and settlement always come from the planner.
+    """
+    bounds = movement.assignment_bounds(planner, witness.steps)
+    ceiling = movement.assignment_key(witness.steps)
+    queue, ranks, serial = [], {}, count()
+
+    def enqueue(route):
+        i = len(route.steps)
+        weight, *ties = movement.assignment_key(route.steps)
+        # The remaining cost cannot be below bounds[i]. All further tie
+        # breakers use nonnegative counts or extend a fixed tuple prefix.
+        rank = (round(weight + bounds[i], 6), *ties)
+        key = (i, route.engine, route.state)
+        if rank < ranks.get(key, ceiling):
+            ranks[key] = rank
+            heappush(queue, (rank, next(serial), route))
+
+    enqueue(Route(planner, root))
+    while queue:
+        rank, _, route = heappop(queue)
+        eng, st = route.engine, route.state
+        i = len(route.steps)
+        if ranks[i, eng, st] != rank:
+            continue
+        if i == len(witness.steps):
+            return route
+        target = witness.steps[i]
+        after = eng.auto_landing == "entry"
+        for action in _options(eng, st, eye, after, target=target["node"]):
+            advanced = _advance(route, action, fourth, entry, cache)
+            if advanced is None:
+                continue
+            engine, nxt, step = advanced
+            if (step.get("teleportTo") != target.get("teleportTo")
+                    or step["gain"] < target["gain"]
+                    or step.get("conceptBonus", 0) < target.get("conceptBonus", 0)):
+                continue
+            steps = route.steps + (step,)
+            if step["node"] != entry or allowed(steps):
+                enqueue(Route(engine, nxt, steps, witness.score, witness.branch))
+    # No cheaper assignment. The original witness passed the hard constraints.
+    return witness
 
 
 def project(planner, root, allowed):
@@ -150,21 +222,18 @@ def project(planner, root, allowed):
                     continue
                 if not fresh and a["kind"] == "item" and dest not in eng.tunnels:
                     continue
-                nxt, gain, effect = eng._apply(st, a)
-                if nxt.ap <= 0 and dest != entry:
+                advanced = _advance(route, a, fourth, entry, cache)
+                if advanced is None:
                     continue
-                engine = eng
-                if dest == fourth:
-                    engine, nxt = _on_pact(eng, nxt, entry, cache)
-                step = dict(effect, origin=st.current, apBefore=st.ap, apAfter=nxt.ap)
+                engine, nxt, step = advanced
                 extra = weights.get(typ, 0) if fresh else 0
-                if typ == "shop_green" and "greenBudget" in effect:
-                    extra *= effect["greenBudget"]["percent"] / 100
+                if typ == "shop_green" and "greenBudget" in step:
+                    extra *= step["greenBudget"]["percent"] / 100
                 if wing:
                     extra += weights.get("sideVisit", 0)
                 if fresh and typ == "shop_yellow":
                     extra += max(0, 3 - depth)
-                child = Route(engine, nxt, route.steps + (step,), route.score + gain + extra,
+                child = Route(engine, nxt, route.steps + (step,), route.score + step["gain"] + extra,
                               dest if wing else route.branch)
                 if dest == entry:
                     finished.append(child)
@@ -181,14 +250,15 @@ def project(planner, root, allowed):
         for r in pool.values():
             groups.setdefault((r.engine.auto_landing, r.branch, r.state.current in shops), []).append(r)
         beam = [r for group in groups.values() for r in sorted(group, key=priority, reverse=True)[:24]][:192]
+    # Compare only the node itinerary and the rewards the route can deliver.
+    # A witness proves feasibility but does not dictate which items to spend.
     def order(r):
-        flex = sum(p.configured_items.get(s.get("item"), {}).get("carryRole") == "flex" for s in r.steps)
-        flights = sum(s.get("itemId") in movement.BIG_FLIGHTS for s in r.steps)
-        return (-r.score, flights, -r.state.ap, len(r.steps), flex)
+        return (-round(r.score, 6), len(r.steps), tuple(s["node"] for s in r.steps))
     ranked = sorted(finished, key=order)
     best = next((r for r in ranked if allowed(r.steps)), None)
     if not best:
         return None, ()
+    best = _allocate(p, root, best, fourth, entry, eye, cache, allowed)
     trip = _output(best, root.current, entry, fourth, eye)
     if not any(s["role"] in ("ideal", "yellow", "branch") for s in trip["steps"]):
         return None, ()
@@ -200,7 +270,8 @@ def project(planner, root, allowed):
                 continue
             other = _output(alt, root.current, entry, fourth, eye)
             if [i for i in other["nodes"] if i != alt.branch] == signature and allowed(alt.steps):
-                trip["alternative"] = other
+                alt = _allocate(p, root, alt, fourth, entry, eye, cache, allowed)
+                trip["alternative"] = _output(alt, root.current, entry, fourth, eye)
                 break
     if fourth:
         trip["notes"].append("拿到祭日之契后重新读取。后半段按每件移动后损毁推算。")
